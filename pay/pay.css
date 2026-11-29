@@ -134,6 +134,10 @@ cite a:hover { color: var(--coral-deep); }
 .people em { display: inline-block; margin-top: 6px; font-style: normal; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); }
 
 .logos { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 18px 22px; align-items: center; }
+/* Even rows (set by the script at the bottom of pay/index.html): every row spans the full width, no lone logo. */
+.logos.balanced { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 22px; row-gap: 18px; }
+.logos.balanced > li { flex: 0 0 auto; }
+.logos.balanced img { max-width: min(100%, var(--logo-max, 100%)); }
 .logos img { display: block; max-height: 40px; max-width: 100%; width: auto; margin: 0 auto; object-fit: contain; }
 .logos .logo-text { display: block; text-align: center; font-weight: 800; font-size: .9rem; line-height: 1.15; letter-spacing: .01em; color: var(--ink); text-transform: uppercase; }
 .endorse { margin: 24px 0 0; padding: 18px; background: var(--chip); display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }

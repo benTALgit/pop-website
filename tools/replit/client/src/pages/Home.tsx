@@ -346,20 +346,23 @@ function VideoGallery() {
 
 type MemberOrg = (typeof memberOrgs)[number];
 
-// Split the logos into rows of nearly equal length (never a lone logo on the
-// last row). maxPerRow is the usual number per row at that screen width; if an
-// even split would still leave a row of one, one row gets an extra logo instead.
+// Split the logos into rows of nearly equal length so the group keeps an even,
+// rectangular shape (never a lone logo on the last row). maxPerRow is the usual
+// number per row at that screen width; if an even split would still leave a row
+// of one, one row gets an extra logo instead. The longer rows are spread evenly
+// through the group (e.g. 17 logos at 4 across: 3-4-3-4-3), and every row spans
+// the full width.
 function balancedRows<T>(items: T[], maxPerRow: number): T[][] {
   const n = items.length;
   if (n === 0) return [];
   let rowCount = Math.ceil(n / maxPerRow);
   if (rowCount > 1 && Math.floor(n / rowCount) < 2) rowCount = Math.floor(n / maxPerRow);
-  const base = Math.floor(n / rowCount);
+  const sizes = Array(rowCount).fill(Math.floor(n / rowCount));
   const extra = n % rowCount;
+  for (let k = 0; k < extra; k++) sizes[Math.floor(((k + 0.5) * rowCount) / extra)]++;
   const rows: T[][] = [];
   let i = 0;
-  for (let r = 0; r < rowCount; r++) {
-    const size = base + (r < extra ? 1 : 0);
+  for (const size of sizes) {
     rows.push(items.slice(i, i + size));
     i += size;
   }
@@ -406,17 +409,19 @@ function MembersSection() {
         {memberLayouts.map(({ maxPerRow, className }) => (
           <div key={maxPerRow} className={`${className} flex-col gap-4`} data-layout={maxPerRow}>
             {balancedRows(memberOrgs, maxPerRow).map((row, r) => {
-              const perRow = Math.max(maxPerRow, row.length);
               return (
                 <div key={r} className="flex justify-center gap-4">
                   {row.map((org) => (
                     <div
                       key={org.name}
                       className="flex items-center justify-center min-h-[120px] p-4"
-                      style={{ width: `calc(${100 / perRow}% - 1rem)` }}
+                      style={{ width: `calc(${100 / row.length}% - 1rem)` }}
                       data-testid={maxPerRow === 4 ? `member-org-${org.name.replace(/\s+/g, "-").toLowerCase()}` : undefined}
                     >
-                      <MemberLogo org={org} />
+                      {/* Logos keep the size they'd have in a full row, so a shorter row spreads out instead of growing. */}
+                      <div className="flex items-center justify-center" style={{ width: `${Math.min(100, (row.length / maxPerRow) * 100)}%` }}>
+                        <MemberLogo org={org} />
+                      </div>
                     </div>
                   ))}
                 </div>

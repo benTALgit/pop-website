@@ -757,6 +757,46 @@
     if (location.hash === '#endorse-pick') open();
   })();
 </script>
+<script>
+  // Endorser logos in even rows: the same number of columns the grid would fit (120px min, 22px gap),
+  // but split so rows are nearly equal and spread evenly (29 logos at 7 across: 6-6-5-6-6), each row
+  // spanning the full width. Never a lone logo on the last row. Re-runs when the section opens or the
+  // window resizes; adding a logo to the list rebalances on its own.
+  (function () {
+    var ul = document.querySelector('#endorsers .logos');
+    if (!ul) return;
+    var GAP = 22, MIN = 120;
+    function sizes(n, max) {
+      var rows = Math.ceil(n / max);
+      if (rows > 1 && Math.floor(n / rows) < 2) rows = Math.floor(n / max);
+      var out = [], base = Math.floor(n / rows), extra = n % rows, k;
+      for (k = 0; k < rows; k++) out.push(base);
+      for (k = 0; k < extra; k++) out[Math.floor((k + 0.5) * rows / extra)]++;
+      return out;
+    }
+    var lastW = 0;
+    function layout() {
+      var w = ul.clientWidth;
+      if (!w || w === lastW) return;
+      lastW = w;
+      var items = Array.prototype.slice.call(ul.children);
+      var max = Math.max(1, Math.floor((w + GAP) / (MIN + GAP)));
+      // Logos keep the size they'd have in a full row, so a shorter row spreads out instead of growing.
+      ul.style.setProperty('--logo-max', Math.floor((w - (max - 1) * GAP) / max) + 'px');
+      var i = 0;
+      sizes(items.length, max).forEach(function (len) {
+        for (var j = 0; j < len; j++, i++) {
+          items[i].style.width = 'calc((100% - ' + ((len - 1) * GAP) + 'px) / ' + len + ' - 0.5px)';
+        }
+      });
+      ul.classList.add('balanced');
+    }
+    layout();
+    var sec = document.getElementById('endorsers');
+    if (sec) sec.addEventListener('toggle', layout);
+    window.addEventListener('resize', layout);
+  })();
+</script>
 <script src="reps/officials.js"></script>
 <script src="reps/reps.js"></script>
 <script src="reps/addr-suggest.js"></script>
