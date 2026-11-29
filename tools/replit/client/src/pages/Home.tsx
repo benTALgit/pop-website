@@ -93,7 +93,7 @@ const memberOrgs: { name: string; logo?: string; size?: string; noFilter?: boole
   { name: "MomsRising", logo: momsRisingLogo, size: "h-[100px]", alt: "MomsRising", url: "https://www.momsrising.org/" },
   { name: "Empire State Campaign for Child Care", logo: empireLogo, size: "h-[55px]", alt: "Empire State Campaign for Child Care", url: "https://empirestatechildcare.org/" },
   { name: "Day Care Council of New York", logo: dccLogo, size: "h-[80px]", alt: "Day Care Council of New York", url: "https://www.dccnyinc.org/" },
-  { name: "Western New York Child Care Action Team", logo: wnyccatLogo, size: "h-[110px]", alt: "Western New York Child Care Action Team (WNY CCAT)" },
+  { name: "Western New York Child Care Action Team", logo: wnyccatLogo, size: "h-[110px]", alt: "Western New York Child Care Action Team (WNY CCAT)", url: "https://www.facebook.com/WNYCCAT/" },
 ];
 
 function getEmbedUrl(url: string): string {
@@ -344,6 +344,61 @@ function VideoGallery() {
   );
 }
 
+type MemberOrg = (typeof memberOrgs)[number];
+
+// Split the logos into rows of nearly equal length so the group keeps an even,
+// rectangular shape (never a lone logo on the last row). maxPerRow is the usual
+// number per row at that screen width; if an even split would still leave a row
+// of one, one row gets an extra logo instead. The longer rows are spread evenly
+// through the group (e.g. 17 logos at 4 across: 3-4-3-4-3), and every row spans
+// the full width.
+function balancedRows<T>(items: T[], maxPerRow: number): T[][] {
+  const n = items.length;
+  if (n === 0) return [];
+  let rowCount = Math.ceil(n / maxPerRow);
+  if (rowCount > 1 && Math.floor(n / rowCount) < 2) rowCount = Math.floor(n / maxPerRow);
+  const sizes = Array(rowCount).fill(Math.floor(n / rowCount));
+  const extra = n % rowCount;
+  for (let k = 0; k < extra; k++) sizes[Math.floor(((k + 0.5) * rowCount) / extra)]++;
+  const rows: T[][] = [];
+  let i = 0;
+  for (const size of sizes) {
+    rows.push(items.slice(i, i + size));
+    i += size;
+  }
+  return rows;
+}
+
+function MemberLogo({ org }: { org: MemberOrg }) {
+  if (!org.logo) {
+    return (
+      <span className="text-foreground/80 text-sm font-medium text-center leading-snug">
+        {org.name}
+      </span>
+    );
+  }
+  const logo = (
+    <div className="flex flex-col items-center gap-1">
+      <img src={org.logo} alt={org.alt || org.name} className={`${org.size || "h-[60px]"} w-auto max-w-full object-contain ${org.noFilter ? "" : "logo-foreground"}`} />
+      {org.label && (
+        <span className="text-foreground/70 text-[10px] sm:text-xs font-medium tracking-wide uppercase text-center leading-tight">{org.label}</span>
+      )}
+    </div>
+  );
+  return org.url ? (
+    <a href={org.url} target="_blank" rel="noopener noreferrer" className="transition-opacity hover:opacity-70">
+      {logo}
+    </a>
+  ) : logo;
+}
+
+// One layout per screen width: 2 per row on phones, 3 on tablets, 4 on desktop.
+const memberLayouts: { maxPerRow: number; className: string }[] = [
+  { maxPerRow: 2, className: "flex sm:hidden" },
+  { maxPerRow: 3, className: "hidden sm:flex md:hidden" },
+  { maxPerRow: 4, className: "hidden md:flex" },
+];
+
 function MembersSection() {
   return (
     <section className="py-16 sm:py-24 bg-secondary scroll-mt-24" id="members">
@@ -351,35 +406,29 @@ function MembersSection() {
         <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl text-foreground mb-12" data-testid="text-members-title">
           POP MEMBERS
         </h2>
-        <div className="flex flex-wrap justify-center gap-4">
-          {memberOrgs.map((org) => (
-            <div
-              key={org.name}
-              className="flex items-center justify-center min-h-[120px] p-4 w-[calc(50%-1rem)] sm:w-[calc(33.333%-1rem)] md:w-[calc(25%-1rem)]"
-              data-testid={`member-org-${org.name.replace(/\s+/g, "-").toLowerCase()}`}
-            >
-              {org.logo ? (() => {
-                const logo = (
-                  <div className="flex flex-col items-center gap-1">
-                    <img src={org.logo} alt={org.alt || org.name} className={`${org.size || "h-[60px]"} w-auto max-w-full object-contain ${org.noFilter ? "" : "logo-foreground"}`} />
-                    {org.label && (
-                      <span className="text-foreground/70 text-[10px] sm:text-xs font-medium tracking-wide uppercase text-center leading-tight">{org.label}</span>
-                    )}
-                  </div>
-                );
-                return org.url ? (
-                  <a href={org.url} target="_blank" rel="noopener noreferrer" className="transition-opacity hover:opacity-70">
-                    {logo}
-                  </a>
-                ) : logo;
-              })() : (
-                <span className="text-foreground/80 text-sm font-medium text-center leading-snug">
-                  {org.name}
-                </span>
-              )}
-            </div>
-          ))}
-        </div>
+        {memberLayouts.map(({ maxPerRow, className }) => (
+          <div key={maxPerRow} className={`${className} flex-col gap-4`} data-layout={maxPerRow}>
+            {balancedRows(memberOrgs, maxPerRow).map((row, r) => {
+              return (
+                <div key={r} className="flex justify-center gap-4">
+                  {row.map((org) => (
+                    <div
+                      key={org.name}
+                      className="flex items-center justify-center min-h-[120px] p-4"
+                      style={{ width: `calc(${100 / row.length}% - 1rem)` }}
+                      data-testid={maxPerRow === 4 ? `member-org-${org.name.replace(/\s+/g, "-").toLowerCase()}` : undefined}
+                    >
+                      {/* Logos keep the size they'd have in a full row, so a shorter row spreads out instead of growing. */}
+                      <div className="flex items-center justify-center" style={{ width: `${Math.min(100, (row.length / maxPerRow) * 100)}%` }}>
+                        <MemberLogo org={org} />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              );
+            })}
+          </div>
+        ))}
       </div>
     </section>
   );

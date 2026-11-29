@@ -12,6 +12,8 @@
   match the campaign page. Nothing is typed in twice.
   Labels: Sen. / Asm. / NYC CM; members-elect get "-ELECT". Someone listed twice (e.g. an Assembly
   member who is also a Senator-elect) appears once, under their current office.
+  Rows are balanced (Ben, Nov 28, 2026): nearly equal counts, longer rows spread evenly, every row the
+  full width, never a lone logo or portrait. Up to 6 logos / 7 champions per row.
   First made Nov 27, 2026 for the email; rebuilt from the page Nov 28, 2026.
 -->
 <style>
@@ -24,7 +26,8 @@
   .kicker { margin: 34px 0 6px; font-weight: 800; font-size: 19px; letter-spacing: .2em; text-transform: uppercase; }
   .sub { margin: 0; font-size: 19px; color: var(--sub); }
   .rule { width: 90px; height: 4px; background: var(--navy); margin: 26px auto 0; }
-  .grid { display: flex; flex-wrap: wrap; justify-content: center; padding: 40px 50px 10px; }
+  .grid { padding: 40px 50px 10px; }
+  .row { display: flex; justify-content: center; }
   .logo { width: 183px; height: 140px; display: flex; align-items: center; justify-content: center; }
   .logo img { display: block; }
   .ch { width: 156px; text-align: center; margin-bottom: 30px; }
@@ -49,6 +52,22 @@
 const SHOW = new URLSearchParams(location.search).get('show') || 'endorsers';
 // Surnames of more than one word, so names break onto two lines in the right place.
 const TWO_WORD_LAST = ['Souffrant Forrest'];
+// Rows of nearly equal length, longer rows spread evenly, never a row of one (same rule as the site).
+function rowSizes(n, max) {
+  let rows = Math.ceil(n / max);
+  if (rows > 1 && Math.floor(n / rows) < 2) rows = Math.floor(n / max);
+  const out = Array(rows).fill(Math.floor(n / rows)), extra = n % rows;
+  for (let k = 0; k < extra; k++) out[Math.floor((k + 0.5) * rows / extra)]++;
+  return out;
+}
+function arrange(grid, cells, max) {
+  let i = 0;
+  for (const len of rowSizes(cells.length, max)) {
+    const row = document.createElement('div'); row.className = 'row';
+    for (let j = 0; j < len; j++, i++) { cells[i].style.width = (100 / len) + '%'; row.appendChild(cells[i]); }
+    grid.appendChild(row);
+  }
+}
 const load = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(i); i.src = src; });
 
 (async () => {
@@ -56,6 +75,7 @@ const load = src => new Promise(r => { const i = new Image(); i.onload = () => r
   const doc = new DOMParser().parseFromString(html, 'text/html');
   const base = new URL('../../pay/', location.href);
   const grid = document.getElementById('grid');
+  const cells = [];
 
   if (SHOW === 'endorsers') {
     document.getElementById('kicker').textContent = 'Pay Our Providers · Celebrating with';
@@ -72,8 +92,9 @@ const load = src => new Promise(r => { const i = new Image(); i.onload = () => r
       s = Math.min(s, 165 / w, 112 / h);
       const cell = document.createElement('div'); cell.className = 'logo';
       img.alt = x.alt; img.style.width = (w * s) + 'px'; img.style.height = (h * s) + 'px';
-      cell.appendChild(img); grid.appendChild(cell);
+      cell.appendChild(img); cells.push(cell);
     }
+    arrange(grid, cells, 6);
   } else {
     document.getElementById('kicker').textContent = 'Pay Our Providers · Our champions';
     document.getElementById('sub').textContent = 'Elected officials standing with New York’s child care providers';
@@ -102,8 +123,9 @@ const load = src => new Promise(r => { const i = new Image(); i.onload = () => r
       const t = document.createElement('div'); t.className = 't'; t.textContent = c.t;
       const n = document.createElement('div'); n.className = 'n'; n.innerHTML = '';
       n.append(c.parts[0], document.createElement('br'), c.parts[1]);
-      d.append(ph, t, n); grid.appendChild(d);
+      d.append(ph, t, n); cells.push(d);
     }
+    arrange(grid, cells, 7);
   }
   await document.fonts.ready;
   document.body.dataset.ready = '1';
