@@ -26,6 +26,8 @@ import cseaVoiceLogo from "@assets/csea-voice-home.png";
 import dc37Logo from "@assets/dc37-logo-trimmed.png";
 import momsRisingLogo from "@assets/momsrising-home.png";
 import empireLogo from "@assets/empire-home.png";
+import dccLogo from "@assets/dcc.png";
+import wnyccatLogo from "@assets/wnyccat.png";
 
 import thumbDontPlay from "@assets/3_1773417154240.jpg";
 import thumbGeovannie from "@assets/GEOVANNIE_1773078371091.jpg";
@@ -74,22 +76,24 @@ const videoItems: { id: string; title: string; url: string; thumbnail?: string; 
   { id: "12", title: "Child Care is about Priorities", url: "https://youtube.com/shorts/ex7g41NrjD4", thumbnail: thumbPriorities },
 ];
 
-const memberOrgs: { name: string; logo?: string; size?: string; noFilter?: boolean; label?: string; alt?: string }[] = [
-  { name: "Early Childhood Educators On The Move", logo: eceotmLogo, size: "h-[90px]" },
-  { name: "Alliance for Quality Education", logo: aqeLogo, size: "h-[100px]" },
-  { name: "New York Communities for Change", logo: nyccLogo, size: "h-[76px] sm:h-[85px]" },
-  { name: "Make the Road New York", logo: mtrnyLogo, size: "h-[70px]" },
-  { name: "Citizen Action of New York", logo: citizenActionLogo, size: "h-[80px]" },
-  { name: "United Federation of Teachers", logo: uftLogo, size: "h-[85px]" },
-  { name: "Cornell Worker Institute", logo: cornellLogo, size: "h-[121px]" },
-  { name: "Las Donas", logo: lasDonasLogo, size: "h-[92px]" },
-  { name: "The Action Lab", logo: actionLabLogo, size: "h-[76px] sm:h-[85px]" },
-  { name: "Consortium for Worker Education", logo: cweLogo, size: "h-[80px]", label: "Consortium for Worker Education" },
-  { name: "NY Union Child Care Coalition", logo: nyuccLogo, size: "h-[130px]" },
-  { name: "CSEA VOICE", logo: cseaVoiceLogo, size: "h-[110px]", alt: "CSEA VOICE" },
-  { name: "DC 37 AFSCME", logo: dc37Logo, size: "h-[70px]", alt: "DC 37, AFSCME" },
-  { name: "MomsRising", logo: momsRisingLogo, size: "h-[100px]", alt: "MomsRising" },
-  { name: "Empire State Campaign for Child Care", logo: empireLogo, size: "h-[55px]", alt: "Empire State Campaign for Child Care" },
+const memberOrgs: { name: string; logo?: string; size?: string; noFilter?: boolean; label?: string; alt?: string; url?: string }[] = [
+  { name: "Early Childhood Educators On The Move", logo: eceotmLogo, size: "h-[90px]", url: "https://www.eceonthemove.com/" },
+  { name: "Alliance for Quality Education", logo: aqeLogo, size: "h-[100px]", url: "https://www.aqeny.org/" },
+  { name: "New York Communities for Change", logo: nyccLogo, size: "h-[76px] sm:h-[85px]", url: "https://nycommunities.org/" },
+  { name: "Make the Road New York", logo: mtrnyLogo, size: "h-[70px]", url: "https://maketheroadny.org/" },
+  { name: "Citizen Action of New York", logo: citizenActionLogo, size: "h-[80px]", url: "https://citizenactionny.org/" },
+  { name: "United Federation of Teachers", logo: uftLogo, size: "h-[85px]", url: "https://www.uft.org/" },
+  { name: "Cornell Worker Institute", logo: cornellLogo, size: "h-[121px]", url: "https://www.ilr.cornell.edu/worker-institute" },
+  { name: "Las Donas", logo: lasDonasLogo, size: "h-[92px]", url: "https://lasdonas.org/" },
+  { name: "The Action Lab", logo: actionLabLogo, size: "h-[76px] sm:h-[85px]", url: "https://www.actionlabny.org/" },
+  { name: "Consortium for Worker Education", logo: cweLogo, size: "h-[80px]", label: "Consortium for Worker Education", url: "https://www.cwe.org/" },
+  { name: "NY Union Child Care Coalition", logo: nyuccLogo, size: "h-[130px]", url: "https://nycclc.org/news/labor-leaders-child-care-advocates-and-providers-come" },
+  { name: "CSEA VOICE", logo: cseaVoiceLogo, size: "h-[110px]", alt: "CSEA VOICE", url: "https://cseany.org/" },
+  { name: "DC 37 AFSCME", logo: dc37Logo, size: "h-[70px]", alt: "DC 37, AFSCME", url: "https://www.dc37.net/" },
+  { name: "MomsRising", logo: momsRisingLogo, size: "h-[100px]", alt: "MomsRising", url: "https://www.momsrising.org/" },
+  { name: "Empire State Campaign for Child Care", logo: empireLogo, size: "h-[55px]", alt: "Empire State Campaign for Child Care", url: "https://empirestatechildcare.org/" },
+  { name: "Day Care Council of New York", logo: dccLogo, size: "h-[80px]", alt: "Day Care Council of New York", url: "https://www.dccnyinc.org/" },
+  { name: "Western New York Child Care Action Team", logo: wnyccatLogo, size: "h-[110px]", alt: "Western New York Child Care Action Team (WNY CCAT)" },
 ];
 
 function getEmbedUrl(url: string): string {
@@ -354,14 +358,21 @@ function MembersSection() {
               className="flex items-center justify-center min-h-[120px] p-4 w-[calc(50%-1rem)] sm:w-[calc(33.333%-1rem)] md:w-[calc(25%-1rem)]"
               data-testid={`member-org-${org.name.replace(/\s+/g, "-").toLowerCase()}`}
             >
-              {org.logo ? (
-                <div className="flex flex-col items-center gap-1">
-                  <img src={org.logo} alt={org.alt || org.name} className={`${org.size || "h-[60px]"} w-auto max-w-full object-contain ${org.noFilter ? "" : "logo-foreground"}`} />
-                  {org.label && (
-                    <span className="text-foreground/70 text-[10px] sm:text-xs font-medium tracking-wide uppercase text-center leading-tight">{org.label}</span>
-                  )}
-                </div>
-              ) : (
+              {org.logo ? (() => {
+                const logo = (
+                  <div className="flex flex-col items-center gap-1">
+                    <img src={org.logo} alt={org.alt || org.name} className={`${org.size || "h-[60px]"} w-auto max-w-full object-contain ${org.noFilter ? "" : "logo-foreground"}`} />
+                    {org.label && (
+                      <span className="text-foreground/70 text-[10px] sm:text-xs font-medium tracking-wide uppercase text-center leading-tight">{org.label}</span>
+                    )}
+                  </div>
+                );
+                return org.url ? (
+                  <a href={org.url} target="_blank" rel="noopener noreferrer" className="transition-opacity hover:opacity-70">
+                    {logo}
+                  </a>
+                ) : logo;
+              })() : (
                 <span className="text-foreground/80 text-sm font-medium text-center leading-snug">
                   {org.name}
                 </span>
