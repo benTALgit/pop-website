@@ -426,7 +426,7 @@
           <li><a href="https://unhny.org/" target="_blank" rel="noopener"><img src="assets/logos/unh.png" alt="United Neighborhood Houses" loading="lazy"></a></li>
           <li><a href="https://www.metcouncilonhousing.org/" target="_blank" rel="noopener"><img src="assets/logos/met-council.svg" alt="Met Council on Housing" loading="lazy"></a></li>
           <li><a href="https://hamiltonmadisonhouse.org/" target="_blank" rel="noopener"><img src="assets/logos/hmh.png" alt="Hamilton-Madison House" loading="lazy"></a></li>
-          <li><img src="assets/logos/wnyccat.png" alt="Western New York Child Care Action Team" loading="lazy"></li>
+          <li><a href="https://www.facebook.com/WNYCCAT/" target="_blank" rel="noopener"><img src="assets/logos/wnyccat.png" alt="Western New York Child Care Action Team" loading="lazy"></a></li>
           <li><a href="https://cwad1.org/" target="_blank" rel="noopener"><img src="assets/logos/cwa-d1.png" alt="CWA District 1" loading="lazy"></a></li>
           <li><a href="https://allourkin.org/" target="_blank" rel="noopener"><img src="assets/logos/aok.png" alt="All Our Kin" loading="lazy"></a></li>
           <li><a href="https://sites.google.com/view/pecnyc/home" target="_blank" rel="noopener"><img src="assets/logos/pec.png" alt="People's Early Childhood Coalition of NYC" loading="lazy"></a></li>
@@ -758,15 +758,17 @@
   })();
 </script>
 <script>
-  // Endorser logos in even rows: the same number of columns the grid would fit (120px min, 22px gap),
-  // but split so rows are nearly equal and spread evenly (29 logos at 7 across: 6-6-5-6-6), each row
-  // spanning the full width. Never a lone logo on the last row. Re-runs when the section opens or the
-  // window resizes; adding a logo to the list rebalances on its own.
+  // Endorser logos laid out like the toolkit's endorsers graphic (tools/pay-toolkit/supporters.html):
+  // every logo gets the same visual area (capped to its cell), rows of nearly equal length with the
+  // longer rows spread evenly (29 logos at 6 across: 6-6-5-6-6), every row the full width, never a
+  // lone logo. Up to 6 per row, fewer on narrow screens. Re-runs when the section opens or the window
+  // resizes; adding a logo to the list rebalances on its own.
   (function () {
     var ul = document.querySelector('#endorsers .logos');
     if (!ul) return;
-    var GAP = 22, MIN = 120;
-    function sizes(n, max) {
+    var imgs = Array.prototype.slice.call(ul.querySelectorAll('img'));
+    imgs.forEach(function (img) { img.loading = 'eager'; });
+    function rowSizes(n, max) {
       var rows = Math.ceil(n / max);
       if (rows > 1 && Math.floor(n / rows) < 2) rows = Math.floor(n / max);
       var out = [], base = Math.floor(n / rows), extra = n % rows, k;
@@ -775,26 +777,35 @@
       return out;
     }
     var lastW = 0;
-    function layout() {
+    function layout(force) {
       var w = ul.clientWidth;
-      if (!w || w === lastW) return;
+      if (!w || (w === lastW && !force)) return;
       lastW = w;
       var items = Array.prototype.slice.call(ul.children);
-      var max = Math.max(1, Math.floor((w + GAP) / (MIN + GAP)));
-      // Logos keep the size they'd have in a full row, so a shorter row spreads out instead of growing.
-      ul.style.setProperty('--logo-max', Math.floor((w - (max - 1) * GAP) / max) + 'px');
+      var max = Math.min(6, Math.max(2, Math.floor(w / 130)));
+      var k = (w / max) / 183;              // the graphic's cell is 183px wide, 140px tall
       var i = 0;
-      sizes(items.length, max).forEach(function (len) {
+      rowSizes(items.length, max).forEach(function (len) {
         for (var j = 0; j < len; j++, i++) {
-          items[i].style.width = 'calc((100% - ' + ((len - 1) * GAP) + 'px) / ' + len + ' - 0.5px)';
+          var li = items[i];
+          li.style.width = 'calc(' + (100 / len) + '% - 0.1px)';
+          li.style.height = Math.round(140 * k) + 'px';
+          var img = li.querySelector('img');
+          if (!img) continue;
+          var nw = img.naturalWidth || 150, nh = img.naturalHeight || 40;
+          var s = Math.min(Math.sqrt(9000 / (nw * nh)), 165 / nw, 112 / nh) * k;
+          s = Math.min(s, (w / len) * 0.9 / nw); // a row with an extra logo never overflows its cells
+          img.style.width = (nw * s).toFixed(1) + 'px';
+          img.style.height = (nh * s).toFixed(1) + 'px';
         }
       });
       ul.classList.add('balanced');
     }
-    layout();
+    imgs.forEach(function (img) { if (!img.complete) img.addEventListener('load', function () { layout(true); }); });
+    layout(true);
     var sec = document.getElementById('endorsers');
-    if (sec) sec.addEventListener('toggle', layout);
-    window.addEventListener('resize', layout);
+    if (sec) sec.addEventListener('toggle', function () { layout(true); });
+    window.addEventListener('resize', function () { layout(false); });
   })();
 </script>
 <script src="reps/officials.js"></script>

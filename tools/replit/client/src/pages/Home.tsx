@@ -93,7 +93,7 @@ const memberOrgs: { name: string; logo?: string; size?: string; noFilter?: boole
   { name: "MomsRising", logo: momsRisingLogo, size: "h-[100px]", alt: "MomsRising", url: "https://www.momsrising.org/" },
   { name: "Empire State Campaign for Child Care", logo: empireLogo, size: "h-[55px]", alt: "Empire State Campaign for Child Care", url: "https://empirestatechildcare.org/" },
   { name: "Day Care Council of New York", logo: dccLogo, size: "h-[80px]", alt: "Day Care Council of New York", url: "https://www.dccnyinc.org/" },
-  { name: "Western New York Child Care Action Team", logo: wnyccatLogo, size: "h-[110px]", alt: "Western New York Child Care Action Team (WNY CCAT)" },
+  { name: "Western New York Child Care Action Team", logo: wnyccatLogo, size: "h-[110px]", alt: "Western New York Child Care Action Team (WNY CCAT)", url: "https://www.facebook.com/WNYCCAT/" },
 ];
 
 function getEmbedUrl(url: string): string {
