@@ -1,4 +1,5 @@
-"""Add endorser logos to the Dec 2 flyer PDFs (EN, ES and the combined file).
+"""SUPERSEDED Nov 30, 2026 by flyer-members-band.py (the flyer now shows coalition members only).
+Add endorser logos to the Dec 2 flyer PDFs (EN, ES and the combined file).
 
 The flyer has no HTML source, so this re-lays the logo grid in place: it removes the 18 logo images
 from the bottom band of each page and puts them back (same order, PER per row, size S)
@@ -9,15 +10,17 @@ Nov 25, 2026: used to add Hamilton-Madison House, WNY Child Care Action Team and
 The ORIGINAL (18-logo) files are at commit d766962: git show d766962:<path> > <path>.
 Nov 30, 2026: run on the CURRENT 21-logo files (which carry later band/demands edits) with
 OLD=21, PER=12, NEW = People's Early Childhood, Strong Economy for All, WNY Women's Foundation (24 logos, 12 per row).
+Nov 30, 2026 (later): run on the CURRENT 24-logo files with OLD=24, PER=15, S=0.62, S_OLD=0.62/0.78,
+NEW = NAFCC, WHEDco, Child Care for Every Family Network, NY Working Families Party, First Learning (29 logos, 15 + 14).
 """
 import sys, io
 import pymupdf as fitz
 from PIL import Image
-NEW = ['tools/pay-toolkit/flyer-logos/pec.png', 'tools/pay-toolkit/flyer-logos/sefa.png', 'tools/pay-toolkit/flyer-logos/wnywf.png']  # black ink on transparent, made from pay/assets/logos
-OLD = 21  # logos already on the page
-PER = 12  # logos per row
-S = 0.78
-S_OLD = 0.78 / 0.84  # logos already placed were scaled by 0.84 last time
+NEW = ['tools/pay-toolkit/flyer-logos/nafcc.png', 'tools/pay-toolkit/flyer-logos/whedco.png', 'tools/pay-toolkit/flyer-logos/cc4efn.png', 'tools/pay-toolkit/flyer-logos/wfp.png', 'tools/pay-toolkit/flyer-logos/firstlearning.png']  # black ink on transparent, made from pay/assets/logos
+OLD = 24  # logos already on the page
+PER = 15  # logos per row
+S = 0.62
+S_OLD = 0.62 / 0.78  # logos already placed were scaled by 0.78 last time
 X0, X1 = 50.0, 448.0
 ROWY = [727.5, 760.5]
 def patch(path):
@@ -41,7 +44,8 @@ def patch(path):
             row, col = divmod(n, PER)
             k = S_OLD if kind == 'x' else S
             w, h = r.width * k, r.height * k
-            cx = X0 + slot * (col + .5); cy = ROWY[row]
+            in_row = min(PER, len(items) - row * PER)  # a shorter last row is centred under the full one
+            cx = X0 + slot * (col + .5 + (PER - in_row) / 2); cy = ROWY[row]
             rect = fitz.Rect(cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)
             if kind == 'x': p.insert_image(rect, xref=src)
             else: p.insert_image(rect, filename=src)
