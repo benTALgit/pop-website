@@ -1,4 +1,5 @@
-"""Add endorser logos to the Dec 2 flyer PDFs (EN, ES and the combined file).
+"""SUPERSEDED Nov 30, 2026 by flyer-members-band.py (the flyer now shows coalition members only).
+Add endorser logos to the Dec 2 flyer PDFs (EN, ES and the combined file).
 
 The flyer has no HTML source, so this re-lays the logo grid in place: it removes the 18 logo images
 from the bottom band of each page and puts them back (same order, PER per row, size S)
