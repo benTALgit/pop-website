@@ -7,20 +7,24 @@ Run from the repo root on the ORIGINAL PDFs (git checkout them first); it writes
 Then paste the new logo band into the JPGs (render page 1 at 150 dpi, copy box 100,1480-930,1620).
 Nov 25, 2026: used to add Hamilton-Madison House, WNY Child Care Action Team and All Our Kin.
 The ORIGINAL (18-logo) files are at commit d766962: git show d766962:<path> > <path>.
+Nov 30, 2026: run on the CURRENT 21-logo files (which carry later band/demands edits) with
+OLD=21, PER=12, NEW = People's Early Childhood, Strong Economy for All, WNY Women's Foundation (24 logos, 12 per row).
 """
 import sys, io
 import pymupdf as fitz
 from PIL import Image
-NEW = ['pay/assets/logos/hmh.png', 'pay/assets/logos/wnyccat.png', 'pay/assets/logos/aok.png']
-PER = 11  # logos per row
-S = 0.84
+NEW = ['tools/pay-toolkit/flyer-logos/pec.png', 'tools/pay-toolkit/flyer-logos/sefa.png', 'tools/pay-toolkit/flyer-logos/wnywf.png']  # black ink on transparent, made from pay/assets/logos
+OLD = 21  # logos already on the page
+PER = 12  # logos per row
+S = 0.78
+S_OLD = 0.78 / 0.84  # logos already placed were scaled by 0.84 last time
 X0, X1 = 50.0, 448.0
 ROWY = [727.5, 760.5]
 def patch(path):
     d = fitz.open(path)
     for p in d:
         infos = [i for i in p.get_image_info(xrefs=True) if i['bbox'][1] > 700 and i['bbox'][2] < 450]
-        assert len(infos) == 18, (path, len(infos))
+        assert len(infos) == OLD, (path, len(infos))
         infos.sort(key=lambda i: (i['bbox'][1] > 745, i['bbox'][0]))
         items = [('x', i['xref'], fitz.Rect(i['bbox'])) for i in infos]
         # new logos: size like neighbours (max w 40.5, max h 27)
@@ -35,7 +39,8 @@ def patch(path):
         slot = (X1 - X0) / PER
         for n, (kind, src, r) in enumerate(items):
             row, col = divmod(n, PER)
-            w, h = r.width * S, r.height * S
+            k = S_OLD if kind == 'x' else S
+            w, h = r.width * k, r.height * k
             cx = X0 + slot * (col + .5); cy = ROWY[row]
             rect = fitz.Rect(cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)
             if kind == 'x': p.insert_image(rect, xref=src)
