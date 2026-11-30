@@ -32,6 +32,7 @@
   .logo img { display: block; }
   .ch { width: 156px; text-align: center; margin-bottom: 30px; }
   .ch .ph { width: 102px; height: 102px; border-radius: 50%; border: 3px solid var(--navy); overflow: hidden; margin: 0 auto 14px; background: #e8eaf0; }
+  .ch .ph.ini { display: flex; align-items: center; justify-content: center; background: var(--navy); color: #fff; font-weight: 800; font-size: 34px; letter-spacing: .04em; }
   .ch .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .ch .t { font-size: 11.5px; font-weight: 700; letter-spacing: .14em; color: var(--sub); text-transform: uppercase; }
   .ch .n { font-size: 15.5px; font-weight: 500; line-height: 1.25; margin-top: 3px; }
@@ -100,8 +101,9 @@ const load = src => new Promise(r => { const i = new Image(); i.onload = () => r
     document.getElementById('sub').textContent = 'Elected officials standing with New York’s child care providers';
     const seen = new Map();
     for (const li of doc.querySelectorAll('#champions li')) {
-      const b = li.querySelector('b'), img = li.querySelector('img');
-      if (!b || !img) continue;
+      if (li.classList.contains('ph')) continue;  // the "Your name here" sign-on card
+      const b = li.querySelector('b'), img = li.querySelector('img'), ini = li.querySelector('span.badge');
+      if (!b || !(img || ini)) continue;  // no photo yet: show the page's initials badge instead
       let full = b.textContent.trim().replace(/,\s*R\.N\.$/, '');
       let t, name;
       if (/^Sen\. /.test(full)) { t = 'Sen.'; name = full.slice(5); }
@@ -111,7 +113,7 @@ const load = src => new Promise(r => { const i = new Image(); i.onload = () => r
       const elect = li.classList.contains('elect');
       if (elect) t = t.replace(/\.$/, '') + '.-elect';
       if (seen.has(name) && (elect || !seen.get(name).elect)) continue;
-      seen.set(name, { t, name, elect, src: new URL(img.getAttribute('src'), base).href });
+      seen.set(name, { t, name, elect, src: img ? new URL(img.getAttribute('src'), base).href : null, ini: img ? '' : ini.textContent.trim() });
     }
     const split = n => { const two = TWO_WORD_LAST.find(l => n.endsWith(' ' + l)); const last = two || n.split(' ').pop(); return [n.slice(0, n.length - last.length).trim(), last]; };
     const list = [...seen.values()].map(c => ({ ...c, parts: split(c.name) }))
@@ -119,7 +121,8 @@ const load = src => new Promise(r => { const i = new Image(); i.onload = () => r
     for (const c of list) {
       const d = document.createElement('div'); d.className = 'ch';
       const ph = document.createElement('div'); ph.className = 'ph';
-      const img = await load(c.src); img.alt = ''; ph.appendChild(img);
+      if (c.src) { const img = await load(c.src); img.alt = ''; ph.appendChild(img); }
+      else { ph.classList.add('ini'); ph.textContent = c.ini; }
       const t = document.createElement('div'); t.className = 't'; t.textContent = c.t;
       const n = document.createElement('div'); n.className = 'n'; n.innerHTML = '';
       n.append(c.parts[0], document.createElement('br'), c.parts[1]);
