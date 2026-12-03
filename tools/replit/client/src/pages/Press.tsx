@@ -6,8 +6,20 @@ import gothamistThumb from "@assets/Screenshot_2026-08-07_at_4.15.16_PM_17861337
 import statementThumb from "@assets/Screenshot_2026-08-14_at_9.24.29_AM_1786713887675.png";
 import gothamistFreeThumb from "@assets/gothamist_free_childcare_2026-08-13.webp";
 import shirleyLetterThumb from "@assets/shirley-letter-2026-11-25.jpg";
+import releasePayOurProvidersLaunchThumb from "@assets/pop-launch-2026-12-02.jpg";
 
 const featuredLinks = [
+  {
+    id: "pay-our-providers-launch",
+    outlet: "POP",
+    type: "Press release",
+    date: "December 2, 2026",
+    icon: FileText,
+    title: "Child Care Providers Launch \"Pay Our Providers\" Campaign in NYC and Albany for Shirley Chisholm's Birthday",
+    url: "/releases/pay-our-providers-launch/",
+    buttonText: "Read the release · Photos & video",
+    thumbnail: releasePayOurProvidersLaunchThumb,
+  },
   {
     id: "shirley-letter",
     outlet: "POP",
