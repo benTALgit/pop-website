@@ -7,6 +7,9 @@ import statementThumb from "@assets/Screenshot_2026-08-14_at_9.24.29_AM_17867138
 import gothamistFreeThumb from "@assets/gothamist_free_childcare_2026-08-13.webp";
 import shirleyLetterThumb from "@assets/shirley-letter-2026-11-25.jpg";
 import releasePayOurProvidersLaunchThumb from "@assets/pop-launch-2026-12-02.jpg";
+import journalNewsAlbanyThumb from "@assets/journal-news-albany-2026-12-03.jpg";
+import poughkeepsieJournalAlbanyThumb from "@assets/poughkeepsie-journal-albany-2026-12-03.jpg";
+import harlemWorldLaunchThumb from "@assets/harlem-world-pop-launch-2026-12-02.jpg";
 
 const featuredLinks = [
   {
@@ -21,6 +24,7 @@ const featuredLinks = [
       { label: "Watch the video", url: "https://www.lohud.com/videos/news/politics/2026/12/03/why-nys-child-care-workers-are-pushing-for-higher-pay/93058081007/" },
       { label: "Archived copy", url: "https://archive.ph/z15nl" },
     ],
+    thumbnail: journalNewsAlbanyThumb,
   },
   {
     id: "poughkeepsie-journal-4b-ask",
@@ -34,6 +38,7 @@ const featuredLinks = [
       { label: "Read the story", url: "https://www.poughkeepsiejournal.com/story/news/2026/12/03/ny-child-care-advocates-ask-for-4b-to-raise-pay-fund-universal-care/93062722007/" },
       { label: "Archived copy", url: "https://archive.ph/iVIfv" },
     ],
+    thumbnail: poughkeepsieJournalAlbanyThumb,
   },
   {
     id: "harlem-world-pop-launch",
@@ -43,6 +48,7 @@ const featuredLinks = [
     icon: Newspaper,
     title: "Child Care Providers Launch \"Pay Our Providers\" Campaign Honoring Shirley Chisholm's Birthday",
     url: "https://www.harlemworldmagazine.com/child-care-providers-launch-pay-our-providers-campaign-in-nyc-and-albany-for-shirley-chisholms-birthday/",
+    thumbnail: harlemWorldLaunchThumb,
   },
   {
     id: "pay-our-providers-launch",
