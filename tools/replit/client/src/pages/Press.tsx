@@ -1,4 +1,4 @@
-import { ExternalLink, FileText, Newspaper, Radio } from "lucide-react";
+import { ExternalLink, FileText, Newspaper, Radio, Video } from "lucide-react";
 import mayorPresser01 from "@assets/mayor-presser-2026-10-05-01.jpg";
 import amnyOpedThumb from "@assets/amny-oped-2026-11-08.jpg";
 import jointStatementThumb from "@assets/mayor-fcc-roundtable-2026-06-24.jpg";
@@ -7,8 +7,49 @@ import statementThumb from "@assets/Screenshot_2026-08-14_at_9.24.29_AM_17867138
 import gothamistFreeThumb from "@assets/gothamist_free_childcare_2026-08-13.webp";
 import shirleyLetterThumb from "@assets/shirley-letter-2026-11-25.jpg";
 import releasePayOurProvidersLaunchThumb from "@assets/pop-launch-2026-12-02.jpg";
+import journalNewsAlbanyThumb from "@assets/journal-news-albany-2026-12-03.jpg";
+import poughkeepsieJournalAlbanyThumb from "@assets/poughkeepsie-journal-albany-2026-12-03.jpg";
+import harlemWorldLaunchThumb from "@assets/harlem-world-pop-launch-2026-12-02.jpg";
 
 const featuredLinks = [
+  {
+    id: "lohud-albany-higher-pay",
+    outlet: "The Journal News",
+    type: "Video",
+    date: "December 3, 2026",
+    icon: Video,
+    title: "Why NYS child care workers are pushing for higher pay",
+    url: "https://www.lohud.com/videos/news/politics/2026/12/03/why-nys-child-care-workers-are-pushing-for-higher-pay/93058081007/",
+    links: [
+      { label: "Watch the video", url: "https://www.lohud.com/videos/news/politics/2026/12/03/why-nys-child-care-workers-are-pushing-for-higher-pay/93058081007/" },
+      { label: "Archived copy", url: "https://archive.ph/z15nl" },
+    ],
+    thumbnail: journalNewsAlbanyThumb,
+  },
+  {
+    id: "poughkeepsie-journal-4b-ask",
+    outlet: "Poughkeepsie Journal",
+    type: "Article",
+    date: "December 3, 2026",
+    icon: Newspaper,
+    title: "NY child care advocates ask for $4B to raise pay, fund universal care",
+    url: "https://www.poughkeepsiejournal.com/story/news/2026/12/03/ny-child-care-advocates-ask-for-4b-to-raise-pay-fund-universal-care/93062722007/",
+    links: [
+      { label: "Read the story", url: "https://www.poughkeepsiejournal.com/story/news/2026/12/03/ny-child-care-advocates-ask-for-4b-to-raise-pay-fund-universal-care/93062722007/" },
+      { label: "Archived copy", url: "https://archive.ph/iVIfv" },
+    ],
+    thumbnail: poughkeepsieJournalAlbanyThumb,
+  },
+  {
+    id: "harlem-world-pop-launch",
+    outlet: "Harlem World Magazine",
+    type: "Article",
+    date: "December 2, 2026",
+    icon: Newspaper,
+    title: "Child Care Providers Launch \"Pay Our Providers\" Campaign Honoring Shirley Chisholm's Birthday",
+    url: "https://www.harlemworldmagazine.com/child-care-providers-launch-pay-our-providers-campaign-in-nyc-and-albany-for-shirley-chisholms-birthday/",
+    thumbnail: harlemWorldLaunchThumb,
+  },
   {
     id: "pay-our-providers-launch",
     outlet: "POP",
@@ -140,11 +181,12 @@ export default function Press() {
 
         <div className="grid items-start sm:grid-cols-2 gap-6">
           {featuredLinks.map((link) => {
-            const Wrapper = link.url ? "a" : "div";
+            const multi = "links" in link && link.links;
+            const Wrapper = link.url && !multi ? "a" : "div";
             return (
             <Wrapper
               key={link.id}
-              {...(link.url
+              {...(link.url && !multi
                 ? { href: link.url, target: "_blank", rel: "noopener noreferrer" }
                 : {})}
               className="group flex flex-col border border-border bg-card overflow-hidden hover:border-primary transition-colors"
@@ -184,7 +226,22 @@ export default function Press() {
               <h2 className="font-display text-lg sm:text-xl text-foreground leading-snug mb-4 group-hover:text-primary transition-colors">
                 {link.title}
               </h2>
-              {link.url && (
+              {multi ? (
+                <div className="flex flex-wrap gap-x-5 gap-y-2">
+                  {multi.map((l) => (
+                    <a
+                      key={l.url}
+                      href={l.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-foreground/60 text-sm hover:text-primary transition-colors"
+                    >
+                      {l.label}
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  ))}
+                </div>
+              ) : link.url && (
                 <span className="inline-flex items-center gap-1.5 text-foreground/60 text-sm group-hover:text-primary transition-colors">
                   {"buttonText" in link
                     ? link.buttonText
