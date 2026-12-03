@@ -36,6 +36,15 @@ const featuredLinks = [
     ],
   },
   {
+    id: "harlem-world-pop-launch",
+    outlet: "Harlem World Magazine",
+    type: "Article",
+    date: "December 2, 2026",
+    icon: Newspaper,
+    title: "Child Care Providers Launch \"Pay Our Providers\" Campaign Honoring Shirley Chisholm's Birthday",
+    url: "https://www.harlemworldmagazine.com/child-care-providers-launch-pay-our-providers-campaign-in-nyc-and-albany-for-shirley-chisholms-birthday/",
+  },
+  {
     id: "pay-our-providers-launch",
     outlet: "POP",
     type: "Press release",
