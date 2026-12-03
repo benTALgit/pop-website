@@ -11,15 +11,28 @@ import releasePayOurProvidersLaunchThumb from "@assets/pop-launch-2026-12-02.jpg
 const featuredLinks = [
   {
     id: "lohud-albany-higher-pay",
-    outlet: "lohud",
+    outlet: "The Journal News",
     type: "Video",
     date: "December 3, 2026",
     icon: Video,
     title: "Why NYS child care workers are pushing for higher pay",
     url: "https://www.lohud.com/videos/news/politics/2026/12/03/why-nys-child-care-workers-are-pushing-for-higher-pay/93058081007/",
     links: [
-      { label: "Watch on lohud", url: "https://www.lohud.com/videos/news/politics/2026/12/03/why-nys-child-care-workers-are-pushing-for-higher-pay/93058081007/" },
+      { label: "Watch the video", url: "https://www.lohud.com/videos/news/politics/2026/12/03/why-nys-child-care-workers-are-pushing-for-higher-pay/93058081007/" },
       { label: "Archived copy", url: "https://archive.ph/z15nl" },
+    ],
+  },
+  {
+    id: "poughkeepsie-journal-4b-ask",
+    outlet: "Poughkeepsie Journal",
+    type: "Article",
+    date: "December 3, 2026",
+    icon: Newspaper,
+    title: "NY child care advocates ask for $4B to raise pay, fund universal care",
+    url: "https://www.poughkeepsiejournal.com/story/news/2026/12/03/ny-child-care-advocates-ask-for-4b-to-raise-pay-fund-universal-care/93062722007/",
+    links: [
+      { label: "Read the story", url: "https://www.poughkeepsiejournal.com/story/news/2026/12/03/ny-child-care-advocates-ask-for-4b-to-raise-pay-fund-universal-care/93062722007/" },
+      { label: "Archived copy", url: "https://archive.ph/iVIfv" },
     ],
   },
   {
