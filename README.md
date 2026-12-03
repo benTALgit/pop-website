@@ -2,7 +2,7 @@
 
 Pages for Providers Organized for Power (POP), served by GitHub Pages at popny.org.
 
-- `dec2/`: registration form for the Dec 2 Pay Our Providers launch (popny.org/dec2)
+- `dec2/`: the Dec 2, 2026 launch has passed, so popny.org/dec2 now forwards to the campaign page. The registration page is kept in `archive/dec2-launch-registration/`; `dec2/assets/` stays because other pages use its photos and logos
 - `pay/`: Pay Our Providers campaign page (popny.org/pay)
 - `pay/toolkit/`: social media kit, one-pagers and launch flyer (popny.org/pay/toolkit)
 - `pay/endorse/`: endorsement form (popny.org/pay/endorse)
