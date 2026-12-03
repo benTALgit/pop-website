@@ -3,7 +3,6 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { JOIN_PAGE_ENABLED } from "@/lib/siteFeatures";
 import { Play, X, ChevronRight } from "lucide-react";
-import Dec2Featured from "@/components/homepage-coming-up/Dec2Featured";
 import { eventItems } from "./Media";
 import thumbProvidersSpeakOut from "@assets/IG_THUMBNAILS_TEMPLATE_2_1776174231461.PNG";
 import thumbFightContinues from "@assets/IG_THUMBNAILS_TEMPLATE_(2)_1776174269577.png";
@@ -434,12 +433,52 @@ function MembersSection() {
   );
 }
 
+// Latest news, shown first on the homepage. Swap in the next item when there's newer news.
+function NewsSection() {
+  return (
+    <section id="news" className="py-14 sm:py-20 bg-background" aria-labelledby="news-title">
+      <div className="max-w-6xl mx-auto px-6 sm:px-12">
+        <div className="mb-8 border-t-4 border-primary pt-5">
+          <span className="font-display text-xs sm:text-sm text-primary tracking-[0.2em] uppercase">News</span>
+          <h2 id="news-title" className="mt-2 font-display text-3xl sm:text-4xl text-foreground">
+            ANNOUNCEMENT OF THE SHIRLEY CHISHOLM EARLY CHILDHOOD EDUCATOR PAY EQUITY ACT
+          </h2>
+        </div>
+        <div className="grid gap-8 sm:grid-cols-[minmax(0,260px)_1fr] sm:items-center">
+          <a href="/pay-equity-act/" className="block max-w-[260px] border border-foreground/15 shadow-md transition-transform hover:-translate-y-1" aria-label="Read the policy proposal">
+            <img src="/pay-equity-act/cover.jpg" alt="Cover of the policy proposal: Shirley Chisholm ECE Pay Equity Act" width={765} height={990} className="block w-full h-auto" />
+          </a>
+          <div>
+            <p className="font-display text-sm uppercase tracking-wide text-primary">Announced December 2, 2026</p>
+            <p className="mt-3 text-lg leading-relaxed text-foreground/85 max-w-2xl">
+              On Shirley Chisholm&rsquo;s 102nd birthday, providers, parents and elected champions announced the Shirley Chisholm Early Childhood Educator Pay Equity Act, which would create a statewide salary scale and career ladder for child care educators in every setting. Read the policy proposal from the Empire State Campaign for Child Care and POP.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a href="/pay-equity-act/" className="inline-flex min-h-12 items-center gap-2 bg-primary px-6 font-display text-sm uppercase tracking-wider text-primary-foreground hover:opacity-90">
+                Read the proposal <ChevronRight className="h-4 w-4" />
+              </a>
+              <a href="/pay-equity-act/shirley-chisholm-ece-pay-equity-act.pdf" download className="inline-flex min-h-12 items-center gap-2 border-2 border-primary px-6 font-display text-sm uppercase tracking-wider text-primary hover:text-foreground hover:border-foreground">
+                Download the PDF
+              </a>
+            </div>
+            <a href="/releases/pay-our-providers-launch/" className="mt-5 inline-flex items-center gap-2 font-display text-xs uppercase tracking-wider text-foreground hover:text-primary">
+              Read the launch press release <ChevronRight className="h-4 w-4" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// Upcoming events from the events list. Each one drops off the homepage once its date
+// has passed, and the whole section hides when nothing is coming up.
 function ComingUpSection() {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
   const upcoming = eventItems
     .filter((event) => {
-      if (event.status !== "upcoming" || event.id === "e-2026-12-02") return false;
+      if (event.status !== "upcoming") return false;
       const eventDate = new Date(event.date);
       if (Number.isNaN(eventDate.getTime())) return false;
       eventDate.setHours(0, 0, 0, 0);
@@ -447,37 +486,33 @@ function ComingUpSection() {
     })
     .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
 
+  if (upcoming.length === 0) return null;
+
   return (
-    <section id="coming-up" className="py-14 sm:py-20 bg-background" aria-labelledby="coming-up-title">
+    <section id="coming-up" className="pb-14 sm:pb-20 bg-background" aria-labelledby="coming-up-title">
       <div className="max-w-6xl mx-auto px-6 sm:px-12">
-        <div className="mb-8 border-t-4 border-primary pt-5">
+        <div className="mb-6 border-t-4 border-primary pt-5">
           <span className="font-display text-xs sm:text-sm text-primary tracking-[0.2em] uppercase">On the calendar</span>
           <h2 id="coming-up-title" className="mt-2 font-display text-3xl sm:text-4xl text-foreground">COMING UP</h2>
         </div>
-        <Dec2Featured />
-        {upcoming.length > 0 && (
-          <div>
-            <h3 className="mb-3 font-display text-lg uppercase tracking-wide text-foreground">More upcoming events</h3>
-            <div className="divide-y divide-border border-y border-border">
-              {upcoming.map((event) => (
-                <article key={event.id} className="grid gap-3 py-5 sm:grid-cols-[170px_1fr_auto] sm:items-center sm:gap-6">
-                  <div className="font-display text-sm uppercase tracking-wide text-primary">
-                    {event.date}{event.time ? <span className="block text-xs normal-case tracking-normal text-foreground/55">{event.time}</span> : null}
-                  </div>
-                  <div>
-                    <h3 className="font-display text-lg leading-snug text-foreground">{event.title}</h3>
-                    {event.location && <p className="mt-1 text-sm text-foreground/60">{event.location}</p>}
-                  </div>
-                  {event.link && event.linkLabel && (
-                    <a href={event.link} target={event.openLinkInNewTab ? "_blank" : undefined} rel={event.openLinkInNewTab ? "noreferrer" : undefined} className="inline-flex min-h-10 items-center gap-2 font-display text-xs uppercase tracking-wider text-foreground hover:text-primary">
-                      {event.linkLabel}<ChevronRight className="h-4 w-4" />
-                    </a>
-                  )}
-                </article>
-              ))}
-            </div>
-          </div>
-        )}
+        <div className="divide-y divide-border border-y border-border">
+          {upcoming.map((event) => (
+            <article key={event.id} className="grid gap-3 py-5 sm:grid-cols-[170px_1fr_auto] sm:items-center sm:gap-6">
+              <div className="font-display text-sm uppercase tracking-wide text-primary">
+                {event.date}{event.time ? <span className="block text-xs normal-case tracking-normal text-foreground/55">{event.time}</span> : null}
+              </div>
+              <div>
+                <h3 className="font-display text-lg leading-snug text-foreground">{event.title}</h3>
+                {event.location && <p className="mt-1 text-sm text-foreground/60">{event.location}</p>}
+              </div>
+              {event.link && event.linkLabel && (
+                <a href={event.link} target={event.openLinkInNewTab ? "_blank" : undefined} rel={event.openLinkInNewTab ? "noreferrer" : undefined} className="inline-flex min-h-10 items-center gap-2 font-display text-xs uppercase tracking-wider text-foreground hover:text-primary">
+                  {event.linkLabel}<ChevronRight className="h-4 w-4" />
+                </a>
+              )}
+            </article>
+          ))}
+        </div>
         <div className="mt-6">
           <Link href="/events" className="inline-flex items-center gap-2 font-display text-sm uppercase tracking-wider text-primary hover:text-foreground">
             See all events <ChevronRight className="h-4 w-4" />
@@ -492,6 +527,7 @@ export default function Home() {
   return (
     <div>
       <HeroSection />
+      <NewsSection />
       <ComingUpSection />
       <VideoGallery />
       <MembersSection />
