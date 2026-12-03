@@ -9,6 +9,7 @@ Pages for Providers Organized for Power (POP), served by GitHub Pages at popny.o
 - `pay/testify/`, `testify/`, `testifica/`: the Oct 29, 2026 hearing sign-up is over, so these now forward to the campaign page. The page and testimony guide are kept in `archive/oct29-hearing-testify/` (see its README to reuse them for the next hearing)
 - `captains/`: the campaign team's district captains map (popchildcare.org/captains), behind a team password. See "District captains" below
 - `releases/<slug>/`: POP press releases with their photo gallery and video (popchildcare.org/releases/<slug>/), linked from the Press tab. See "Press releases" below
+- `pay-equity-act/`: the Shirley Chisholm ECE Pay Equity Act policy proposal (popchildcare.org/pay-equity-act/): the PDF to download, the pages to read on the site, and `cover.jpg`, the thumbnail the homepage News section uses. Copy the folder into Replit's `client/public/pay-equity-act/`
 - `index.html`: sends visitors to popchildcare.org
 
 popchildcare.org is the main site and serves these same pages. On popny.org, each page forwards to the same path on popchildcare.org, so the short links never show an old copy.
