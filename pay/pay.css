@@ -330,6 +330,23 @@ dialog.join::backdrop { background: rgba(31,26,26,.5); }
 .join-native fieldset label { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; font-size: 15px; }
 .join-native input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--coral-deep); }
 .jf-trap { position: absolute; left: -9999px; }
+.pledge-text { margin: 0 0 18px; padding: 14px 16px; background: var(--card); font-size: 15px; line-height: 1.45; }
+.pledge-text p { margin: 0 0 8px; }
+.pledge-text .pt-h { font-weight: 800; margin-top: 12px; }
+.pledge-text ul { margin: 0; padding-left: 20px; }
+.pledge-text li { margin: 0 0 5px; }
+.jf-lbl { font-weight: 700; font-size: 14px; }
+.jf-hint { font-size: 13px; opacity: .75; }
+.org-dd { position: relative; }
+.org-dd summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 0 10px; border: 2px solid var(--ink); background: var(--card); font: 500 16px 'Libre Franklin', sans-serif; cursor: pointer; }
+.org-dd summary::-webkit-details-marker { display: none; }
+.org-dd summary::after { content: ""; flex: none; width: 8px; height: 8px; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: translateY(-2px) rotate(45deg); }
+.org-dd[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+.org-sum { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.org-list { max-height: 240px; overflow-y: auto; padding: 6px 0; border: 2px solid var(--ink); border-top: 0; background: var(--paper); }
+.join-native .org-list label { display: flex; align-items: center; gap: 10px; padding: 7px 12px; font-weight: 500; font-size: 15px; cursor: pointer; }
+.join-native .org-list label:hover { background: var(--card); }
+.join-native .org-list input[type=checkbox] { flex: none; }
 .join-native .join-err { margin: 0 0 12px !important; }
 
 /* Legislative goal banner, estimate labels, and the ask for elected officials */

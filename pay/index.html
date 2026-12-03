@@ -499,7 +499,22 @@
     <button type="button" class="join-x" aria-label="Close">&times;</button>
   </div>
   <form class="join-native" novalidate>
-    <p class="join-pledge" data-es="Me comprometo a unirme a la campaña Pay Our Providers.">I commit to join the campaign to Pay Our Providers.</p>
+    <p class="join-pledge" data-es="Me comprometo a apoyar a Providers Organized for Power (POP) y a unirme a la campaña Pay Our Providers.">I pledge to stand with Providers Organized for Power (POP) and join the campaign to Pay Our Providers.</p>
+    <div class="pledge-text">
+      <p data-es="El cuidado infantil es el trabajo que hace posible todos los demás trabajos. Las personas proveedoras de cuidado infantil sostienen nuestros barrios, pero demasiadas reciben salarios de pobreza por un trabajo del que depende todo el estado. Nueva York está construyendo el cuidado infantil universal, y no se puede construir sobre salarios de pobreza.">Child care is the work that makes all work possible. Providers hold our neighborhoods together, but too many are paid poverty wages for work our whole state depends on. New York is building universal child care, and it can't be built on poverty wages.</p>
+      <p class="pt-h" data-es="POP es una coalición de personas proveedoras de cuidado infantil, familias, sindicatos y organizaciones comunitarias. En la sesión legislativa de 2027 luchamos por:">POP is a coalition of child care providers, parents and families, labor unions and community organizations. In the 2027 legislative session, we're fighting for:</p>
+      <ul>
+        <li data-es="Justicia salarial: salarios dignos garantizados por ley estatal, con una escala salarial y oportunidades de crecimiento profesional para quienes cuidan a la niñez en todos los entornos.">Pay justice: thriving wages guaranteed in State law, with a statewide salary scale and career ladder for providers in every setting.</li>
+        <li data-es="Cuidado infantil universal: fondos completos para los programas que las familias necesitan, empezando por CCAP, para que ninguna familia elegible quede en lista de espera.">Universal child care: full funding for the programs families need, starting with CCAP, so no eligible family is left on a waitlist.</li>
+        <li data-es="Un presupuesto estatal y políticas que apoyen a la niñez, a las familias y a las personas que les cuidan, sin que el costo caiga sobre las familias ni sobre quienes proveen el cuidado.">A State budget and policies that support children, families and the people who care for them, without passing the cost on to parents or providers.</li>
+      </ul>
+      <p class="pt-h" data-es="Al firmar, me comprometo a:">By signing, I commit to:</p>
+      <ul>
+        <li data-es="Sumar mi nombre y mi voz a la campaña Pay Our Providers.">Add my name and voice to the Pay Our Providers campaign.</li>
+        <li data-es="Mantenerme al tanto y pasar a la acción, desde contactar a mis representantes hasta participar en eventos en mi comunidad.">Stay informed and take action, from contacting my legislators to showing up at events in my community.</li>
+        <li data-es="Correr la voz entre otras personas proveedoras, familias y gente del barrio que cree que toda la niñez merece un cuidado de calidad, y que cada persona proveedora merece que se le pague lo que vale.">Spread the word to other providers, parents and neighbors who believe every child deserves quality care, and every provider deserves to be paid what they're worth.</li>
+      </ul>
+    </div>
     <div class="jf-grid">
       <label><span data-es="Nombre">First name</span><input name="first_name" autocomplete="given-name" required></label>
       <label><span data-es="Apellido">Last name</span><input name="last_name" autocomplete="family-name" required></label>
@@ -508,18 +523,26 @@
       <label><span data-es="¿Quién eres?">Who are you?</span>
         <select name="supporter" required>
           <option value="" data-es="Elige uno">Choose one</option>
-          <option value="Provider" data-es="Proveedora de cuidado infantil">Child care provider</option>
+          <option value="Provider" data-es="Persona proveedora de cuidado infantil">Child care provider</option>
           <option value="Parent" data-es="Madre, padre o familia">Parent or family member</option>
           <option value="Union Member " data-es="Miembro de un sindicato">Union member</option>
-          <option value="Advocate" data-es="Defensora o aliada">Advocate or ally</option>
+          <option value="Advocate" data-es="Persona defensora o aliada">Advocate or ally</option>
           <option value="Other" data-es="Otro">Other</option>
         </select>
       </label>
       <label><span data-es="Código postal (para ponerte en el mapa)">Zip code (puts you on the map)</span><input name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" required></label>
     </div>
+    <div class="jf-wide jf-orgs">
+      <span id="joinOrgsL" class="jf-lbl" data-es="¿Eres integrante de una organización de la coalición POP?">Are you a member of a POP Coalition organization?</span>
+      <details class="org-dd">
+        <summary aria-describedby="joinOrgsL"><span class="org-sum">Choose all that apply</span></summary>
+        <div class="org-list" role="group" aria-labelledby="joinOrgsL"></div>
+      </details>
+      <small class="jf-hint" data-es="Puedes elegir más de una. Déjalo en blanco si no eres integrante.">You can choose more than one. Leave it blank if you're not a member.</small>
+    </div>
     <input name="website" tabindex="-1" autocomplete="off" class="jf-trap" aria-hidden="true">
     <p class="join-err" role="alert" hidden></p>
-    <button type="submit" class="btn primary" data-es="Me uno">Sign on</button>
+    <button type="submit" class="btn primary" data-es="Firmo el compromiso">Sign the pledge</button>
   </form>
 </dialog>
 <dialog id="rep-send" class="join" aria-labelledby="repSendH"></dialog>
@@ -587,6 +610,37 @@
     if (!dlg || !dlg.showModal) return;
     var native = dlg.querySelector('.join-native'), nerr = native.querySelector('.join-err');
     var zip = '', zips = null, lang = 'en';
+    // POP coalition members: the Airtable Organizations rows with "Coalition Member" ticked. The page asks the
+    // pledge API for the live list (GET /orgs) and uses this copy until then, or if the API can't be reached.
+    var ORGS = ['Alliance for Quality Education (AQE)', 'Citizen Action of New York', 'Consortium for Worker Education', 'CSEA / VOICE', 'Day Care Council of New York', 'DC 37, AFSCME', 'ECE on the Move', 'Empire State Campaign for Child Care', 'ILR Worker Institute (Cornell)', 'Las Doñas', 'Make the Road New York', 'MomsRising', 'New York Communities for Change', 'New York Union Child Care Coalition', 'The Action Lab', 'UFT (United Federation of Teachers)', 'Western New York Child Care Action Team'];
+    var orgDd = dlg.querySelector('.org-dd'), orgList = orgDd.querySelector('.org-list'), orgSum = orgDd.querySelector('.org-sum');
+    var ORG_SUM = { en: ['Choose all that apply', ' selected'], es: ['Elige todas las que correspondan', ' elegidas'] };
+    function picked() {
+      return Array.prototype.map.call(orgList.querySelectorAll('input:checked'), function (c) { return c.value; });
+    }
+    function updateSum() {
+      var p = picked(), t = ORG_SUM[lang];
+      orgSum.textContent = !p.length ? t[0] : p.length === 1 ? p[0] : p.length + t[1];
+    }
+    function renderOrgs(names) {
+      var keep = picked();
+      orgList.innerHTML = '';
+      names.slice().sort(function (a, b) { return a.localeCompare(b, 'en', { sensitivity: 'base' }); }).forEach(function (n) {
+        var l = document.createElement('label'), c = document.createElement('input'), t = document.createElement('span');
+        c.type = 'checkbox'; c.name = 'organizations'; c.value = n; c.checked = keep.indexOf(n) > -1;
+        c.addEventListener('change', updateSum);
+        t.textContent = n; l.appendChild(c); l.appendChild(t); orgList.appendChild(l);
+      });
+      updateSum();
+    }
+    renderOrgs(ORGS);
+    if (JOIN_URL) fetch(JOIN_URL + '/orgs').then(function (r) { return r.json(); }).then(function (r) {
+      if (r && r.orgs && r.orgs.length) renderOrgs(r.orgs);
+    }).catch(function () {});
+    // Close the list when someone clicks or tabs away from it.
+    dlg.addEventListener('click', function (e) { if (orgDd.open && !orgDd.contains(e.target)) orgDd.open = false; });
+    orgDd.addEventListener('focusout', function (e) { if (e.relatedTarget && !orgDd.contains(e.relatedTarget)) orgDd.open = false; });
+    orgDd.addEventListener('keydown', function (e) { if (e.key === 'Escape' && orgDd.open) { e.preventDefault(); e.stopPropagation(); orgDd.open = false; orgDd.querySelector('summary').focus(); } });
     var MSG = {
       en: { name: 'Add your first and last name.', email: 'Check your email address.', who: 'Choose who you are.', zip: 'Enter a 5-digit zip code.', fail: 'That didn’t go through. Please try again in a moment.', sending: 'Sending…' },
       es: { name: 'Escribe tu nombre y apellido.', email: 'Revisa tu correo electrónico.', who: 'Elige quién eres.', zip: 'Escribe un código postal de 5 dígitos.', fail: 'No se pudo enviar. Inténtalo de nuevo en un momento.', sending: 'Enviando…' }
@@ -603,6 +657,7 @@
       });
       Array.prototype.forEach.call(dlg.querySelectorAll('[data-lang]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === l)); });
       nerr.hidden = true;
+      updateSum();
     }
     Array.prototype.forEach.call(dlg.querySelectorAll('[data-lang]'), function (b) {
       b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); });
@@ -613,10 +668,12 @@
       loadZips();
       nerr.hidden = true;
       if (!dlg.open) dlg.showModal();
-      native.elements.first_name.focus();
+      // Start at the top so the pledge text is read first, even on phones.
+      native.elements.first_name.focus({ preventScroll: true });
+      native.scrollTop = 0;
     }
     function done() {
-      dlg.close(); native.reset();
+      dlg.close(); native.reset(); orgDd.open = false; updateSum();
       try { localStorage.setItem('pop-join-zip', zip); } catch (e) {}
       light(zip, true);
     }
@@ -627,6 +684,7 @@
       d.zip = d.zip.replace(/\D/g, '');
       d.supporter = el.supporter.value ? [el.supporter.value] : []; // untrimmed: some Airtable choices end in a space
       d.language = [lang === 'es' ? 'Spanish' : 'English']; // the language they signed on in
+      d.organizations = picked(); // POP coalition organizations they belong to (none is fine)
       var bad = !d.first_name || !d.last_name ? m.name : !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email) ? m.email : !d.supporter.length ? m.who : d.zip.length !== 5 ? m.zip : '';
       if (bad) { nerr.textContent = bad; nerr.hidden = false; return; }
       zip = d.zip;
