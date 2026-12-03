@@ -8,6 +8,7 @@ Pages for Providers Organized for Power (POP), served by GitHub Pages at popny.o
 - `pay/endorse/`: endorsement form (popny.org/pay/endorse)
 - `pay/testify/`, `testify/`, `testifica/`: the Oct 29, 2026 hearing sign-up is over, so these now forward to the campaign page. The page and testimony guide are kept in `archive/oct29-hearing-testify/` (see its README to reuse them for the next hearing)
 - `captains/`: the campaign team's district captains map (popchildcare.org/captains), behind a team password. See "District captains" below
+- `releases/<slug>/`: POP press releases with their photo gallery and video (popchildcare.org/releases/<slug>/), linked from the Press tab. See "Press releases" below
 - `index.html`: sends visitors to popchildcare.org
 
 popchildcare.org is the main site and serves these same pages. On popny.org, each page forwards to the same path on popchildcare.org, so the short links never show an old copy.
@@ -51,3 +52,16 @@ and reads and writes two Airtable tables in the POP base: "District Captains" (o
 popchildcare.org serves this file straight from the `main` branch here, so changing the look is just editing
 `captains/index.html` and merging; it shows up on the site within about five minutes, with no Replit redeploy.
 On popny.org the page forwards to popchildcare.org like the others.
+
+## Press releases
+
+The Press tab (popchildcare.org/press) is a React page that lives in Replit (`client/src/pages/Press.tsx`).
+`tools/replit/client/src/pages/Press.tsx` is an exact copy of it; card thumbnails live in Replit's `attached_assets/`
+(copies in `tools/replit/attached_assets/`). A POP release gets its own static page here at `releases/<slug>/`
+(not under `/press/`, because a static folder there would make Express redirect /press to /press/).
+
+To add one: write `releases/<slug>/spec.json` (fields are described at the top of `tools/press/new-release.py`), run
+`python3 tools/press/new-release.py releases/<slug>/spec.json`, and paste the import and card it prints at the top of
+`featuredLinks` in the Press.tsx copy. To fix text later, edit spec.json and rerun with `--text-only`.
+After merging, copy into Replit: `releases/<slug>/**` to `client/public/releases/<slug>/`, the thumbnail to
+`attached_assets/`, and Press.tsx to `client/src/pages/Press.tsx`; then publish.
