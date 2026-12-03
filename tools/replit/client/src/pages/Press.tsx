@@ -1,4 +1,4 @@
-import { ExternalLink, FileText, Newspaper, Radio } from "lucide-react";
+import { ExternalLink, FileText, Newspaper, Radio, Video } from "lucide-react";
 import mayorPresser01 from "@assets/mayor-presser-2026-10-05-01.jpg";
 import amnyOpedThumb from "@assets/amny-oped-2026-11-08.jpg";
 import jointStatementThumb from "@assets/mayor-fcc-roundtable-2026-06-24.jpg";
@@ -9,6 +9,19 @@ import shirleyLetterThumb from "@assets/shirley-letter-2026-11-25.jpg";
 import releasePayOurProvidersLaunchThumb from "@assets/pop-launch-2026-12-02.jpg";
 
 const featuredLinks = [
+  {
+    id: "lohud-albany-higher-pay",
+    outlet: "lohud",
+    type: "Video",
+    date: "December 3, 2026",
+    icon: Video,
+    title: "Why NYS child care workers are pushing for higher pay",
+    url: "https://www.lohud.com/videos/news/politics/2026/12/03/why-nys-child-care-workers-are-pushing-for-higher-pay/93058081007/",
+    links: [
+      { label: "Watch on lohud", url: "https://www.lohud.com/videos/news/politics/2026/12/03/why-nys-child-care-workers-are-pushing-for-higher-pay/93058081007/" },
+      { label: "Archived copy", url: "https://archive.ph/z15nl" },
+    ],
+  },
   {
     id: "pay-our-providers-launch",
     outlet: "POP",
@@ -140,11 +153,12 @@ export default function Press() {
 
         <div className="grid items-start sm:grid-cols-2 gap-6">
           {featuredLinks.map((link) => {
-            const Wrapper = link.url ? "a" : "div";
+            const multi = "links" in link && link.links;
+            const Wrapper = link.url && !multi ? "a" : "div";
             return (
             <Wrapper
               key={link.id}
-              {...(link.url
+              {...(link.url && !multi
                 ? { href: link.url, target: "_blank", rel: "noopener noreferrer" }
                 : {})}
               className="group flex flex-col border border-border bg-card overflow-hidden hover:border-primary transition-colors"
@@ -184,7 +198,22 @@ export default function Press() {
               <h2 className="font-display text-lg sm:text-xl text-foreground leading-snug mb-4 group-hover:text-primary transition-colors">
                 {link.title}
               </h2>
-              {link.url && (
+              {multi ? (
+                <div className="flex flex-wrap gap-x-5 gap-y-2">
+                  {multi.map((l) => (
+                    <a
+                      key={l.url}
+                      href={l.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-foreground/60 text-sm hover:text-primary transition-colors"
+                    >
+                      {l.label}
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  ))}
+                </div>
+              ) : link.url && (
                 <span className="inline-flex items-center gap-1.5 text-foreground/60 text-sm group-hover:text-primary transition-colors">
                   {"buttonText" in link
                     ? link.buttonText
