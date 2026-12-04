@@ -58,18 +58,17 @@ def h2(t):
             f'font-weight:900;">{t}</h2>')
 
 def cols(blocks, gutter=20, total=544, valign="top"):
-    """Fluid-hybrid columns: side by side on desktop, stacked on phones, ghost table for Outlook."""
-    out = ['<div style="font-size:0;text-align:center;">',
-           '<!--[if mso]><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><![endif]-->']
+    """Side-by-side columns as a plain table with percentage widths, so they keep their shape at
+    whatever width the email platform gives the block (Bloomerang's is narrower than 600px)."""
+    tot = sum(w for w, _ in blocks)
+    tds = []
     for i, (w, inner) in enumerate(blocks):
-        padr = gutter if i < len(blocks) - 1 else 0
-        out.append(f'<!--[if mso]><td width="{w + padr}" valign="{valign}"><![endif]-->')
-        out.append(f'<div class="pop-col" style="display:inline-block;width:100%;max-width:{w + padr}px;vertical-align:{valign};'
-                   f'text-align:left;font-size:17px;">'
-                   f'<div class="pop-colin" style="padding:0 {padr}px 18px 0;">{inner}</div></div>')
-        out.append('<!--[if mso]></td><![endif]-->')
-    out.append('<!--[if mso]></tr></table><![endif]--></div>')
-    return "".join(out)
+        pl = 0 if i == 0 else gutter // 2
+        pr = 0 if i == len(blocks) - 1 else gutter // 2
+        tds.append(f'<td width="{100 * w / tot:.1f}%" valign="{valign}" style="padding:0 {pr}px 18px {pl}px;'
+                   f'text-align:left;">{inner}</td>')
+    return (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" '
+            f'style="table-layout:fixed;"><tr>{"".join(tds)}</tr></table>')
 
 # ---------- sections ----------
 LANG = "en"
@@ -95,9 +94,9 @@ def sections(lang, es_link=None, footer=False):
     # Hero photo + headline band
     parts.append(f'<tr><td style="padding:0;">{img(E + "hero.jpg", "Providers, parents and elected officials fill the stage at Hamilton-Madison House for the Pay Our Providers launch", 600, href=LINKS["release"])}</td></tr>')
     parts.append(row(
-        f'<h1 style="margin:0;font-family:{F};font-size:28px;line-height:1.2;color:#FFFFFF;font-weight:bold;">'
+        f'<h1 style="margin:0;font-family:{F};font-size:24px;line-height:1.2;color:#FFFFFF;font-weight:bold;">'
         f'{T("What an incredible week this has been!","¡Qué semana tan increíble!")}</h1>',
-        pad="20px 28px 20px 28px", bg=CORAL))
+        pad="18px 24px 18px 24px", bg=CORAL))
 
     # Greeting + Buffalo
     buffalo_text = (kicker(T("Monday &middot; Buffalo","Lunes &middot; Buffalo")) +
@@ -125,27 +124,29 @@ def sections(lang, es_link=None, footer=False):
           "el pago que las personas proveedoras merecen:")) +
         f'<p style="margin:0 0 16px 0;padding:12px 16px;border-left:5px solid {CORAL};background:{CHIP};'
         f'font-family:{FD};font-size:18px;line-height:1.3;color:{INK};font-weight:900;">'
-        f'{a(S + "/pay-equity-act/", "The Shirley Chisholm Early Childhood Educator Pay Equity Act", INK)}</p>' +
-        img(E + "photo-09.jpg", "Las Doñas members with their banner at the NYC launch", 324, href=LINKS["release"],
-            extra="border-radius:4px;", grow=True))
-    sidebar = (
-        f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" '
-        f'style="background:{PAPER};border:2px solid {CORAL};border-radius:6px;">'
-        f'<tr><td style="padding:16px 16px 18px 16px;">'
-        f'{kicker(T("Thank you, champions","Gracias a quienes nos apoyan"))}'
-        f'<p style="margin:0 0 12px 0;font-family:{F};font-size:15px;line-height:1.5;color:{INK};">'
+        f'{a(S + "/pay-equity-act/", "The Shirley Chisholm Early Childhood Educator Pay Equity Act", INK)}</p>')
+    thanks = (f'<p style="margin:0;font-family:{F};font-size:16px;line-height:1.5;color:{INK};">'
         + T(f'Thank you to all of {a(LINKS["campaign"] + "#champions", "POP&rsquo;s elected champions")} for committing '
         f'to pass this bill and to ensure it receives the <b>$2B</b> it needs next year.',
         f'Gracias a cada una de las {a(LINKS["campaign"] + "#champions", "personas legisladoras aliadas de POP")} por '
         f'comprometerse a aprobar este proyecto de ley y a asegurar que reciba los <b>$2 mil millones</b> que necesita '
-        f'el próximo año.') + '</p>'
-        f'{img(E + "photo-04.jpg", "Assemblymember and Senator-Elect Jessica González-Rojas announces the bill", 180, href=LINKS["video"], extra="border-radius:4px;", grow=True)}'
-        f'<p style="margin:10px 0 0 0;font-family:{F};font-size:15px;line-height:1.45;color:{INK};">'
+        f'el próximo año.') + '</p>')
+    video = (img(E + "photo-04.jpg", "Assemblymember and Senator-Elect Jessica González-Rojas announces the bill", 240, href=LINKS["video"], extra="border-radius:4px;")
+        + f'<p style="margin:8px 0 0 0;font-family:{F};font-size:14px;line-height:1.4;color:{INK};">'
         + T(f'&#9654; {a(LINKS["video"], "Watch")} Assemblymember and Senator-Elect Jessica Gonz&aacute;lez-Rojas '
         f'announce the bill.', f'&#9654; {a(LINKS["video"], "Miren")} a la asambleísta y senadora electa Jessica '
-        f'Gonz&aacute;lez-Rojas anunciar el proyecto de ley.') + '</p>'
+        f'Gonz&aacute;lez-Rojas anunciar el proyecto de ley.') + '</p>')
+    callout = (
+        f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" '
+        f'style="background:{PAPER};border:2px solid {CORAL};border-radius:6px;">'
+        f'<tr><td style="padding:16px 16px 0 16px;">'
+        f'{kicker(T("Thank you, champions","Gracias a quienes nos apoyan"))}'
+        + cols([(240, video), (250, thanks)], gutter=16) +
         f'</td></tr></table>')
-    parts.append(row(cols([(324, launch_text), (212, sidebar)], gutter=8), pad="14px 28px 0 28px"))
+    parts.append(row(launch_text, pad="8px 28px 0 28px"))
+    parts.append(row(callout, pad="0 28px 18px 28px"))
+    parts.append(row(img(E + "photo-09.jpg", "Las Doñas members with their banner at the NYC launch", 544,
+                         href=LINKS["release"], extra="border-radius:4px;"), pad="0 28px 14px 28px"))
 
     # Photo strip
     strip = [("photo-10.jpg", "Supporters in “Let’s finish what Shirley started” shirts"),
@@ -288,10 +289,9 @@ def sections(lang, es_link=None, footer=False):
     return parts
 
 PAGE = S + "/updates/launch-week/"
-MQ = ('<style>@media only screen and (max-width:560px){.pop-col{max-width:100% !important;}'
-      '.pop-colin{padding-right:0 !important;}.pop-grow{max-width:100% !important;}}</style>\n')
+MQ = ''  # layout no longer needs a media query
 
-def wrap(parts, comment=True, pad="16px 8px"):
+def wrap(parts, comment=True, pad="0"):
     return (
         ('<!-- POP Pay Our Providers update, Dec 2026: single HTML block for Bloomerang -->\n' + MQ if comment else '') +
         f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{PAPER}" '
