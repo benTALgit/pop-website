@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- popny.org is the short address: send visitors to the same page on popchildcare.org, the main site. -->
+<script>if (/(^|\.)popny\.org$/.test(location.hostname)) location.replace('https://popchildcare.org' + location.pathname + location.search + location.hash);</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What an incredible week! · POP</title>
+<meta name="description" content="POP's campaign update, Dec 2026: Shirley Chisholm's birthday in Buffalo and the Pay Our Providers launch in NYC and Albany. In English and Spanish.">
+<meta property="og:title" content="What an incredible week! · POP">
+<meta property="og:description" content="Shirley Chisholm's birthday in Buffalo and the Pay Our Providers launch in NYC and Albany. English · Español">
+<meta property="og:image" content="https://popchildcare.org/releases/pay-our-providers-launch/photos/01.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../pay/site-nav.css">
+<style>
+  body { margin:0; background:#FDF8F7; }
+  .lang { display:flex; justify-content:center; gap:6px; padding:18px 8px 6px; font-family:'Libre Franklin', Arial, sans-serif; }
+  .lang button { font:600 15px 'Libre Franklin', Arial, sans-serif; min-height:40px; padding:0 16px; border:1px solid #D9CCC8; background:#fff; color:#1F1A1A; border-radius:999px; cursor:pointer; }
+  .lang button[aria-pressed="true"] { background:#1F1A1A; color:#FDF8F7; border-color:#1F1A1A; }
+  .lang button:focus-visible { outline:3px solid #1F7A74; outline-offset:2px; }
+  [hidden] { display:none !important; }
+</style>
+<!--MQ-->
+</head>
+<body>
+<header class="site-nav">
+  <nav class="sn-in" aria-label="POP">
+    <a class="sn-logo" href="https://popchildcare.org/"><img src="../../pay/assets/pop-logo.svg" alt="Providers Organized for Power home" width="164" height="76"></a>
+    <div class="sn-links"><a href="https://popchildcare.org/campaign/">Campaign</a><a href="https://popchildcare.org/events">Events</a><a href="https://popchildcare.org/press">Press</a><a class="sn-join" href="https://popchildcare.org/campaign/#join">Join</a><a class="sn-support" href="https://popchildcare.org/support/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 3 6l2 5 2-1v11h10V10l2 1 2-5-5-3c-.5 1.7-2 3-4 3S8.5 4.7 8 3Z" fill="currentColor"/></svg>Support</a></div>
+  </nav>
+</header>
+<main>
+  <div class="lang" role="group" aria-label="Language / Idioma">
+    <button type="button" data-lang="en" aria-pressed="true">English</button>
+    <button type="button" data-lang="es" aria-pressed="false">Español</button>
+  </div>
+  <!-- The same layout as the Dec 4, 2026 Bloomerang email (built by the email script), in both languages. -->
+  <div lang="en" data-lang-block="en">
+<!--EN-->
+  </div>
+  <div lang="es" data-lang-block="es" hidden>
+<!--ES-->
+  </div>
+</main>
+<script>
+{
+  var titles = { en: 'What an incredible week! · POP', es: '¡Qué semana tan increíble! · POP' };
+  function setLang(l) {
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-lang-block]').forEach(function (b) { b.hidden = b.getAttribute('data-lang-block') !== l; });
+    document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === l)); });
+    document.title = titles[l];
+    try { localStorage.setItem('popLang', l); } catch (e) {}
+  }
+  document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); }); });
+  var saved = null;
+  try { saved = localStorage.getItem('popLang'); } catch (e) {}
+  if (/[?&]lang=es\b/.test(location.search)) saved = 'es';
+  if (/[?&]lang=en\b/.test(location.search)) saved = 'en';
+  setLang(saved === 'es' ? 'es' : 'en');
+}
+</script>
+</body>
+</html>
