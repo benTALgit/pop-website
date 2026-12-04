@@ -20,7 +20,7 @@ UPDATED = '2026-11-10'
 CHAMPIONS = {
     'senate': [16, 18, 20, 25, 29, 30, 31, 32, 33, 34, 41, 47, 56, 59, 63],  # SD 13 (Jessica González-Rojas, Senator-elect) goes in when she takes office in Jan 2027; until then the seat is Jessica Ramos's
     'assembly': [22, 28, 30, 31, 34, 36, 39, 51, 52, 57, 58, 67, 73, 85, 86, 87, 100, 103, 106, 108, 110, 113, 125, 127, 135, 136, 149],  # 149 = Asm. Jonathan D. Rivera (champion, Nov 24); Adam Bojak (member-elect) takes the seat Jan 2027
-    'council': [1, 2, 3, 6, 10, 11, 17, 21, 25, 33, 34, 37, 38, 39, 45, 47],
+    'council': [1, 2, 3, 6, 10, 11, 17, 18, 21, 25, 33, 34, 37, 38, 39, 45, 47],
     'house': [], 'ussenate': [], 'city': [], 'bp': [],
 }
 
