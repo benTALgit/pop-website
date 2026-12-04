@@ -76,7 +76,7 @@ LANG = "en"
 def T(en, es):
     return es if LANG == "es" else en
 
-def sections(lang, es_link=None):
+def sections(lang, es_link=None, footer=False):
     global LANG
     LANG = lang
     parts = []
@@ -270,13 +270,15 @@ def sections(lang, es_link=None):
         + button(LINKS["endorse"], T("Sign up to endorse Pay Our Providers","Respalden Pay Our Providers")) + '</div>',
         pad="0 22px", bg="#FFFFFF"))
 
-    # Footer
-    parts.append(row(
-        f'<p style="margin:0;font-family:{F};font-size:13px;line-height:1.5;color:#FFE9E3;text-align:center;">'
-        f'<b style="color:#FFFFFF;">Providers Organized for Power (POP)</b><br>'
-        f'<a href="{LINKS["campaign"]}" style="color:#FFFFFF;">popchildcare.org/campaign</a> &middot; '
-        f'<a href="mailto:info@popchildcare.org" style="color:#FFFFFF;">info@popchildcare.org</a></p>',
-        pad="18px 28px", bg=INK))
+    # Footer only on the web page: in the email, the Bloomerang template's own footer (address, unsubscribe) follows the block.
+    if footer:
+        # Footer
+        parts.append(row(
+            f'<p style="margin:0;font-family:{F};font-size:13px;line-height:1.5;color:#FFE9E3;text-align:center;">'
+            f'<b style="color:#FFFFFF;">Providers Organized for Power (POP)</b><br>'
+            f'<a href="{LINKS["campaign"]}" style="color:#FFFFFF;">popchildcare.org/campaign</a> &middot; '
+            f'<a href="mailto:info@popchildcare.org" style="color:#FFFFFF;">info@popchildcare.org</a></p>',
+            pad="18px 28px", bg=INK))
 
     if es_link:
         parts.insert(0, f'<tr><td align="right" bgcolor="{PAPER}" style="background:{PAPER};padding:0 4px 10px 0;'
@@ -307,8 +309,8 @@ open(os.path.join(HERE, "out", "email-preview.html"), "w").write(
     '<title>POP email preview</title></head><body style="margin:0;">' + block + '</body></html>')
 print(len(block.encode()), "bytes email")
 
-en_page = wrap(sections("en")[1:], comment=False, pad="8px 8px 32px 8px")
-es_page = wrap(sections("es")[1:], comment=False, pad="8px 8px 32px 8px")
+en_page = wrap(sections("en", footer=True)[1:], comment=False, pad="8px 8px 32px 8px")
+es_page = wrap(sections("es", footer=True)[1:], comment=False, pad="8px 8px 32px 8px")
 page = open(os.path.join(HERE, "page_template.html")).read()
 page = page.replace("<!--EN-->", en_page).replace("<!--ES-->", es_page).replace("<!--MQ-->", MQ)
 open(os.path.join(HERE, "..", "..", "updates", "launch-week", "index.html"), "w").write(page)
