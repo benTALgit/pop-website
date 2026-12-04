@@ -120,11 +120,7 @@ h1 .hl { color: var(--ink); }
 /* The shirt card: our own version of the Custom Ink widget, without their logo */
 .shirt { background: var(--card); border: 1px solid var(--line); border-top: 6px solid var(--coral-deep); padding: 18px; position: sticky; top: 132px; }
 .shirt .view { position: relative; aspect-ratio: 513 / 490; background: #EDEDED; overflow: hidden; }
-.shirt .view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .25s; }
-.shirt .view img[hidden] { display: block; opacity: 0; }
-.flip { display: flex; gap: 6px; margin: 10px 0 0; }
-.flip button { flex: 1; min-height: 44px; border: 1px solid var(--line); background: transparent; color: var(--ink); font: 600 14px 'Libre Franklin', sans-serif; cursor: pointer; }
-.flip button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+.shirt .view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .shirt h2 { margin: 16px 0 2px; font-family: 'Unbounded', sans-serif; font-size: 22px; line-height: 1.15; }
 .shirt .meta { margin: 0; color: var(--ink-soft); font-size: 15px; }
 .price { display: flex; align-items: baseline; gap: 10px; margin: 12px 0 0; }
@@ -156,12 +152,7 @@ h1 .hl { color: var(--ink); }
 
     <aside class="shirt" aria-label="Pay Our Providers shirt">
       <div class="view">
-        <img id="front" src="assets/shirt-front.jpg" alt="White T-shirt, front: Let's finish what Shirley started, a photo of Shirley Chisholm, Pay Our Providers, Universal child care equals dignified salaries, Providers Organized for Power" width="513" height="490">
-        <img id="back" src="assets/shirt-back.jpg" alt="White T-shirt, back: plain" width="513" height="490" hidden>
-      </div>
-      <div class="flip" role="group" aria-label="Shirt view">
-        <button type="button" data-v="front" aria-pressed="true">Front</button>
-        <button type="button" data-v="back" aria-pressed="false">Back</button>
+        <img src="assets/shirt-front.jpg" alt="White T-shirt, front: Let's finish what Shirley started, a photo of Shirley Chisholm, Pay Our Providers, Universal child care equals dignified salaries, Providers Organized for Power" width="513" height="490">
       </div>
       <h2>Pay Our Providers</h2>
       <p class="meta">Unisex Softstyle jersey tee, white · sizes YS to 5XL</p>
@@ -224,16 +215,5 @@ footer p { margin: 0 0 6px; }
   </div>
 </footer>
 
-<script>
-{
-  const btns = document.querySelectorAll('.flip button');
-  const imgs = { front: document.getElementById('front'), back: document.getElementById('back') };
-  btns.forEach(b => b.addEventListener('click', () => {
-    const v = b.dataset.v;
-    btns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    Object.keys(imgs).forEach(k => { imgs[k].hidden = k !== v; });
-  }));
-}
-</script>
 </body>
 </html>
