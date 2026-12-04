@@ -518,13 +518,13 @@
       <label><span data-es="Nombre">First name</span><input name="first_name" autocomplete="given-name" required></label>
       <label><span data-es="Apellido">Last name</span><input name="last_name" autocomplete="family-name" required></label>
       <label><span data-es="Correo electrónico">Email</span><input name="email" type="email" autocomplete="email" required></label>
-      <label><span data-es="Teléfono celular">Cell phone</span><input name="phone" type="tel" autocomplete="tel"></label>
+      <label><span data-es="Teléfono celular">Cell phone</span><input name="phone" type="tel" autocomplete="tel" required></label>
       <label><span data-es="¿Quién eres?">Who are you?</span>
         <select name="supporter" required>
           <option value="" data-es="Elige uno">Choose one</option>
           <option value="Provider" data-es="Persona proveedora de cuidado infantil">Child care provider</option>
           <option value="Parent" data-es="Madre, padre o familia">Parent or family member</option>
-          <option value="Union Member " data-es="Miembro de un sindicato">Union member</option>
+          <option value="Union Member " data-es="Integrante de un sindicato">Union member</option>
           <option value="Advocate" data-es="Persona defensora o aliada">Advocate or ally</option>
           <option value="Other" data-es="Otro">Other</option>
         </select>
@@ -642,8 +642,8 @@
     orgDd.addEventListener('focusout', function (e) { var t = e.relatedTarget; if (t && t !== dlg && t !== native && !orgDd.contains(t)) orgDd.open = false; });
     orgDd.addEventListener('keydown', function (e) { if (e.key === 'Escape' && orgDd.open) { e.preventDefault(); e.stopPropagation(); orgDd.open = false; orgDd.querySelector('summary').focus(); } });
     var MSG = {
-      en: { name: 'Add your first and last name.', email: 'Check your email address.', who: 'Choose who you are.', zip: 'Enter a 5-digit zip code.', fail: 'That didn’t go through. Please try again in a moment.', sending: 'Sending…' },
-      es: { name: 'Escribe tu nombre y apellido.', email: 'Revisa tu correo electrónico.', who: 'Elige quién eres.', zip: 'Escribe un código postal de 5 dígitos.', fail: 'No se pudo enviar. Inténtalo de nuevo en un momento.', sending: 'Enviando…' }
+      en: { name: 'Add your first and last name.', email: 'Check your email address.', phone: 'Add your cell phone number, with area code.', who: 'Choose who you are.', zip: 'Enter a 5-digit zip code.', fail: 'That didn’t go through. Please try again in a moment.', sending: 'Sending…' },
+      es: { name: 'Escribe tu nombre y apellido.', email: 'Revisa tu correo electrónico.', phone: 'Escribe tu número de celular con el código de área.', who: 'Elige quién eres.', zip: 'Escribe un código postal de 5 dígitos.', fail: 'No se pudo enviar. Inténtalo de nuevo en un momento.', sending: 'Enviando…' }
     };
     function loadZips() {
       if (!zips) zips = fetch('zips.json').then(function (r) { return r.json(); }).catch(function () { return {}; });
@@ -686,7 +686,7 @@
       d.language = [lang === 'es' ? 'Spanish' : 'English']; // the language they signed on in
       d.organizations = picked(); // POP coalition organizations they belong to (none is fine)
       d.committee = el.committee.checked; // wants to join a POP Campaign Committee
-      var bad = !d.first_name || !d.last_name ? m.name : !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email) ? m.email : !d.supporter.length ? m.who : d.zip.length !== 5 ? m.zip : '';
+      var bad = !d.first_name || !d.last_name ? m.name : !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email) ? m.email : d.phone.replace(/\D/g, '').length < 10 ? m.phone : !d.supporter.length ? m.who : d.zip.length !== 5 ? m.zip : '';
       if (bad) { nerr.textContent = bad; nerr.hidden = false; return; }
       zip = d.zip;
       var btn = native.querySelector('[type=submit]'), label = btn.textContent;
