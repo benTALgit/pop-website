@@ -636,9 +636,10 @@
     if (JOIN_URL) fetch(JOIN_URL + '/orgs').then(function (r) { return r.json(); }).then(function (r) {
       if (r && r.orgs && r.orgs.length) renderOrgs(r.orgs);
     }).catch(function () {});
-    // Close the list when someone clicks or tabs away from it.
+    // The list stays open while people tick boxes, and closes when they click outside it.
     dlg.addEventListener('click', function (e) { if (orgDd.open && !orgDd.contains(e.target)) orgDd.open = false; });
-    orgDd.addEventListener('focusout', function (e) { if (e.relatedTarget && !orgDd.contains(e.relatedTarget)) orgDd.open = false; });
+    // Tabbing to another field closes it too. Clicking inside the list moves focus to the dialog itself, so that doesn't count.
+    orgDd.addEventListener('focusout', function (e) { var t = e.relatedTarget; if (t && t !== dlg && t !== native && !orgDd.contains(t)) orgDd.open = false; });
     orgDd.addEventListener('keydown', function (e) { if (e.key === 'Escape' && orgDd.open) { e.preventDefault(); e.stopPropagation(); orgDd.open = false; orgDd.querySelector('summary').focus(); } });
     var MSG = {
       en: { name: 'Add your first and last name.', email: 'Check your email address.', who: 'Choose who you are.', zip: 'Enter a 5-digit zip code.', fail: 'That didn’t go through. Please try again in a moment.', sending: 'Sending…' },
