@@ -133,7 +133,9 @@ h1 .hl { color: var(--ink); }
 .goal .bar { height: 10px; background: var(--chip); }
 .goal .bar i { display: block; height: 100%; width: 18%; background: var(--coral-deep); }
 .goal p { margin: 6px 0 0; display: flex; justify-content: space-between; gap: 10px; font-size: 14px; color: var(--ink-soft); }
-.shirt .btn { width: 100%; margin: 16px 0 0; }
+.by { margin: 14px 0 0; padding: 10px 12px; background: var(--chip); font-size: 15px; line-height: 1.4; }
+.by b { color: var(--coral-deep); }
+.shirt .btn { width: 100%; margin: 14px 0 0; }
 .fine { margin: 10px 0 0; font-size: 13px; line-height: 1.45; color: var(--ink-soft); }
 @media (max-width: 760px) {
   .buy { grid-template-columns: minmax(0, 1fr); }
@@ -165,6 +167,7 @@ h1 .hl { color: var(--ink); }
         <div class="bar"><i></i></div>
         <p><span data-i="sold">18 shirts sold</span><span data-i="goal">Goal: 100</span></p>
       </div>
+      <p class="by" data-i="by"><b>Order by Fri., Dec. 18.</b> Shirts ship in early January.</p>
       <a class="btn primary" href="https://www.customink.com/fundraising/popchildcare" data-i="get">Get the shirt</a>
       <p class="fine" data-i="fine">You'll check out on Custom Ink, which prints and ships the shirts.</p>
     </aside>
@@ -235,6 +238,7 @@ footer p { margin: 0 0 6px; }
     meta: 'Camiseta unisex Softstyle, blanca · tallas YS a 5XL',
     per: 'por camiseta',
     sold: '18 camisetas vendidas', goal: 'Meta: 100', goalL: '18 de 100 camisetas vendidas',
+    by: '<b>Haz tu pedido antes del viernes 18 de diciembre.</b> Las camisetas se envían a principios de enero.',
     get: 'Consigue la camiseta',
     fine: 'Harás el pago en Custom Ink (página en inglés), que imprime y envía las camisetas.',
     worn: 'Con la camiseta en el lanzamiento',
