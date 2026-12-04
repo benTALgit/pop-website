@@ -14,16 +14,22 @@
 .site-nav .sn-logo { display: block; line-height: 0; }
 .site-nav .sn-logo img { display: block; height: 76px; width: auto; }
 .site-nav .sn-links { display: flex; align-items: center; gap: 12px; }
-.site-nav .sn-links a:not(.sn-join) {
+.site-nav .sn-links a:not(.sn-join):not(.sn-support) {
   font-family: 'Pimento', Georgia, serif; font-size: 14px; line-height: 20px; letter-spacing: .02em;
   color: rgba(43, 28, 31, .7); text-decoration: none; padding: 8px 4px;
 }
-.site-nav .sn-links a:not(.sn-join):hover, .site-nav .sn-links a[aria-current] { color: #2B1C1F; }
+.site-nav .sn-links a:not(.sn-join):not(.sn-support):hover, .site-nav .sn-links a[aria-current] { color: #2B1C1F; }
 .site-nav .sn-join {
   display: inline-flex; align-items: center; height: 36px; padding: 0 20px; border-radius: 8px;
   background: #FF5757; color: #fff; font: 500 14px/1 'DM Sans', system-ui, sans-serif; text-decoration: none;
 }
 .site-nav .sn-join:hover { background: #F04848; }
+.site-nav .sn-support {
+  display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 18px; border-radius: 8px;
+  background: #2B1C1F; color: #fff; font: 500 14px/1 'DM Sans', system-ui, sans-serif; text-decoration: none;
+}
+.site-nav .sn-support:hover { background: #000; }
+.site-nav .sn-support svg { width: 16px; height: 16px; flex: none; }
 .site-nav a:focus-visible, .site-nav summary:focus-visible { outline: 2px solid #FF5757; outline-offset: 2px; }
 
 /* Mobile menu */
@@ -36,6 +42,8 @@
 .site-nav .sn-drop { position: absolute; right: 0; top: 100%; min-width: 220px; padding: 8px; background: #FDF8F7; border: 1px solid #F1DEDA; border-radius: 8px; box-shadow: 0 10px 30px rgba(43, 28, 31, .12); }
 .site-nav .sn-drop a { display: block; padding: 12px 14px; font-family: 'Pimento', Georgia, serif; font-size: 15px; color: #2B1C1F; text-decoration: none; border-radius: 6px; }
 .site-nav .sn-drop a:hover { background: #F7EAE7; }
+.site-nav .sn-drop a.sn-support { display: flex; justify-content: center; height: 44px; margin-top: 6px; color: #fff; font-family: 'DM Sans', system-ui, sans-serif; }
+.site-nav .sn-drop a.sn-support:hover { background: #000; }
 .site-nav .sn-drop a.sn-join { display: flex; justify-content: center; height: 44px; margin-top: 6px; color: #fff; font-family: 'DM Sans', system-ui, sans-serif; }
 
 @media (max-width: 1023px) { .site-nav .sn-in { padding: 20px 48px; } }
