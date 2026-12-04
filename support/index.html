@@ -81,13 +81,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
   <nav class="sn-in" aria-label="POP">
     <a class="sn-logo" href="https://popchildcare.org/"><img src="assets/pop-logo.svg" alt="Providers Organized for Power home" width="164" height="76"></a>
     <div class="sn-links">
-      <a href="https://popchildcare.org/campaign/">Campaign</a><a href="https://popchildcare.org/events">Events</a><a href="https://popchildcare.org/press">Press</a>
-      <a class="sn-btn sn-join" href="https://popchildcare.org/campaign/#join">Join</a>
-      <a class="sn-btn sn-support" href="https://popchildcare.org/support/" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 3 6l2 5 2-1v11h10V10l2 1 2-5-5-3c-.5 1.7-2 3-4 3S8.5 4.7 8 3Z" fill="currentColor"/></svg>Support</a>
+      <a href="https://popchildcare.org/campaign/" data-i="nCamp">Campaign</a><a href="https://popchildcare.org/events" data-i="nEv">Events</a><a href="https://popchildcare.org/press" data-i="nPress">Press</a>
+      <a class="sn-btn sn-join" href="https://popchildcare.org/campaign/#join" data-i="nJoin">Join</a>
+      <a class="sn-btn sn-support" href="https://popchildcare.org/support/" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 3 6l2 5 2-1v11h10V10l2 1 2-5-5-3c-.5 1.7-2 3-4 3S8.5 4.7 8 3Z" fill="currentColor"/></svg><span data-i="nSup">Support</span></a>
     </div>
     <details class="sn-menu">
       <summary aria-label="Menu"><svg class="bars" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="x" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
-      <div class="sn-drop"><a href="https://popchildcare.org/campaign/">Campaign</a><a href="https://popchildcare.org/events">Events</a><a href="https://popchildcare.org/press">Press</a><a class="sn-btn sn-join" href="https://popchildcare.org/campaign/#join">Join the Movement</a><a class="sn-btn sn-support" href="https://popchildcare.org/support/" aria-current="page">Support: Get the Shirt</a></div>
+      <div class="sn-drop"><a href="https://popchildcare.org/campaign/" data-i="nCamp">Campaign</a><a href="https://popchildcare.org/events" data-i="nEv">Events</a><a href="https://popchildcare.org/press" data-i="nPress">Press</a><a class="sn-btn sn-join" href="https://popchildcare.org/campaign/#join" data-i="nJoinM">Join the Movement</a><a class="sn-btn sn-support" href="https://popchildcare.org/support/" aria-current="page" data-i="nSupM">Support: Get the Shirt</a></div>
     </details>
   </nav>
 </header>
@@ -101,8 +101,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 </style>
 <header class="hero">
   <img src="assets/hero.jpg" alt="Four campaign supporters smiling at the Dec. 2 launch, three wearing Pay Our Providers and Providers Organized for Power shirts" width="1600" height="900">
-  <p class="cap">At the Pay Our Providers launch, Hamilton-Madison House, Dec. 2, 2026</p>
-  <div class="tag display">GET THE SHIRT</div>
+  <p class="cap" data-i="cap">At the Pay Our Providers launch, Hamilton-Madison House, Dec. 2, 2026</p>
+  <div class="tag display" data-i="tag">GET THE SHIRT</div>
 </header>
 
 <style>
@@ -117,6 +117,9 @@ h1 .hl { color: var(--ink); }
 .btn.primary { background: var(--coral-deep); border-color: var(--coral-deep); color: #fff; }
 .btn:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 
+.lang { display: inline-flex; margin: 0 0 16px; border: 1px solid var(--ink); }
+.lang button { min-height: 36px; padding: 0 14px; border: 0; background: transparent; color: var(--ink); font: 800 13px 'Libre Franklin', sans-serif; letter-spacing: .04em; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 /* The shirt card: our own version of the Custom Ink widget, without their logo */
 .shirt { background: var(--card); border: 1px solid var(--line); border-top: 6px solid var(--coral-deep); padding: 18px; position: sticky; top: 132px; }
 .shirt .view { position: relative; aspect-ratio: 513 / 490; background: #EDEDED; overflow: hidden; }
@@ -128,7 +131,7 @@ h1 .hl { color: var(--ink); }
 .price span { font-size: 15px; color: var(--ink-soft); }
 .goal { margin: 14px 0 0; }
 .goal .bar { height: 10px; background: var(--chip); }
-.goal .bar i { display: block; height: 100%; width: 0; background: var(--coral-deep); }
+.goal .bar i { display: block; height: 100%; width: 18%; background: var(--coral-deep); }
 .goal p { margin: 6px 0 0; display: flex; justify-content: space-between; gap: 10px; font-size: 14px; color: var(--ink-soft); }
 .shirt .btn { width: 100%; margin: 16px 0 0; }
 .fine { margin: 10px 0 0; font-size: 13px; line-height: 1.45; color: var(--ink-soft); }
@@ -140,14 +143,15 @@ h1 .hl { color: var(--ink); }
 <main class="wrap">
   <section class="buy" aria-labelledby="t">
     <div>
-      <h1 class="display" id="t"><span class="hl">Let's finish</span> what Shirley started.</h1>
-      <p class="lede">Shirley Chisholm ran a child care center before she ran for Congress. On her birthday, providers across New York launched the <b>Pay Our Providers</b> campaign wearing this shirt. Now you can wear it too, and help build the committees leading this fight.</p>
+      <div class="lang" role="group" aria-label="Language / Idioma"><button type="button" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="es" aria-pressed="false" lang="es">Español</button></div>
+      <h1 class="display" id="t" data-i="h1"><span class="hl">Let's finish</span> what Shirley started.</h1>
+      <p class="lede" data-i="lede">Shirley Chisholm ran a child care center before she ran for Congress. On her birthday, providers across New York launched the <b>Pay Our Providers</b> campaign wearing this shirt. Now you can wear it too, and help build the committees leading this fight.</p>
       <ul class="why">
-        <li><b>1</b><span>Pick your size and order on our Custom Ink fundraising page. Shirts are $35, in youth and adult sizes.</span></li>
-        <li><b>2</b><span>Proceeds go to the POP committee fund: stipends for district captains, trainings, and transit to actions for committee members from every POP member organization.</span></li>
-        <li><b>3</b><span>Wear it to the next action, and tell people why child care workers deserve a raise.</span></li>
+        <li><b>1</b><span data-i="s1">Pick your size and order on our Custom Ink fundraising page. Shirts are $35, in youth and adult sizes.</span></li>
+        <li><b>2</b><span data-i="s2">Proceeds go to the POP committee fund: stipends for district captains, trainings, and transit to actions for committee members from every POP member organization.</span></li>
+        <li><b>3</b><span data-i="s3">Wear it to the next action, and tell people why child care workers deserve a raise.</span></li>
       </ul>
-      <p style="margin:22px 0 0"><a class="btn" href="https://popchildcare.org/campaign/">About the campaign</a></p>
+      <p style="margin:22px 0 0"><a class="btn" href="https://popchildcare.org/campaign/" data-i="about">About the campaign</a></p>
     </div>
 
     <aside class="shirt" aria-label="Pay Our Providers shirt">
@@ -155,14 +159,14 @@ h1 .hl { color: var(--ink); }
         <img src="assets/shirt-front.jpg" alt="White T-shirt, front: Let's finish what Shirley started, a photo of Shirley Chisholm, Pay Our Providers, Universal child care equals dignified salaries, Providers Organized for Power" width="513" height="490">
       </div>
       <h2>Pay Our Providers</h2>
-      <p class="meta">Unisex Softstyle jersey tee, white · sizes YS to 5XL</p>
-      <div class="price"><b>$35</b><span>per shirt</span></div>
-      <div class="goal" aria-label="Goal: 100 shirts">
+      <p class="meta" data-i="meta">Unisex Softstyle jersey tee, white · sizes YS to 5XL</p>
+      <div class="price"><b>$35</b><span data-i="per">per shirt</span></div>
+      <div class="goal" aria-label="18 of 100 shirts sold" data-i-label="goalL">
         <div class="bar"><i></i></div>
-        <p><span>Goal: 100 shirts</span></p>
+        <p><span data-i="sold">18 shirts sold</span><span data-i="goal">Goal: 100</span></p>
       </div>
-      <a class="btn primary" href="https://www.customink.com/fundraising/popchildcare">Get the shirt</a>
-      <p class="fine">You'll check out on Custom Ink, which prints and ships the shirts.</p>
+      <a class="btn primary" href="https://www.customink.com/fundraising/popchildcare" data-i="get">Get the shirt</a>
+      <p class="fine" data-i="fine">You'll check out on Custom Ink, which prints and ships the shirts.</p>
     </aside>
   </section>
 </main>
@@ -177,8 +181,8 @@ h1 .hl { color: var(--ink); }
 </style>
 <section class="wore" aria-labelledby="w">
   <div class="wrap">
-    <h2 class="display" id="w">Worn at the launch</h2>
-    <p>Providers, parents and allies in the shirt at Hamilton-Madison House on Dec. 2, Shirley Chisholm's 102nd birthday. <a href="https://popchildcare.org/releases/pay-our-providers-launch/">See the launch</a></p>
+    <h2 class="display" id="w" data-i="worn">Worn at the launch</h2>
+    <p data-i="wornP">Providers, parents and allies in the shirt at Hamilton-Madison House on Dec. 2, Shirley Chisholm's 102nd birthday. <a href="https://popchildcare.org/releases/pay-our-providers-launch/">See the launch</a></p>
     <div class="strip">
       <img src="assets/launch-03.jpg" alt="Providers in Pay Our Providers shirts on stage holding signs as a speaker addresses the crowd" loading="lazy">
       <img src="assets/launch-09.jpg" alt="A large group of providers, many in the shirt, behind a Las Doñas banner" loading="lazy">
@@ -201,11 +205,11 @@ footer p { margin: 0 0 6px; }
 </style>
 <section class="final">
   <div class="wrap">
-    <h2 class="display">Wear it. Share it. Join us.</h2>
-    <p>Send this page to a provider, a parent or anyone who knows child care is the work that makes all work possible.</p>
+    <h2 class="display" data-i="finH">Wear it. Share it. Join us.</h2>
+    <p data-i="finP">Send this page to a provider, a parent or anyone who knows child care is the work that makes all work possible.</p>
     <div class="row">
-      <a class="btn primary" href="https://www.customink.com/fundraising/popchildcare">Get the shirt</a>
-      <a class="btn" href="https://popchildcare.org/campaign/#join">Join the campaign</a>
+      <a class="btn primary" href="https://www.customink.com/fundraising/popchildcare" data-i="get">Get the shirt</a>
+      <a class="btn" href="https://popchildcare.org/campaign/#join" data-i="joinC">Join the campaign</a>
     </div>
   </div>
 </section>
@@ -215,5 +219,54 @@ footer p { margin: 0 0 6px; }
   </div>
 </footer>
 
+<script>
+{
+  const ES = {
+    nCamp: 'Campaña', nEv: 'Eventos', nPress: 'Prensa', nJoin: 'Únete', nSup: 'Apoya',
+    nJoinM: 'Únete al movimiento', nSupM: 'Apoya: consigue la camiseta',
+    cap: 'En el lanzamiento de Pay Our Providers, Hamilton-Madison House, 2 de diciembre de 2026',
+    tag: 'CONSIGUE LA CAMISETA',
+    h1: '<span class="hl">Terminemos</span> lo que Shirley empezó.',
+    lede: 'Shirley Chisholm dirigió un centro de cuidado infantil antes de llegar al Congreso. En su cumpleaños, personas proveedoras de todo Nueva York lanzaron la campaña <b>Pay Our Providers</b> con esta camiseta. Ahora puedes usarla tú también y ayudar a construir los comités que lideran esta lucha.',
+    s1: 'Elige tu talla y haz tu pedido en nuestra página de Custom Ink. Cada camiseta cuesta $35, en tallas juveniles y para personas adultas.',
+    s2: 'Lo recaudado va al fondo de comités de POP: estipendios para quienes coordinan cada distrito, capacitaciones y transporte a las acciones para integrantes de los comités de todas las organizaciones miembro de POP.',
+    s3: 'Úsala en la próxima acción y cuéntale a la gente por qué quienes trabajan en el cuidado infantil merecen un aumento.',
+    about: 'Sobre la campaña',
+    meta: 'Camiseta unisex Softstyle, blanca · tallas YS a 5XL',
+    per: 'por camiseta',
+    sold: '18 camisetas vendidas', goal: 'Meta: 100', goalL: '18 de 100 camisetas vendidas',
+    get: 'Consigue la camiseta',
+    fine: 'Harás el pago en Custom Ink (página en inglés), que imprime y envía las camisetas.',
+    worn: 'Con la camiseta en el lanzamiento',
+    wornP: 'Personas proveedoras, familias y personas aliadas con la camiseta en Hamilton-Madison House el 2 de diciembre, el cumpleaños 102 de Shirley Chisholm. <a href="https://popchildcare.org/releases/pay-our-providers-launch/">Ver el lanzamiento</a>',
+    finH: 'Úsala. Compártela. Únete.',
+    finP: 'Envía esta página a una persona proveedora, a una familia o a cualquiera que sepa que el cuidado infantil es el trabajo que hace posible todo trabajo.',
+    joinC: 'Únete a la campaña',
+    title: 'Apoya a POP: consigue la camiseta'
+  };
+  const EN = { title: document.title };
+  const els = document.querySelectorAll('[data-i]');
+  els.forEach(el => { EN[el.dataset.i] = el.innerHTML; });
+  const lab = document.querySelector('[data-i-label]');
+  if (lab) EN[lab.dataset.iLabel] = lab.getAttribute('aria-label');
+  const btns = document.querySelectorAll('.lang button');
+  const set = (l, save) => {
+    const d = l === 'es' ? ES : EN;
+    els.forEach(el => { if (d[el.dataset.i] != null) el.innerHTML = d[el.dataset.i]; });
+    if (lab) lab.setAttribute('aria-label', d[lab.dataset.iLabel]);
+    document.documentElement.lang = l;
+    document.title = d.title;
+    btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
+    if (save) { try { localStorage.setItem('pop-lang', l); } catch (e) {} }
+  };
+  btns.forEach(b => b.addEventListener('click', () => set(b.dataset.lang, true)));
+  let start = 'en';
+  try { start = localStorage.getItem('pop-lang') || ''; } catch (e) {}
+  const q = new URLSearchParams(location.search).get('lang');
+  if (q === 'es' || q === 'en' || location.hash === '#es') start = q || 'es';
+  else if (!start) start = /^es\b/i.test(navigator.language || '') ? 'es' : 'en';
+  if (start === 'es') set('es', false);
+}
+</script>
 </body>
 </html>
