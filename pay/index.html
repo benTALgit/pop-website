@@ -539,6 +539,7 @@
       </details>
       <small class="jf-hint" data-es="Puedes elegir más de una. Déjalo en blanco si no eres integrante de ninguna de estas organizaciones.">You can choose more than one. Leave it blank if you're not a member of any of these organizations.</small>
     </div>
+    <label class="champ-auth jf-committee"><input type="checkbox" name="committee"><span data-es="¿Te interesa formar parte de un Comité de Campaña de POP?">Are you interested in joining a POP Campaign Committee?</span></label>
     <input name="website" tabindex="-1" autocomplete="off" class="jf-trap" aria-hidden="true">
     <p class="join-err" role="alert" hidden></p>
     <button type="submit" class="btn primary" data-es="Firmo el compromiso">Sign the pledge</button>
@@ -683,6 +684,7 @@
       d.supporter = el.supporter.value ? [el.supporter.value] : []; // untrimmed: some Airtable choices end in a space
       d.language = [lang === 'es' ? 'Spanish' : 'English']; // the language they signed on in
       d.organizations = picked(); // POP coalition organizations they belong to (none is fine)
+      d.committee = el.committee.checked; // wants to join a POP Campaign Committee
       var bad = !d.first_name || !d.last_name ? m.name : !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email) ? m.email : !d.supporter.length ? m.who : d.zip.length !== 5 ? m.zip : '';
       if (bad) { nerr.textContent = bad; nerr.hidden = false; return; }
       zip = d.zip;

@@ -88,3 +88,12 @@ if (data.organizations.length) {
 if (orgChoices.size) {
   fields["Coalition Organization"] = Array.from(orgChoices);
 }
+
+// 4. Campaign Committee checkbox (Dec 4, 2026). In POST /api/pop-pledge:
+//    - add to pledgeSchema:
+//        committee: z.boolean().optional().default(false),
+//    - after the Coalition Organization block:
+if (data.committee) {
+  // POP Pledge > "Interested in a Campaign Committee" (checkbox), by field ID so renaming it is safe.
+  fields["fldEJe5BOiHqI7YFO"] = true;
+}
