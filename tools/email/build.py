@@ -6,6 +6,7 @@ os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
 
 S = "https://popchildcare.org"
 PH = S + "/releases/pay-our-providers-launch/photos/"
+E = "https://popny.org/updates/launch-week/email/"  # email-sized copies made by optimize.py
 A = S + "/assets/"
 
 CORAL = "#D9472B"; CORAL_D = "#B8361C"; INK = "#1F1A1A"; SOFT = "#4A4040"
@@ -92,7 +93,7 @@ def sections(lang, es_link=None):
         f'</tr></table>', pad="22px 28px 18px 28px"))
 
     # Hero photo + headline band
-    parts.append(f'<tr><td style="padding:0;">{img(PH + "01.jpg", "Providers, parents and elected officials fill the stage at Hamilton-Madison House for the Pay Our Providers launch", 600, href=LINKS["release"])}</td></tr>')
+    parts.append(f'<tr><td style="padding:0;">{img(E + "hero.jpg", "Providers, parents and elected officials fill the stage at Hamilton-Madison House for the Pay Our Providers launch", 600, href=LINKS["release"])}</td></tr>')
     parts.append(row(
         f'<h1 style="margin:0;font-family:{F};font-size:28px;line-height:1.2;color:#FFFFFF;font-weight:bold;">'
         f'{T("What an incredible week this has been!","¡Qué semana tan increíble!")}</h1>',
@@ -108,7 +109,7 @@ def sections(lang, es_link=None):
           "número 102 de la Honorable Shirley Chisholm</b> y el trabajo pionero que ella hizo por la clase trabajadora "
           "de todo el país y, en especial, por el cuidado infantil. ¡Se sumaron a la campaña nuevas personas que ya "
           "están ayudando a encabezar la lucha por un pago justo para las personas proveedoras en el oeste de Nueva York!"), "margin:0;"))
-    shirley = (img(S + "/dec2/assets/shirley.jpg", "Shirley Chisholm", 150, 190, extra="border-radius:4px;") +
+    shirley = (img(E + "shirley.jpg", "Shirley Chisholm", 150, 190, extra="border-radius:4px;") +
                f'<p style="margin:6px 0 0 0;font-family:{F};font-size:12px;line-height:1.3;color:{SOFT};">'
                f'Shirley Chisholm, 1924&ndash;2005</p>')
     parts.append(row(cols([(150, shirley), (374, buffalo_text)]), pad="26px 28px 6px 28px"))
@@ -125,7 +126,7 @@ def sections(lang, es_link=None):
         f'<p style="margin:0 0 16px 0;padding:12px 16px;border-left:5px solid {CORAL};background:{CHIP};'
         f'font-family:{FD};font-size:18px;line-height:1.3;color:{INK};font-weight:900;">'
         f'{a(S + "/pay-equity-act/", "The Shirley Chisholm Early Childhood Educator Pay Equity Act", INK)}</p>' +
-        img(PH + "09-sm.jpg", "Las Doñas members with their banner at the NYC launch", 324, href=LINKS["release"],
+        img(E + "photo-09.jpg", "Las Doñas members with their banner at the NYC launch", 324, href=LINKS["release"],
             extra="border-radius:4px;", grow=True))
     sidebar = (
         f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" '
@@ -138,7 +139,7 @@ def sections(lang, es_link=None):
         f'Gracias a cada una de las {a(LINKS["campaign"] + "#champions", "personas legisladoras aliadas de POP")} por '
         f'comprometerse a aprobar este proyecto de ley y a asegurar que reciba los <b>$2 mil millones</b> que necesita '
         f'el próximo año.') + '</p>'
-        f'{img(PH + "04-sm.jpg", "Assemblymember and Senator-Elect Jessica González-Rojas announces the bill", 180, href=LINKS["video"], extra="border-radius:4px;", grow=True)}'
+        f'{img(E + "photo-04.jpg", "Assemblymember and Senator-Elect Jessica González-Rojas announces the bill", 180, href=LINKS["video"], extra="border-radius:4px;", grow=True)}'
         f'<p style="margin:10px 0 0 0;font-family:{F};font-size:15px;line-height:1.45;color:{INK};">'
         + T(f'&#9654; {a(LINKS["video"], "Watch")} Assemblymember and Senator-Elect Jessica Gonz&aacute;lez-Rojas '
         f'announce the bill.', f'&#9654; {a(LINKS["video"], "Miren")} a la asambleísta y senadora electa Jessica '
@@ -147,10 +148,10 @@ def sections(lang, es_link=None):
     parts.append(row(cols([(324, launch_text), (212, sidebar)], gutter=8), pad="14px 28px 0 28px"))
 
     # Photo strip
-    strip = [("10-sm.jpg", "Supporters in “Let’s finish what Shirley started” shirts"),
-             ("13-sm.jpg", "An adult reads “Who Was Shirley Chisholm?” with a child"),
-             ("07-sm.jpg", "A provider holds a Pay Our Providers sign")]
-    parts.append(row(cols([(168, img(PH + f, alt, 168, href=LINKS["release"], extra="border-radius:4px;", grow=True))
+    strip = [("photo-10.jpg", "Supporters in “Let’s finish what Shirley started” shirts"),
+             ("photo-13.jpg", "An adult reads “Who Was Shirley Chisholm?” with a child"),
+             ("photo-07.jpg", "A provider holds a Pay Our Providers sign")]
+    parts.append(row(cols([(168, img(E + f, alt, 168, href=LINKS["release"], extra="border-radius:4px;", grow=True))
                            for f, alt in strip], gutter=20, valign="top") +
                      f'<p style="margin:-6px 0 0 0;font-family:{F};font-size:13px;color:{SOFT};text-align:center;">'
                      + T(f'More photos and video: {a(LINKS["release"], "see the launch page")}', f'Más fotos y video: {a(LINKS["release"], "vean la página del lanzamiento")}') + '</p>',
@@ -158,20 +159,20 @@ def sections(lang, es_link=None):
 
     # Press
     press = [
-        ("journal-news-albany-2026-12-03-BkfQjh2I.jpg", "The Journal News &middot; Video",
+        ("press-journal-news.jpg", "The Journal News &middot; Video",
          "Why NYS child care workers are pushing for higher pay",
          "https://www.lohud.com/videos/news/politics/2026/12/03/why-nys-child-care-workers-are-pushing-for-higher-pay/93058081007/"),
-        ("poughkeepsie-journal-albany-2026-12-03-CD11fxTs.jpg", "Poughkeepsie Journal",
+        ("press-poughkeepsie.jpg", "Poughkeepsie Journal",
          "NY child care advocates ask for $4B to raise pay, fund universal care",
          "https://www.poughkeepsiejournal.com/story/news/2026/12/03/ny-child-care-advocates-ask-for-4b-to-raise-pay-fund-universal-care/93062722007/"),
-        ("harlem-world-pop-launch-2026-12-02-vXnt101c.jpg", "Harlem World Magazine",
+        ("press-harlem-world.jpg", "Harlem World Magazine",
          "Child Care Providers Launch &ldquo;Pay Our Providers&rdquo; Campaign Honoring Shirley Chisholm&rsquo;s Birthday",
          "https://www.harlemworldmagazine.com/child-care-providers-launch-pay-our-providers-campaign-in-nyc-and-albany-for-shirley-chisholms-birthday/"),
-        ("pop-launch-2026-12-02-D5MRrqHD.jpg", T("POP &middot; Press release","POP &middot; Comunicado de prensa"),
+        ("press-pop-release.jpg", T("POP &middot; Press release","POP &middot; Comunicado de prensa"),
          T("Read the full release, with quotes from our champions and partners","Lean el comunicado completo, con citas de representantes y organizaciones aliadas (en inglés)"), LINKS["release"]),
     ]
     def card(fn, outlet, title, url):
-        return (img(A + fn, html.unescape(title), 262, href=url, extra=f"border-radius:4px;border:1px solid {LINE};", grow=True) +
+        return (img(E + fn, html.unescape(title), 262, href=url, extra=f"border-radius:4px;border:1px solid {LINE};", grow=True) +
                 f'<p style="margin:8px 0 2px 0;font-family:{F};font-size:11px;font-weight:bold;letter-spacing:1.5px;'
                 f'text-transform:uppercase;color:{CORAL};">{outlet}</p>'
                 f'<p style="margin:0;font-family:{F};font-size:15px;line-height:1.35;font-weight:bold;">'
@@ -228,8 +229,7 @@ def sections(lang, es_link=None):
                f'<td bgcolor="{INK}" style="border-radius:5px;"><a href="{LINKS["shirt"]}" target="_blank" '
                f'style="display:inline-block;padding:10px 16px;font-family:{F};font-size:15px;font-weight:bold;'
                f'color:#FFFFFF;text-decoration:none;">{T("Get your shirt","Consigan su camiseta")} &rarr;</a></td></tr></table>')
-    shirt = img("https://mms-images.out.customink.com/mms/images/catalog/colors/176100/views/alt/"
-                "front_large_extended.png?design=xdn0-00d4-dwdc&pblegacy=1&pblegacysize=big",
+    shirt = img(E + "shirt.jpg",
                 "White “Let’s finish what Shirley started · Pay Our Providers” t-shirt", 170, href=LINKS["shirt"])
     parts.append(row(
         f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" '
@@ -241,17 +241,13 @@ def sections(lang, es_link=None):
     logos = json.load(open(os.path.join(HERE, "logos.json")))
     AREA, MAXW, MAXH = 2300, 80, 50
     def logo_cell(o):
-        if o["src"] is None:  # Met Council: their SVG wordmark won't show in Gmail, so icon + name
-            inner = (f'<img src="https://irp.cdn-website.com/faa59973/dms3rep/multi/opt/MetCouncil-mini-logo_icon-1920w.png" '
-                     f'alt="" width="26" height="26" style="display:block;margin:0 auto 3px auto;width:26px;height:26px;border:0;'
-                     f'filter:grayscale(1);">'
-                     f'<span style="display:block;white-space:nowrap;font-family:{FD};font-size:8px;line-height:10px;color:#000000;font-weight:900;">'
-                     f'MET COUNCIL<br>ON HOUSING</span>')
-        else:
+        if o["src"] is None:  # Met Council: its SVG won't show in Gmail, so optimize.py makes a PNG
+            o = dict(o, src=S + "/pay/assets/logos/met-council.png", w=314, h=100)
+        if True:
             w, h = o["w"], o["h"]
             s = min(math.sqrt(AREA / (w * h)), MAXW / w, MAXH / h)
             W, H = round(w * s), round(h * s)
-            inner = (f'<img src="{o["src"]}" alt="{o["alt"]}" width="{W}" height="{H}" '
+            inner = (f'<img src="{E}logos/{o["src"].rsplit("/", 1)[1]}" alt="{o["alt"]}" width="{W}" height="{H}" '
                      f'style="display:inline-block;width:{W}px;max-width:100%;height:auto;border:0;">')
         return (f'<a href="{o["href"]}" target="_blank" title="{o["alt"]}" style="text-decoration:none;">{inner}</a>')
     rows_html, per = [], 6
