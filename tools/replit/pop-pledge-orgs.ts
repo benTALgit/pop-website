@@ -97,3 +97,7 @@ if (data.committee) {
   // POP Pledge > "Interested in a Campaign Committee" (checkbox), by field ID so renaming it is safe.
   fields["fldEJe5BOiHqI7YFO"] = true;
 }
+
+// 5. Required fields (Dec 4, 2026): everything but the organization question is required. In pledgeSchema:
+//        phone: z.string().trim().refine((v) => v.replace(/\D/g, "").length >= 10, "A cell phone number is required."),
+//        supporter: z.array(z.string()).min(1, "Choose who you are."),
