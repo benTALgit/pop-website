@@ -79,8 +79,8 @@ const load = src => new Promise(r => { const i = new Image(); i.onload = () => r
   const cells = [];
 
   if (SHOW === 'endorsers') {
-    document.getElementById('kicker').textContent = 'Pay Our Providers · Celebrating with';
-    document.getElementById('sub').textContent = 'Organizations standing with New York’s child care providers';
+    document.getElementById('kicker').textContent = 'Standing with Pay Our Providers';
+    document.getElementById('sub').textContent = 'to pass the Shirley Chisholm ECE Pay Equity Act';
     // Every logo in the Endorsers section, in page order, except POP's own (it's in the header).
     const srcs = [...doc.querySelectorAll('#endorsers li img')]
       .map(i => ({ src: new URL(i.getAttribute('src'), base).href, alt: i.alt }))
