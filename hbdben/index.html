@@ -40,6 +40,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 </style>
+<!-- ActBlue embed scripts (once per page) -->
+<script>function abConfigure(c) {window.actblueConfig = c}</script>
+<script src="https://secure.actblue.com/cf/assets/actblue.js" async data-ab-source="snippet-20261208"></script>
 </head>
 <body>
 
@@ -111,6 +114,7 @@ h1 .hl { color: var(--ink); display: block; font-size: .5em; line-height: 1.15; 
 .donate h2 { margin: 0; font-family: 'Unbounded', sans-serif; font-size: 22px; line-height: 1.15; }
 .donate .sub { margin: 4px 0 14px; color: var(--ink-soft); font-size: 15px; }
 #ab-embed:empty { display: none; }
+#ab-embed { margin: 0 0 12px; }
 .donate .btn { width: 100%; }
 .mgive { display: none; margin: 18px 0 0; }
 .fine { margin: 10px 0 0; font-size: 13px; line-height: 1.45; color: var(--ink-soft); }
@@ -164,8 +168,14 @@ footer p { margin: 0 0 6px; }
     <aside class="donate" id="give" aria-labelledby="g">
       <h2 id="g">Give for my birthday</h2>
       <p class="sub">Every gift counts toward the 42.</p>
-      <!-- ActBlue embed form goes here. Paste the embed generator's <div data-ab-form...> inside #ab-embed and the actblue.js <script> at the bottom of the page. Until then, the button below opens the ActBlue page. -->
-      <div id="ab-embed"></div>
+      <!-- ActBlue embed form (embed generator, Dec 8, 2026). The actblue.js script is in <head>. -->
+      <div id="ab-embed"><div data-ab-form
+ data-ab-token="HrqJYJTcwWJjyVtSQB2M9gYq"
+ data-ab-height="auto"
+>
+  <!-- Fall-back content (in case the embeddable doesn't load) -->
+  <a href="https://secure.actblue.com/donate/pophbdben">Donate</a>
+</div></div>
       <a class="btn primary" id="ab-fallback" href="https://secure.actblue.com/donate/hbdben">Donate on ActBlue</a>
       <p class="fine">Your gift supports The Action Lab's work with Providers Organized for Power (POP), processed securely by ActBlue.</p>
     </aside>
