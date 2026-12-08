@@ -40,6 +40,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 </style>
+<!-- ActBlue embed script (once per page): lets the buttons below open Ben's ActBlue form in a pop-up on this page -->
+<script>function abConfigure(c) {window.actblueConfig = c}</script>
+<script src="https://secure.actblue.com/cf/assets/actblue.js" async data-ab-source="snippet-20261208"></script>
 </head>
 <body>
 
@@ -175,19 +178,19 @@ footer p { margin: 0 0 6px; }
         <p class="cl">Time left to reach 42</p>
         <div class="cd"><span><b data-u="d">0</b>days</span><span><b data-u="h">0</b>hrs</span><span><b data-u="m">0</b>min</span><span><b data-u="s">0</b>sec</span></div>
       </div>
-      <!-- Each button opens Ben's ActBlue contribution form (hbdben) with the amount picked, so every gift lands on the same form.
-           ActBlue doesn't allow its contribution pages inside other sites, so the form can't be embedded here. refcode=popsite marks gifts that came through this page. -->
+      <!-- Each button opens Ben's ActBlue embed form (pophbdben) in a pop-up on this page with the amount picked (window.actblue.requestContribution, amounts in cents).
+           If ActBlue's script doesn't load, the link opens the same form on ActBlue instead. refcode=popsite marks gifts that came through this page. -->
       <div class="amts">
-        <a href="https://secure.actblue.com/donate/hbdben?amount=24.42&amp;refcode=popsite">$24.42</a>
-        <a href="https://secure.actblue.com/donate/hbdben?amount=42.42&amp;refcode=popsite">$42.42</a>
-        <a href="https://secure.actblue.com/donate/hbdben?amount=142.42&amp;refcode=popsite">$142.42</a>
-        <a href="https://secure.actblue.com/donate/hbdben?amount=242.42&amp;refcode=popsite">$242.42</a>
-        <a href="https://secure.actblue.com/donate/hbdben?amount=420.42&amp;refcode=popsite">$420.42</a>
-        <a href="https://secure.actblue.com/donate/hbdben?amount=1420.42&amp;refcode=popsite">$1,420.42</a>
-        <a href="https://secure.actblue.com/donate/hbdben?amount=4242.42&amp;refcode=popsite">$4,242.42</a>
-        <a class="other" href="https://secure.actblue.com/donate/hbdben?refcode=popsite">Other amount</a>
+        <a href="https://secure.actblue.com/donate/pophbdben?amount=24.42&amp;refcode=popsite" data-amt="2442">$24.42</a>
+        <a href="https://secure.actblue.com/donate/pophbdben?amount=42.42&amp;refcode=popsite" data-amt="4242">$42.42</a>
+        <a href="https://secure.actblue.com/donate/pophbdben?amount=142.42&amp;refcode=popsite" data-amt="14242">$142.42</a>
+        <a href="https://secure.actblue.com/donate/pophbdben?amount=242.42&amp;refcode=popsite" data-amt="24242">$242.42</a>
+        <a href="https://secure.actblue.com/donate/pophbdben?amount=420.42&amp;refcode=popsite" data-amt="42042">$420.42</a>
+        <a href="https://secure.actblue.com/donate/pophbdben?amount=1420.42&amp;refcode=popsite" data-amt="142042">$1,420.42</a>
+        <a href="https://secure.actblue.com/donate/pophbdben?amount=4242.42&amp;refcode=popsite" data-amt="424242">$4,242.42</a>
+        <a class="other" href="https://secure.actblue.com/donate/pophbdben?refcode=popsite" data-amt="">Other amount</a>
       </div>
-      <p class="fine">You'll finish on ActBlue, where you can also make it monthly. Your gift supports The Action Lab's work with Providers Organized for Power (POP).</p>
+      <p class="fine">Checkout opens right here, secured by ActBlue, where you can also make it monthly. Your gift supports The Action Lab's work with Providers Organized for Power (POP).</p>
     </aside>
   </section>
 
@@ -196,13 +199,13 @@ footer p { margin: 0 0 6px; }
     <table>
       <thead><tr><th scope="col">Your donation of…</th><th scope="col">Helps cover…</th></tr></thead>
       <tbody>
-        <tr><td><a href="https://secure.actblue.com/donate/hbdben?amount=24.42&amp;refcode=popsite">$24.42</a></td><td>Printing campaign materials for events</td></tr>
-        <tr><td><a href="https://secure.actblue.com/donate/hbdben?amount=42.42&amp;refcode=popsite">$42.42</a></td><td>A provider's seat on the bus to Albany for an action or hearing</td></tr>
-        <tr><td><a href="https://secure.actblue.com/donate/hbdben?amount=142.42&amp;refcode=popsite">$142.42</a></td><td>Interpretation so providers can lead a meeting in their own language</td></tr>
-        <tr><td><a href="https://secure.actblue.com/donate/hbdben?amount=242.42&amp;refcode=popsite">$242.42</a></td><td>A stipend for a district captain who forms delegations of campaign members to meet with their representatives</td></tr>
-        <tr><td><a href="https://secure.actblue.com/donate/hbdben?amount=420.42&amp;refcode=popsite">$420.42</a></td><td>Food and child care at a district organizing meeting, so providers (who are often parents too) can actually come</td></tr>
-        <tr><td><a href="https://secure.actblue.com/donate/hbdben?amount=1420.42&amp;refcode=popsite">$1,420.42</a></td><td>An organizing, media spokesperson, or policy training for a cohort of provider leaders</td></tr>
-        <tr><td><a href="https://secure.actblue.com/donate/hbdben?amount=4242.42&amp;refcode=popsite">$4,242.42</a></td><td>An entire provider delegation to Albany for a lobby day, including a bus to Albany and meals</td></tr>
+        <tr><td><a href="https://secure.actblue.com/donate/pophbdben?amount=24.42&amp;refcode=popsite" data-amt="2442">$24.42</a></td><td>Printing campaign materials for events</td></tr>
+        <tr><td><a href="https://secure.actblue.com/donate/pophbdben?amount=42.42&amp;refcode=popsite" data-amt="4242">$42.42</a></td><td>A provider's seat on the bus to Albany for an action or hearing</td></tr>
+        <tr><td><a href="https://secure.actblue.com/donate/pophbdben?amount=142.42&amp;refcode=popsite" data-amt="14242">$142.42</a></td><td>Interpretation so providers can lead a meeting in their own language</td></tr>
+        <tr><td><a href="https://secure.actblue.com/donate/pophbdben?amount=242.42&amp;refcode=popsite" data-amt="24242">$242.42</a></td><td>A stipend for a district captain who forms delegations of campaign members to meet with their representatives</td></tr>
+        <tr><td><a href="https://secure.actblue.com/donate/pophbdben?amount=420.42&amp;refcode=popsite" data-amt="42042">$420.42</a></td><td>Food and child care at a district organizing meeting, so providers (who are often parents too) can actually come</td></tr>
+        <tr><td><a href="https://secure.actblue.com/donate/pophbdben?amount=1420.42&amp;refcode=popsite" data-amt="142042">$1,420.42</a></td><td>An organizing, media spokesperson, or policy training for a cohort of provider leaders</td></tr>
+        <tr><td><a href="https://secure.actblue.com/donate/pophbdben?amount=4242.42&amp;refcode=popsite" data-amt="424242">$4,242.42</a></td><td>An entire provider delegation to Albany for a lobby day, including a bus to Albany and meals</td></tr>
       </tbody>
     </table>
     <p style="margin:18px 0 0"><a class="btn primary" href="#give">Give now</a></p>
@@ -241,6 +244,15 @@ document.querySelector('.vid button').addEventListener('click', function () {
   f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
   f.allowFullscreen = true;
   this.replaceWith(f);
+});
+// Amount buttons and the levels table open the ActBlue form in a pop-up on this page.
+document.addEventListener('click', function (e) {
+  var a = e.target.closest('a[data-amt]');
+  if (!a || !window.actblue || !window.actblue.requestContribution) return;
+  e.preventDefault();
+  var opts = { token: 'HrqJYJTcwWJjyVtSQB2M9gYq', refcodes: { refcode: 'popsite' } };
+  if (a.dataset.amt) opts.amount = Number(a.dataset.amt);
+  try { window.actblue.requestContribution(opts); } catch (err) { location.href = a.href; }
 });
 // Countdown to 11:59 PM ET, Sunday Dec. 13, 2026. Hidden once it reaches zero.
 (function () {
