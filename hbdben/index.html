@@ -120,7 +120,7 @@ h1 .hl { color: var(--ink); display: block; font-size: .5em; line-height: 1.15; 
 .amts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .amts a { display: flex; align-items: center; justify-content: center; min-height: 50px; background: var(--coral-deep); color: #fff; text-decoration: none; font: 800 17px/1 'Libre Franklin', sans-serif; letter-spacing: .02em; }
 .amts a:hover { background: var(--ink); color: var(--paper); }
-.amts a.other { background: transparent; color: var(--ink); border: 2px solid var(--ink); }
+.amts a.other { grid-column: 1 / -1; background: transparent; color: var(--ink); border: 2px solid var(--ink); }
 .amts a.other:hover { background: var(--ink); color: var(--paper); }
 .donate .btn { width: 100%; }
 .mgive { display: none; margin: 18px 0 0; }
@@ -187,7 +187,6 @@ footer p { margin: 0 0 6px; }
         <a href="https://secure.actblue.com/donate/pophbdben?amount=242.42&amp;refcode=popsite" data-amt="24242">$242.42</a>
         <a href="https://secure.actblue.com/donate/pophbdben?amount=420.42&amp;refcode=popsite" data-amt="42042">$420.42</a>
         <a href="https://secure.actblue.com/donate/pophbdben?amount=1420.42&amp;refcode=popsite" data-amt="142042">$1,420.42</a>
-        <a href="https://secure.actblue.com/donate/pophbdben?amount=4242.42&amp;refcode=popsite" data-amt="424242">$4,242.42</a>
         <a class="other" href="https://secure.actblue.com/donate/pophbdben?refcode=popsite" data-amt="">Other amount</a>
       </div>
       <p class="fine">Checkout opens right here, secured by ActBlue, where you can also make it monthly. Your gift supports The Action Lab's work with Providers Organized for Power (POP).</p>
@@ -205,7 +204,6 @@ footer p { margin: 0 0 6px; }
         <tr><td><a href="https://secure.actblue.com/donate/pophbdben?amount=242.42&amp;refcode=popsite" data-amt="24242">$242.42</a></td><td>A stipend for a district captain who forms delegations of campaign members to meet with their representatives</td></tr>
         <tr><td><a href="https://secure.actblue.com/donate/pophbdben?amount=420.42&amp;refcode=popsite" data-amt="42042">$420.42</a></td><td>Food and child care at a district organizing meeting, so providers (who are often parents too) can actually come</td></tr>
         <tr><td><a href="https://secure.actblue.com/donate/pophbdben?amount=1420.42&amp;refcode=popsite" data-amt="142042">$1,420.42</a></td><td>An organizing, media spokesperson, or policy training for a cohort of provider leaders</td></tr>
-        <tr><td><a href="https://secure.actblue.com/donate/pophbdben?amount=4242.42&amp;refcode=popsite" data-amt="424242">$4,242.42</a></td><td>An entire provider delegation to Albany for a lobby day, including a bus to Albany and meals</td></tr>
       </tbody>
     </table>
     <p style="margin:18px 0 0"><a class="btn primary" href="#give">Give now</a></p>
