@@ -138,8 +138,11 @@ h1 .hl { color: var(--ink); display: block; font-size: .5em; line-height: 1.15; 
 
 .watch { margin: clamp(40px, 6vw, 64px) 0 0; }
 .watch p { margin: 0 0 14px; color: var(--ink-soft); }
-.ig { max-width: 420px; }
-.ig .instagram-media { margin: 0 !important; min-width: 0 !important; width: 100% !important; }
+.vid { position: relative; aspect-ratio: 16 / 9; background: #000; max-width: 860px; }
+.vid iframe, .vid button { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.vid button { cursor: pointer; background: #000 center / cover no-repeat; }
+.vid button span { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 76px; height: 54px; border-radius: 14px; background: var(--coral-deep); }
+.vid button span::after { content: ''; position: absolute; left: 31px; top: 16px; border-style: solid; border-width: 11px 0 11px 19px; border-color: transparent transparent transparent #fff; }
 
 /* Shirt callout */
 .shirt { margin: clamp(40px, 6vw, 64px) 0 0; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; align-items: center; background: var(--chip); padding: 20px; border-left: 6px solid var(--coral-deep); }
@@ -207,9 +210,10 @@ footer p { margin: 0 0 6px; }
   </section>
 
   <section class="watch" id="video" aria-labelledby="v">
-    <h2 class="display" id="v">Watch the launch</h2>
-    <div class="ig">
-      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgqajhYBt48/" data-instgrm-version="14"><a href="https://www.instagram.com/reel/DgqajhYBt48/">Watch on Instagram</a></blockquote>
+    <h2 class="display" id="v">See POP in action</h2>
+    <p>Providers and parents were there in October when 10,000 NYC families came off the waitlist for low-cost child care.</p>
+    <div class="vid">
+      <button type="button" aria-label="Play the video: 10,000 NYC families off the waitlist for low-cost child care" style="background-image:url('https://i.ytimg.com/vi/MxdDentKm80/hqdefault.jpg')"><span></span></button>
     </div>
   </section>
 
@@ -230,6 +234,15 @@ footer p { margin: 0 0 6px; }
 </footer>
 
 <script>
+// Click-to-play: the YouTube player loads only when someone presses play.
+document.querySelector('.vid button').addEventListener('click', function () {
+  var f = document.createElement('iframe');
+  f.src = 'https://www.youtube-nocookie.com/embed/MxdDentKm80?autoplay=1&rel=0';
+  f.title = '10,000 NYC Families Off Waitlist for Low-Cost Child Care | Providers Organized for Power';
+  f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  f.allowFullscreen = true;
+  this.replaceWith(f);
+});
 // Amount buttons and the levels table open the ActBlue form in a pop-up on this page.
 document.addEventListener('click', function (e) {
   var a = e.target.closest('a[data-amt]');
@@ -255,6 +268,5 @@ document.addEventListener('click', function (e) {
 })();
 </script>
 
-<script async src="https://www.instagram.com/embed.js"></script>
 </body>
 </html>
