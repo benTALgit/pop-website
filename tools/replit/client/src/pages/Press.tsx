@@ -10,6 +10,7 @@ import releasePayOurProvidersLaunchThumb from "@assets/pop-launch-2026-12-02.jpg
 import journalNewsAlbanyThumb from "@assets/journal-news-albany-2026-12-03.jpg";
 import poughkeepsieJournalAlbanyThumb from "@assets/poughkeepsie-journal-albany-2026-12-03.jpg";
 import harlemWorldLaunchThumb from "@assets/harlem-world-pop-launch-2026-12-02.jpg";
+import uticaPhoenixLaunchThumb from "@assets/utica-phoenix-pop-launch-2026-12-03.jpg";
 
 const featuredLinks = [
   {
@@ -39,6 +40,16 @@ const featuredLinks = [
       { label: "Archived copy", url: "https://archive.ph/iVIfv" },
     ],
     thumbnail: poughkeepsieJournalAlbanyThumb,
+  },
+  {
+    id: "utica-phoenix-pop-launch",
+    outlet: "Utica Phoenix",
+    type: "Article",
+    date: "December 3, 2026",
+    icon: Newspaper,
+    title: "Child Care Providers Launch \"Pay Our Providers\" Campaign in NYC and Albany for Shirley Chisholm's Birthday",
+    url: "https://uticaphoenix.net/child-care-providers-launch-pay-our-providers-campaign-in-nyc-2/",
+    thumbnail: uticaPhoenixLaunchThumb,
   },
   {
     id: "harlem-world-pop-launch",
