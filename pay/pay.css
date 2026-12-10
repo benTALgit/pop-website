@@ -398,6 +398,15 @@ dialog.join::backdrop { background: rgba(31,26,26,.5); }
   .chamber:has(.chmap) { display: block; }
   .chamber .chmap { margin-bottom: 12px; }
 }
+/* Desktop (Dec 2026): map centered on top, champion cards in two columns below so long chambers don't run on.
+   Cards fill down the first column, then the second; the members-elect label spans both. */
+@media (min-width: 761px) {
+  .chamber:has(.chmap) { display: block; }
+  .chamber .chmap { max-width: 520px; margin: 0 auto 18px; }
+  .chamber:has(.chmap) .people { display: block; columns: 2; column-gap: 10px; }
+  .chamber:has(.chmap) .people li { break-inside: avoid; margin: 0 0 10px; }
+  .chamber:has(.chmap) .people li.people-sub { column-span: all; padding-top: 6px; }
+}
 /* Champion sign-on dialog (shares the Join dialog's look) */
 .champ-asks { margin: -6px 0 16px; padding-left: 20px; font-size: 15px; }
 .champ-sub { margin: 4px 0 10px; font: 800 13px/1.2 'Libre Franklin', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--coral-deep); }
