@@ -120,6 +120,7 @@ h1 .hl { color: var(--ink); display: block; font-size: .5em; line-height: 1.15; 
 .prog .bar { height: 14px; background: var(--chip); overflow: hidden; }
 .prog .bar i { display: block; height: 100%; background: var(--coral-deep); transition: width .6s ease; }
 .prog .pg { margin: 6px 0 0; font-size: 14px; color: var(--ink-soft); }
+.prog .hit { margin: 8px 0 0; font-weight: 800; color: var(--coral-deep); font-size: 16px; line-height: 1.35; }
 .cd { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .cd span { display: flex; flex-direction: column; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
 .cd b { font-family: 'Unbounded', sans-serif; font-size: clamp(24px, 3vw, 30px); line-height: 1.1; color: var(--ink); font-variant-numeric: tabular-nums; }
@@ -186,6 +187,7 @@ footer p { margin: 0 0 6px; }
         <p class="pr"><b data-p="raised">$3,298</b> raised of <span data-p="goal">$4,200</span></p>
         <div class="bar" role="progressbar" aria-label="Raised toward the $4,200 goal" aria-valuemin="0" aria-valuemax="4200" aria-valuenow="3298"><i data-p="fill" style="width:78.5%"></i></div>
         <p class="pg"><span data-p="gifts">42</span> gifts so far<span data-p="left"> · $902 to go</span></p>
+        <p class="hit" data-p="hit" hidden>Thank you for helping me hit this goal! But I know we can keep going.</p>
       </div>
       <div class="count" id="count" aria-live="off">
         <p class="cl">Time left to reach $4,200</p>
@@ -276,7 +278,13 @@ document.addEventListener('click', function (e) {
     el.fill.style.width = pct.toFixed(1) + '%';
     el.fill.parentNode.setAttribute('aria-valuenow', Math.round(raised));
     el.gifts.textContent = d.gifts;
-    el.left.textContent = raised >= goal ? ' · Goal reached, thank you!' : ' · ' + money(goal - raised) + ' to go';
+    var hit = raised >= goal;
+    el.left.textContent = hit ? '' : ' · ' + money(goal - raised) + ' to go';
+    el.hit.hidden = !hit;
+    var cl = document.querySelector('#count .cl');
+    var sub = document.querySelector('.donate .sub');
+    if (sub) sub.textContent = hit ? 'Every gift past the goal goes even further.' : 'Every gift gets us closer to ' + money(goal) + '.';
+    if (cl) cl.textContent = hit ? 'Time left to keep going' : 'Time left to reach ' + money(goal);
   }
   function load() {
     fetch('https://raw.githubusercontent.com/benTALgit/pop-website/main/hbdben/progress.json?t=' + Math.floor(Date.now() / 60000), { cache: 'no-store' })
