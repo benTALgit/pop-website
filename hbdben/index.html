@@ -181,8 +181,8 @@ footer p { margin: 0 0 6px; }
     <aside class="donate" id="give" aria-labelledby="g">
       <h2 id="g">Give for my birthday</h2>
       <p class="sub">Every gift gets us closer to $4,200.</p>
-      <!-- Progress toward $4,200. The numbers below are a fallback; the script swaps in the latest totals from hbdben/progress.json
-           on GitHub (totals only, no donor names), so updating that file updates this bar with no Replit redeploy. -->
+      <!-- Progress toward $4,200. The numbers below are a fallback; the script swaps in live totals from /api/hbdben/progress
+           (ActBlue webhook + hbdben/progress.json, see tools/replit/server/hbdben.ts), or progress.json alone if the API is down. Totals only. -->
       <div class="prog" id="prog">
         <p class="pr"><b data-p="raised">$3,298</b> raised of <span data-p="goal">$4,200</span></p>
         <div class="bar" role="progressbar" aria-label="Raised toward the $4,200 goal" aria-valuemin="0" aria-valuemax="4200" aria-valuenow="3298"><i data-p="fill" style="width:78.5%"></i></div>
@@ -286,11 +286,14 @@ document.addEventListener('click', function (e) {
     if (sub) sub.textContent = hit ? 'Every gift past the goal goes even further.' : 'Every gift gets us closer to ' + money(goal) + '.';
     if (cl) cl.textContent = hit ? 'Time left to keep going' : 'Time left to reach ' + money(goal);
   }
+  // Live totals from popchildcare.org (ActBlue webhook); if that's down, the hourly totals file on GitHub.
+  function get(url) { return fetch(url, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : Promise.reject(); }); }
   function load() {
-    fetch('https://raw.githubusercontent.com/benTALgit/pop-website/main/hbdben/progress.json?t=' + Math.floor(Date.now() / 60000), { cache: 'no-store' })
-      .then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d && d.raised != null) show(d); }).catch(function () {});
+    get('/api/hbdben/progress')
+      .catch(function () { return get('https://raw.githubusercontent.com/benTALgit/pop-website/main/hbdben/progress.json?t=' + Math.floor(Date.now() / 60000)); })
+      .then(function (d) { if (d && d.raised != null) show(d); }).catch(function () {});
   }
-  load(); setInterval(load, 120000);
+  load(); setInterval(load, 30000);
 })();
 // Countdown to 11:59 PM ET, Sunday Dec. 13, 2026. Hidden once it reaches zero.
 (function () {
