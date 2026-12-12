@@ -8,10 +8,10 @@
 <meta name="robots" content="noindex">
 <!-- Ben's birthday fundraiser. Not linked from the site nav on purpose: reached only at popny.org/hbdben and popchildcare.org/hbdben. -->
 <title>42 for 42: Ben's birthday wish to pay child care providers</title>
-<meta name="description" content="For his 42nd birthday, Ben is asking for 42 donations to help New York's child care providers win pay equity. Any amount counts.">
+<meta name="description" content="For his 42nd birthday, Ben is raising $4,200 to help New York's child care providers win pay equity. Any amount counts.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="42 for 42: Ben's birthday wish to pay child care providers">
-<meta property="og:description" content="Help Ben reach 42 donations by his 42nd birthday for the providers leading New York's fight for pay equity. Any amount counts.">
+<meta property="og:description" content="Help Ben reach $4,200 by his 42nd birthday for the providers leading New York's fight for pay equity. Any amount counts.">
 <meta property="og:image" content="https://popchildcare.org/hbdben/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -114,6 +114,12 @@ h1 .hl { color: var(--ink); display: block; font-size: .5em; line-height: 1.15; 
 .donate .sub { margin: 4px 0 14px; color: var(--ink-soft); font-size: 15px; }
 .count { margin: 0 0 14px; padding: 12px; background: var(--chip); text-align: center; }
 .count .cl { margin: 0 0 6px; font: 800 13px/1.2 'Libre Franklin', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--coral-deep); }
+.prog { margin: 0 0 12px; }
+.prog .pr { margin: 0 0 8px; font-size: 16px; color: var(--ink-soft); }
+.prog .pr b { font-family: 'Unbounded', sans-serif; font-size: clamp(26px, 3.2vw, 32px); line-height: 1.1; color: var(--ink); font-variant-numeric: tabular-nums; margin-right: 4px; }
+.prog .bar { height: 14px; background: var(--chip); overflow: hidden; }
+.prog .bar i { display: block; height: 100%; background: var(--coral-deep); transition: width .6s ease; }
+.prog .pg { margin: 6px 0 0; font-size: 14px; color: var(--ink-soft); }
 .cd { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .cd span { display: flex; flex-direction: column; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
 .cd b { font-family: 'Unbounded', sans-serif; font-size: clamp(24px, 3vw, 30px); line-height: 1.1; color: var(--ink); font-variant-numeric: tabular-nums; }
@@ -162,20 +168,27 @@ footer p { margin: 0 0 6px; }
   <section class="give" aria-labelledby="t">
     <div class="letter">
       <h1 class="display" id="t">42 for 42<span class="hl">My birthday wish: pay child care providers</span></h1>
-      <p class="first">For my 42nd birthday, I'm asking for <b>42 donations by my birthday</b> to support the work I've poured myself into over the past year: organizing child care providers across New York State to win pay equity.</p>
+      <p class="first">For my 42nd birthday, I asked for 42 donations, and you got there! Now I'm aiming for <b>$4,200 by my birthday</b> to support the work I've poured myself into over the past year: organizing child care providers across New York State to win pay equity.</p>
       <a class="btn primary mgive" href="#give">Give for my birthday</a>
       <p>You may have heard about some great child care developments here, but the fact is that even now, universal child care is being built on poverty wages, with providers earning less than 96% of other workers in NY State. Through my work at <a href="https://www.actionlabny.org/">The Action Lab</a> (where I've been since 2022), I have had the awesome opportunity to help form and coordinate the <a href="https://popchildcare.org/">Providers Organized for Power</a> (POP) coalition, a growing group of labor unions, early childhood educators, base-building community organizations, and advocates.</p>
       <p>Last week in Buffalo, Albany, and NYC, we celebrated Shirley Chisholm's legacy on her birthday by announcing the <b>Shirley Chisholm Early Childhood Educator Pay Equity Act</b> and we launched the <a href="https://popchildcare.org/campaign/">Pay Our Providers campaign</a> to pass it in the 2027 legislative session. In NYC, we gathered in the very child care center that Shirley directed, years before she became the first Black woman in Congress. (See some <a href="https://popchildcare.org/releases/pay-our-providers-launch/">pictures</a> and <a href="#video">video</a>.)</p>
       <p>Policy follows power, and your donation will help us build both, covering what it takes for providers to lead this fight, in numbers Albany can't ignore.</p>
-      <p>Any amount counts toward the 42. Gifts are tax-deductible.</p>
+      <p>Any amount gets us closer to $4,200. Gifts are tax-deductible.</p>
       <p class="sig">Thank you, truly,<br>Ben</p>
     </div>
 
     <aside class="donate" id="give" aria-labelledby="g">
       <h2 id="g">Give for my birthday</h2>
-      <p class="sub">Every gift counts toward the 42.</p>
+      <p class="sub">Every gift gets us closer to $4,200.</p>
+      <!-- Progress toward $4,200. The numbers below are a fallback; the script swaps in the latest totals from hbdben/progress.json
+           on GitHub (totals only, no donor names), so updating that file updates this bar with no Replit redeploy. -->
+      <div class="prog" id="prog">
+        <p class="pr"><b data-p="raised">$3,298</b> raised of <span data-p="goal">$4,200</span></p>
+        <div class="bar" role="progressbar" aria-label="Raised toward the $4,200 goal" aria-valuemin="0" aria-valuemax="4200" aria-valuenow="3298"><i data-p="fill" style="width:78.5%"></i></div>
+        <p class="pg"><span data-p="gifts">42</span> gifts so far<span data-p="left"> · $902 to go</span></p>
+      </div>
       <div class="count" id="count" aria-live="off">
-        <p class="cl">Time left to reach 42</p>
+        <p class="cl">Time left to reach $4,200</p>
         <div class="cd"><span><b data-u="d">0</b>days</span><span><b data-u="h">0</b>hrs</span><span><b data-u="m">0</b>min</span><span><b data-u="s">0</b>sec</span></div>
       </div>
       <!-- Each button opens Ben's ActBlue embed form (pophbdben) in a pop-up on this page with the amount picked (window.actblue.requestContribution, amounts in cents).
@@ -252,6 +265,25 @@ document.addEventListener('click', function (e) {
   if (a.dataset.amt) opts.amount = Number(a.dataset.amt);
   try { window.actblue.requestContribution(opts); } catch (err) { location.href = a.href; }
 });
+// Progress bar: fetch the latest totals (raised, gifts, goal) from GitHub. Totals only, never donor details.
+(function () {
+  var box = document.getElementById('prog'), el = {};
+  box.querySelectorAll('[data-p]').forEach(function (n) { el[n.dataset.p] = n; });
+  function money(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+  function show(d) {
+    var goal = Number(d.goal) || 4200, raised = Number(d.raised) || 0, pct = Math.min(100, raised / goal * 100);
+    el.raised.textContent = money(raised); el.goal.textContent = money(goal);
+    el.fill.style.width = pct.toFixed(1) + '%';
+    el.fill.parentNode.setAttribute('aria-valuenow', Math.round(raised));
+    el.gifts.textContent = d.gifts;
+    el.left.textContent = raised >= goal ? ' · Goal reached, thank you!' : ' · ' + money(goal - raised) + ' to go';
+  }
+  function load() {
+    fetch('https://raw.githubusercontent.com/benTALgit/pop-website/main/hbdben/progress.json?t=' + Math.floor(Date.now() / 60000), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d && d.raised != null) show(d); }).catch(function () {});
+  }
+  load(); setInterval(load, 120000);
+})();
 // Countdown to 11:59 PM ET, Sunday Dec. 13, 2026. Hidden once it reaches zero.
 (function () {
   var end = Date.parse('2026-12-13T23:59:00-05:00'), box = document.getElementById('count');
