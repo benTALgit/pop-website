@@ -11,7 +11,7 @@
 //
 // Copy of this file lives in the pop-website repo at tools/replit/server/hbdben.ts.
 
-import type { Express, Request, Response } from "express";
+import type { Express, Request } from "express";
 import { createHash, timingSafeEqual } from "node:crypto";
 import { ReplitConnectors } from "@replit/connectors-sdk";
 
@@ -27,7 +27,7 @@ async function airtable(endpoint: string, init: { method: string; body?: string 
   const headers: Record<string, string> = { "Content-Type": "application/json" };
   try {
     const r = await new ReplitConnectors().proxy("airtable", endpoint, { ...init, headers });
-    if (![401, 403, 404].includes(r.status)) return r as unknown as Response;
+    if (![401, 403, 404].includes(r.status)) return r as unknown as globalThis.Response;
   } catch {
     /* fall through to API key */
   }
@@ -36,7 +36,7 @@ async function airtable(endpoint: string, init: { method: string; body?: string 
   return (await fetch(`https://api.airtable.com${endpoint}`, {
     ...init,
     headers: { ...headers, Authorization: `Bearer ${key}` },
-  })) as unknown as Response;
+  })) as unknown as globalThis.Response;
 }
 
 function authOk(req: Request): boolean {
