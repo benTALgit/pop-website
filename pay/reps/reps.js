@@ -166,20 +166,12 @@
 
   /* ---------- results ---------- */
   function champ(kind, key) { return (D.champions[kind] || []).indexOf(key) >= 0; }
+  // Only the person's state legislators (Assembly + State Senate) and their member of Congress (US House).
   function people(p) {
     var L = [];
-    if (p.nyc) {
-      if (p.council) L.push({ kind: 'council', group: 'mine', key: p.council, d: p.council, o: D.council[p.council] });
-      else L.push({ kind: 'council', group: 'mine', missing: true });
-    }
     L.push({ kind: 'assembly', group: 'mine', key: p.ad, d: p.ad, o: D.assembly[p.ad] });
     L.push({ kind: 'senate', group: 'mine', key: p.sd, d: p.sd, o: D.senate[p.sd] });
     if (p.cd != null) L.push({ kind: 'house', group: 'mine', key: p.cd, d: p.cd, o: D.house[p.cd] });
-    D.ussenate.forEach(function (s, i) { L.push({ kind: 'ussenate', group: 'also', key: i, o: s }); });
-    if (p.nyc) {
-      var bp = D.bp[p.county]; if (bp) L.push({ kind: 'bp', group: 'also', key: p.county, o: bp, boro: bp.borough });
-      D.city.forEach(function (c) { L.push({ kind: c.key, group: 'also', key: c.key, o: c, city: true }); });
-    }
     L.forEach(function (r) {
       r.yes = !r.missing && (r.o && typeof r.o.champ === 'boolean' ? r.o.champ : champ(r.city ? 'city' : r.kind, r.key));
     });
@@ -196,7 +188,6 @@
     var yes = held.filter(function (r) { return r.yes; }).length;
     var h = '<p class="reps-matched" tabindex="-1">' + esc(t('matched')) + ' <b>' + esc(p.matched) + '</b></p>';
     h += '<p class="reps-score"><b>' + yes + ' ' + esc(t('of')) + ' ' + held.length + '</b> ' + esc(t('support')) + '</p>';
-    if (!p.nyc) h += '<p class="reps-note">' + esc(t('nycOnly')) + '</p>';
     ['mine', 'also'].forEach(function (g) {
       var rows = L.filter(function (r) { return r.group === g; }); if (!rows.length) return;
       h += '<h4 class="reps-group">' + esc(t('groups')[g]) + '</h4><ul class="rep-list">';
@@ -230,6 +221,12 @@
   }
 
   /* ---------- letters ---------- */
+  // The key ask in every thank-you to a champion. Email links (mailto / Gmail) only carry plain text, so it can't be
+  // true bold there: it goes in its own paragraph, marked with *asterisks* (the plain-text way to show bold).
+  var GOV = {
+    en: '*I’m asking you to call on Governor Hochul to commit to using new tax revenue to pay our providers.*',
+    es: '*Le pido que le pida a la gobernadora Hochul que se comprometa a usar los nuevos ingresos fiscales para pagar a nuestras proveedoras.*',
+  };
   function letter(r, L, name) {
     var live = {
       en: r.kind === 'ussenate' ? 'I live in New York' : (r.kind === 'bp' ? 'I live in ' + r.boro : (r.city ? 'I live in New York City' : 'I live in your district')),
@@ -250,6 +247,7 @@
       if (r.yes) return { s: 'Gracias por apoyar a las proveedoras de cuidado infantil', b: hi +
         live + ' y quiero agradecerle por sumarse como campeón de Pay Our Providers, la campaña de Providers Organized for Power (POP).\n\n' +
         'Las proveedoras de cuidado infantil, en centros y en programas de Family Child Care, hacen un trabajo esencial para las niñas, los niños y las familias de Nueva York, y demasiadas ganan salarios de pobreza. Gracias por apoyarlas y por impulsar en esta sesión la legislación de justicia salarial y el financiamiento completo del cuidado infantil.\n\n' +
+        GOV.es + '\n\n' +
         'Atentamente,\n' + sig };
       return { s: 'Apoye a las proveedoras de cuidado infantil: súmese a Pay Our Providers', b: hi +
         live + ' y le escribo para pedirle que se sume como campeón de Pay Our Providers, la campaña de Providers Organized for Power (POP), una coalición de proveedoras de cuidado infantil de todo el estado.\n\n' +
@@ -260,6 +258,7 @@
     if (r.yes) return { s: 'Thank you for standing with child care providers', b: dear +
       live + ', and I want to thank you for signing on as a champion of Pay Our Providers, the campaign led by Providers Organized for Power (POP).\n\n' +
       'Child care providers, in centers and in Family Child Care programs, do essential work for New York’s children and families, and too many of them are paid poverty wages. Thank you for standing with them, and for championing pay justice legislation and full funding for child care this session.\n\n' +
+      GOV.en + '\n\n' +
       'Sincerely,\n' + sig };
     return { s: 'Please stand with child care providers: sign on to Pay Our Providers', b: dear +
       live + ', and I’m writing to ask you to sign on as a champion of Pay Our Providers, the campaign led by Providers Organized for Power (POP), a coalition of child care providers across New York.\n\n' +
@@ -335,6 +334,15 @@
     }
     function copy() {
       var text = f('subj').value + '\n\n' + f('body').value;
+      // Rich copy where the browser allows it, so the *governor ask* pastes as real bold into an email.
+      if (navigator.clipboard && navigator.clipboard.write && window.ClipboardItem) {
+        var html = esc(text).replace(/^\*(.+)\*$/gm, '<b>$1</b>').replace(/\n/g, '<br>');
+        var plain = text.replace(/^\*(.+)\*$/gm, '$1');
+        try {
+          return navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([plain], { type: 'text/plain' }) })])
+            .catch(function () { return navigator.clipboard.writeText(text); }).catch(function () { legacyCopy(); });
+        } catch (e) {}
+      }
       if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).catch(function () { legacyCopy(); });
       legacyCopy(); return Promise.resolve();
     }
