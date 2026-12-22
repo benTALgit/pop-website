@@ -6,6 +6,7 @@ Pages for Providers Organized for Power (POP), served by GitHub Pages at popny.o
 - `pay/`: Pay Our Providers campaign page (popny.org/pay)
 - `pay/toolkit/`: social media kit, one-pagers and launch flyer (popny.org/pay/toolkit)
 - `pay/endorse/`: endorsement form (popny.org/pay/endorse)
+- `pay/statement/`: endorsers add a statement or letter to the campaign's letter to Governor Hochul, due Jan 15, 2027 (popchildcare.org/campaign/statement/). Saves to Airtable "Governor Letter Statements" through `/api/governor-statement` (`tools/replit/governor-statement-route.ts`)
 - `pay/testify/`, `testify/`, `testifica/`: the Oct 29, 2026 hearing sign-up is over, so these now forward to the campaign page. The page and testimony guide are kept in `archive/oct29-hearing-testify/` (see its README to reuse them for the next hearing)
 - `captains/`: the campaign team's district captains map (popchildcare.org/captains), behind a team password. See "District captains" below
 - `releases/<slug>/`: POP press releases with their photo gallery and video (popchildcare.org/releases/<slug>/), linked from the Press tab. See "Press releases" below

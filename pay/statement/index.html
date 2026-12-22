@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- popny.org is the short address: send visitors to the same page on popchildcare.org, the main site. -->
+<script>if (/(^|\.)popny\.org$/.test(location.hostname)) location.replace('https://popchildcare.org' + location.pathname + location.search + location.hash);</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add your voice to our letter to the Governor · Pay Our Providers</title>
+<meta name="description" content="Pay Our Providers endorsers: add a short statement or letter to the campaign's letter urging Governor Hochul to champion and fund the Shirley Chisholm Early Childhood Educator Pay Equity Act.">
+<meta property="og:title" content="Add your voice to our letter to Governor Hochul">
+<meta property="og:image" content="https://popny.org/pay/toolkit/social/pop-share.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Libre+Franklin:wght@400;600;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site-nav.css">
+<link rel="stylesheet" href="../pay.css">
+<style>
+  .form { margin: 26px 0 0; max-width: 640px; }
+  fieldset { border: 0; margin: 0 0 22px; padding: 0; }
+  legend { padding: 0; margin: 0 0 10px; font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--coral-deep); }
+  .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .field { margin: 0 0 14px; }
+  .field label, .field .lbl { display: block; font-weight: 800; font-size: 15px; margin-bottom: 6px; }
+  .opt { font-weight: 400; color: var(--ink-soft); }
+  .hint { display: block; font-size: 13.5px; color: var(--ink-soft); margin: -2px 0 6px; }
+  input[type=text], input[type=email], input[type=tel], input[type=url], textarea {
+    width: 100%; font: inherit; font-size: 16px; padding: 11px 12px; color: var(--ink);
+    background: var(--card); border: 2px solid var(--line); border-radius: 0;
+  }
+  textarea { min-height: 120px; resize: vertical; }
+  input:focus, textarea:focus { outline: none; border-color: var(--focus); }
+  .err { display: none; color: var(--coral-deep); font-size: 14px; font-weight: 600; margin-top: 6px; }
+  .field.invalid input, .field.invalid textarea, .field.invalid .drop { border-color: var(--coral-deep); }
+  .field.invalid .err { display: block; }
+  .count { display: block; text-align: right; font-size: 12.5px; color: var(--ink-soft); margin-top: 4px; }
+
+  .drop { display: flex; align-items: center; gap: 14px; padding: 14px; background: var(--card); border: 2px dashed var(--line); cursor: pointer; }
+  .field .drop { display: flex; font-weight: 400; }
+  .drop:hover, .drop.over { border-color: var(--teal); }
+  .drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .drop:focus-within { border-color: var(--focus); border-style: solid; }
+  .drop .thumb { width: 84px; height: 56px; flex: none; display: flex; align-items: center; justify-content: center; background: var(--chip); }
+  .drop .thumb img { max-width: 100%; max-height: 100%; display: block; }
+  .drop .thumb svg { color: var(--ink-soft); }
+  .drop b { display: block; }
+  .drop span { font-size: 13.5px; color: var(--ink-soft); }
+
+  .check { display: grid; grid-template-columns: 24px 1fr; gap: 10px; align-items: start; padding: 14px; background: var(--chip); }
+  .check input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--teal); }
+  .check label { font-weight: 600; font-size: 15.5px; margin: 0; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+  .submit-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 8px; }
+  .submit-row .btn { min-width: 220px; }
+  .btn[disabled] { opacity: .6; cursor: progress; }
+  .formerr { display: none; margin: 14px 0 0; padding: 12px 14px; background: var(--chip); border-left: 4px solid var(--coral-deep); font-weight: 600; }
+  .formerr.show { display: block; }
+  .asks { margin: 12px 0 0; padding-left: 1.2em; max-width: 44em; font-size: clamp(16px, 2.2vw, 18px); }
+  .asks li { margin: 0 0 6px; }
+  .asks b { color: var(--coral-deep); }
+  .done { display: none; margin: 26px 0 0; padding: 24px 22px; background: var(--card); border-top: 6px solid var(--teal); max-width: 640px; }
+  .done.show { display: block; }
+  .done h2 { margin: 0 0 8px; color: var(--teal); font-size: clamp(22px, 4vw, 28px); line-height: 1.15; }
+  .done p { margin: 0 0 14px; }
+  @media (max-width: 600px) { .row { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+</style>
+</head>
+<body>
+
+<header class="site-nav">
+  <nav class="sn-in" aria-label="POP">
+    <a class="sn-logo" href="https://popchildcare.org/"><img src="../assets/pop-logo.svg" alt="Providers Organized for Power home" width="164" height="76"></a>
+    <div class="sn-links"><a href="https://popchildcare.org/campaign/" aria-current="page">Campaign</a><a href="https://popchildcare.org/events">Events</a><a href="https://popchildcare.org/press">Press</a><a class="sn-join" href="../#join">Join</a><a class="sn-support" href="https://popchildcare.org/support/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 3 6l2 5 2-1v11h10V10l2 1 2-5-5-3c-.5 1.7-2 3-4 3S8.5 4.7 8 3Z" fill="currentColor"/></svg>Support</a></div>
+    <details class="sn-menu">
+      <summary aria-label="Menu"><svg class="bars" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="x" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
+      <div class="sn-drop"><a href="https://popchildcare.org/campaign/" aria-current="page">Campaign</a><a href="https://popchildcare.org/events">Events</a><a href="https://popchildcare.org/press">Press</a><a class="sn-join" href="../#join">Join the Movement</a><a class="sn-support" href="https://popchildcare.org/support/">Support: Get the Shirt</a></div>
+    </details>
+  </nav>
+</header>
+<nav class="camp-nav" aria-label="Pay Our Providers">
+  <div class="cn-in">
+    <a class="cn-name" href="../">Pay Our Providers</a>
+    <div class="cn-links"><a href="../#demands">Demands</a><a href="../toolkit/">Toolkit</a><a href="../endorse/">Endorse</a><a href="../#champions">Champions</a><a href="../#join" class="go">Join</a></div>
+  </div>
+</nav>
+
+<header class="hero short">
+  <img class="rally" src="../../dec2/assets/rally.jpg" alt="POP providers cheering at a rally under Child Care for All signs">
+  <div class="tags">
+    <div class="tag-main display">PAY OUR PROVIDERS</div>
+    <div class="tag-sub">Our letter to the Governor</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <h1 class="display">Add your voice to our letter to the Governor.</h1>
+    <p class="lede">In January, the Pay Our Providers campaign will send Governor Hochul a letter urging her to <b>champion the Shirley Chisholm Early Childhood Educator Pay Equity Act</b> and <b>fund it in her executive budget</b>. It will show the powerful group of organizations behind this bill, and it will be even stronger with a few words from yours.</p>
+    <p class="lede">Share a short statement or upload a letter by <b>Friday, January 15</b>. Two or three sentences is plenty.</p>
+    <p>Haven't endorsed the campaign yet? <a href="../endorse/">Add your organization</a> first.</p>
+  </section>
+
+  <form class="form" id="statementForm" novalidate>
+    <fieldset>
+      <legend>Your organization</legend>
+      <div class="field"><label for="organization">Organization name</label><span class="hint">As you'd like it to appear in the letter.</span><input type="text" id="organization" name="organization" autocomplete="organization" maxlength="200" required><span class="err">Please enter your organization's name.</span></div>
+      <div class="row">
+        <div class="field"><label for="contact_name">Your name</label><input type="text" id="contact_name" name="contact_name" autocomplete="name" maxlength="200" required><span class="err">Please enter your name.</span></div>
+        <div class="field"><label for="contact_title">Your title</label><input type="text" id="contact_title" name="contact_title" autocomplete="organization-title" maxlength="200" required><span class="err">Please enter your title.</span></div>
+      </div>
+      <div class="field"><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" required><span class="err">Please enter a valid email.</span></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Your statement or letter</legend>
+      <div class="field" id="statementField">
+        <label for="statement">Statement</label>
+        <span class="hint" id="statementHint">Why should the Governor champion and fund pay equity for child care providers? Leave this blank if you're uploading a letter instead.</span>
+        <textarea id="statement" name="statement" maxlength="3000" aria-describedby="statementHint" style="min-height:170px"></textarea>
+        <span class="count" id="statementCount">0 / 3000</span>
+        <span class="err">Please write a statement or upload a letter below.</span>
+      </div>
+      <div class="field" id="fileField">
+        <span class="lbl" id="fileLbl">Letter <span class="opt">(optional if you wrote a statement)</span></span>
+        <span class="hint">On your letterhead, addressed to Governor Hochul. PDF or Word, up to 5 MB.</span>
+        <label class="drop" id="drop">
+          <input type="file" id="letter" accept=".pdf,.doc,.docx" aria-labelledby="fileLbl">
+          <span class="thumb"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0l-5 5m5-5l5 5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span><b id="fileName">Choose a file</b><span id="fileMeta">or drag it here</span></span>
+        </label>
+        <span class="err" id="fileErr"></span>
+      </div>
+    </fieldset>
+
+    <div class="field">
+      <div class="check">
+        <input type="checkbox" id="authorized" name="authorized" value="yes" required>
+        <label for="authorized">I am authorized to submit this for my organization, and POP may include it with the campaign's letter to the Governor.</label>
+      </div>
+      <span class="err">Please confirm you're authorized to submit this for your organization.</span>
+    </div>
+    <div class="field">
+      <div class="check">
+        <input type="checkbox" id="public_ok" name="public_ok" value="yes">
+        <label for="public_ok">POP may also quote this publicly, such as on this website, in press materials or at the bill introduction. <span class="opt">(optional)</span></label>
+      </div>
+    </div>
+
+    <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+
+    <div class="submit-row">
+      <button type="submit" class="btn primary" id="submit">Add our voice</button>
+    </div>
+    <p class="formerr" id="formError" role="alert">Something went wrong sending this. Please try again, or email it to <a href="mailto:info@popchildcare.org">info@popchildcare.org</a>.</p>
+  </form>
+
+  <section class="done" id="done" tabindex="-1" aria-live="polite">
+    <h2 class="display">Thank you for adding your voice.</h2>
+    <p>We've received your submission and will be in touch if we have any questions.</p>
+    <p><b>One more way to help:</b> ask your members to write to their representatives, so they urge the Governor to fund this too. It takes a couple of minutes.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="../#your-reps">Write to your reps</a>
+      <a class="btn" href="../">Back to Pay Our Providers</a>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  // Saved to Airtable ("Governor Letter Statements", with the letter attached) through the popchildcare.org server.
+  // Leave empty ('') to preview without sending.
+  var SUBMIT_URL = '/api/governor-statement';
+  var MAX_BYTES = 5 * 1024 * 1024;
+  var TYPES = { pdf: 'application/pdf', doc: 'application/msword', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' };
+
+  var form = document.getElementById('statementForm');
+  var btn = document.getElementById('submit'), btnText = btn.textContent;
+  var errBox = document.getElementById('formError');
+  var fileInput = document.getElementById('letter'), drop = document.getElementById('drop');
+  var fileField = document.getElementById('fileField'), fileErr = document.getElementById('fileErr');
+  var letter = null; // { name, type, data (base64) }
+  var reading = false;
+
+  var statement = form.statement, count = document.getElementById('statementCount');
+  statement.addEventListener('input', function () { count.textContent = statement.value.length + ' / 3000'; });
+
+  function fileProblem(msg) {
+    fileErr.textContent = msg; fileField.classList.toggle('invalid', !!msg);
+    document.getElementById('fileName').textContent = 'Choose a file';
+    document.getElementById('fileMeta').textContent = 'or drag it here';
+  }
+  function setFile(file) {
+    letter = null; fileProblem('');
+    if (!file) return;
+    var type = TYPES[(file.name.split('.').pop() || '').toLowerCase()];
+    if (!type) return fileProblem('Please choose a PDF or Word file.');
+    if (file.size > MAX_BYTES) return fileProblem('That file is over 5 MB. Please choose a smaller one.');
+    if (!file.size) return fileProblem('That file is empty. Please choose another.');
+    reading = true;
+    var r = new FileReader();
+    r.onload = function () {
+      reading = false;
+      letter = { name: file.name, type: type, data: r.result.slice(r.result.indexOf(',') + 1) };
+      document.getElementById('fileName').textContent = file.name;
+      document.getElementById('fileMeta').textContent = Math.max(1, Math.round(file.size / 1024)) + ' KB · choose another';
+      document.getElementById('statementField').classList.remove('invalid');
+    };
+    r.onerror = function () { reading = false; fileProblem('We couldn\u2019t read that file. Please try again.'); };
+    r.readAsDataURL(file);
+  }
+  fileInput.addEventListener('change', function () { setFile(fileInput.files[0]); });
+  ['dragenter', 'dragover'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); }); });
+  ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('over'); }); });
+  drop.addEventListener('drop', function (e) { if (e.dataTransfer.files[0]) setFile(e.dataTransfer.files[0]); });
+
+  function validate() {
+    var bad = [];
+    function mark(el, ok) { el.closest('.field').classList.toggle('invalid', !ok); if (!ok) bad.push(el); }
+    ['organization', 'contact_name', 'contact_title'].forEach(function (n) { mark(form[n], !!form[n].value.trim()); });
+    mark(form.email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.value.trim()));
+    mark(statement, !!statement.value.trim() || !!letter);
+    if (fileField.classList.contains('invalid')) bad.push(fileInput);
+    mark(form.authorized, form.authorized.checked);
+    bad.sort(function (a, b) { return a.compareDocumentPosition(b) & 4 ? -1 : 1; });
+    if (bad.length) bad[0].focus();
+    return !bad.length;
+  }
+  form.addEventListener('input', function (e) {
+    var f = e.target.closest('.field');
+    if (f && f !== fileField && f.classList.contains('invalid') && e.target.value) f.classList.remove('invalid');
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (form.website.value) { finish(); return; } // bot trap
+    if (reading || !validate()) return;
+    var payload = {
+      form: 'governor-statement',
+      organization: form.organization.value.trim(),
+      contact_name: form.contact_name.value.trim(),
+      contact_title: form.contact_title.value.trim(),
+      email: form.email.value.trim(),
+      statement: statement.value.trim(),
+      authorized: true,
+      public_ok: form.public_ok.checked
+    };
+    if (letter) payload.letter = letter;
+    btn.disabled = true; btn.textContent = 'Sending…';
+    errBox.classList.remove('show');
+    var send = SUBMIT_URL
+      ? fetch(SUBMIT_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+          .then(function (j) { if (!j || j.ok !== true) throw new Error('Not saved'); })
+      : new Promise(function (res) { setTimeout(res, 500); });
+    send.then(finish).catch(function () {
+      errBox.classList.add('show');
+      btn.disabled = false; btn.textContent = btnText;
+    });
+  });
+
+  function finish() {
+    form.hidden = true;
+    var done = document.getElementById('done');
+    done.classList.add('show');
+    done.focus();
+    done.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+})();
+</script>
+</body>
+</html>
