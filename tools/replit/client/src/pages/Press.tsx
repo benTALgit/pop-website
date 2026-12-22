@@ -11,8 +11,19 @@ import journalNewsAlbanyThumb from "@assets/journal-news-albany-2026-12-03.jpg";
 import poughkeepsieJournalAlbanyThumb from "@assets/poughkeepsie-journal-albany-2026-12-03.jpg";
 import harlemWorldLaunchThumb from "@assets/harlem-world-pop-launch-2026-12-02.jpg";
 import uticaPhoenixLaunchThumb from "@assets/utica-phoenix-pop-launch-2026-12-03.jpg";
+import nysFocusWorkforceThumb from "@assets/nysfocus-workforce-2026-12-22.jpg";
 
 const featuredLinks = [
+  {
+    id: "nysfocus-child-care-workforce",
+    outlet: "New York Focus",
+    type: "Article",
+    date: "December 22, 2026",
+    icon: Newspaper,
+    title: "Hochul Plans to Spend Billions on Universal Child Care. Does NY Have the Workforce to Support It?",
+    url: "https://nysfocus.com/2026/12/22/new-york-universal-child-care-staffing-salaries",
+    thumbnail: nysFocusWorkforceThumb,
+  },
   {
     id: "lohud-albany-higher-pay",
     outlet: "The Journal News",
