@@ -42,6 +42,10 @@
   .note { margin:10px 0 0; color:var(--ink-soft); font-size:14px; }
   .doc { margin:36px 0 0; padding-top:22px; border-top:3px solid var(--ink); }
   .doc h2 { margin:0 0 16px; font-size:clamp(18px, 3.4vw, 22px); font-weight:800; }
+  .sheet { display:grid; grid-template-columns:200px 1fr; gap:22px; align-items:start; }
+  .sheet img { display:block; width:100%; height:auto; border:1px solid var(--line); box-shadow:0 2px 10px rgba(0,0,0,.08); }
+  .sheet p { margin:0 0 16px; }
+  @media (max-width:560px) { .sheet { grid-template-columns:minmax(0,1fr); } .sheet a:first-child { max-width:240px; } }
   .pages { list-style:none; margin:0; padding:0; display:grid; gap:18px; }
   .pages img { display:block; width:100%; height:auto; aspect-ratio:1275/1650; background:#fff; border:1px solid var(--line); box-shadow:0 2px 10px rgba(0,0,0,.08); }
   .pages .n { display:block; margin-top:6px; color:var(--ink-soft); font-size:13px; text-align:right; }
@@ -67,6 +71,17 @@
     <a class="btn secondary" href="#proposal">Read it here</a>
   </div>
   <p class="note">PDF, 8 pages. <a href="../releases/pay-our-providers-launch/">Read the launch press release</a></p>
+
+  <section class="doc" id="one-pager" aria-labelledby="one-pager-title">
+    <h2 class="display" id="one-pager-title">CCAP &amp; Shirley Chisholm Act <span style="white-space:nowrap">1-Pager</span></h2>
+    <div class="sheet">
+      <a href="ccap-shirley-chisholm-act-1-pager.pdf"><img src="one-pager-cover.jpg" width="765" height="990" alt="1-pager front: Child Care 101, CCAP in context. How child care works in New York."></a>
+      <div>
+        <p>A two-sided introduction for legislators and their staff: how child care and the Child Care Assistance Program (CCAP) work in New York, and what the Act would do.</p>
+        <a class="btn primary" href="ccap-shirley-chisholm-act-1-pager.pdf" download>Download the 1-pager</a>
+      </div>
+    </div>
+  </section>
 
   <section class="doc" id="proposal" aria-labelledby="proposal-title">
     <h2 class="display" id="proposal-title">The policy proposal</h2>
