@@ -535,7 +535,7 @@ export const eventItems: EventItem[] = [
     description:
       "Providers, parents and kids launched the campaign to Pay Our Providers on Shirley Chisholm's 102nd birthday, and announced the Shirley Chisholm Early Childhood Educator Pay Equity Act with elected champions.",
     link: "/releases/pay-our-providers-launch/",
-    linkLabel: "Read the press release",
+    linkLabel: "Press release and photos",
   },
   {
     id: "e-2026-10-20",
@@ -1157,9 +1157,11 @@ export function EventsSection({ items }: { items: EventItem[] }) {
   const upcoming = items
     .filter((e) => e.status === "upcoming" && !isOver(e))
     .sort((x, y) => dayOf(x) - dayOf(y));
-  // An upcoming event whose date has passed shows as a past event (past events have no register button).
+  // An upcoming event whose date has passed shows as a past event, without its register button.
   // With hideAfterDate it leaves the page instead.
-  const justPassed = items.filter((e) => e.status === "upcoming" && isOver(e) && !e.hideAfterDate);
+  const justPassed: EventItem[] = items
+    .filter((e) => e.status === "upcoming" && isOver(e) && !e.hideAfterDate)
+    .map((e) => ({ ...e, link: undefined, linkLabel: undefined }));
   const past = [...justPassed, ...items.filter((e) => e.status === "past")];
 
   return (
@@ -1232,9 +1234,22 @@ export function EventsSection({ items }: { items: EventItem[] }) {
                   {event.location && <span className="inline-flex items-center gap-1.5"><MapPin className="w-4 h-4" /> {event.location}</span>}
                 </div>
 
+                {event.link && (
+                  <a
+                    href={event.link}
+                    target={event.openLinkInNewTab ? "_blank" : undefined}
+                    rel={event.openLinkInNewTab ? "noopener noreferrer" : undefined}
+                    className="inline-flex items-center gap-2 mb-4 font-display text-sm uppercase tracking-wider text-primary hover:text-foreground transition-colors"
+                    data-testid={`link-event-${event.id}`}
+                  >
+                    {event.linkLabel ?? "Read more"} <ArrowRight className="w-4 h-4" />
+                  </a>
+                )}
+
+                {/* An event with a link and no photos of its own shows just the link */}
                 {event.media && event.media.length > 0 ? (
                   <MediaGallery media={event.media} eventId={event.id} />
-                ) : (
+                ) : event.link ? null : (
                   <div className="border border-dashed border-foreground/10 p-8 flex flex-col items-center justify-center gap-2 text-foreground/20">
                     <ImageIcon className="w-8 h-8" />
                     <span className="font-display text-xs uppercase tracking-wider">Photos & Videos Coming Soon</span>
