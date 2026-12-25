@@ -498,7 +498,20 @@ export const pressItems: PressItem[] = [
   },
 ];
 
+// Upcoming events move to Past events by themselves the day after their date (see EventsSection).
 export const eventItems: EventItem[] = [
+  {
+    id: "e-2027-02-02",
+    status: "upcoming",
+    title: "Child Care Advocacy Day in Albany",
+    date: "February 2, 2027",
+    location: "Albany, New York",
+    description:
+      "Join our partners at the Empire State Campaign for Child Care for their annual Advocacy Day. Rally and meet with legislators to demand universal child care and a real raise for the workforce.",
+    link: "https://airtable.com/appFu33aj8yrQpksV/pagE0nPai6z8xhMpE/form",
+    linkLabel: "Register",
+    openLinkInNewTab: true,
+  },
   {
     id: "e-2026-10-29",
     status: "upcoming",
@@ -514,14 +527,25 @@ export const eventItems: EventItem[] = [
     hideAfterDate: true,
   },
   {
+    id: "e-2026-12-02",
+    status: "past",
+    title: "Happy Birthday, Shirley Chisholm!",
+    date: "December 2, 2026",
+    location: "Albany, Buffalo & New York City",
+    description:
+      "Providers, parents and kids launched the campaign to Pay Our Providers on Shirley Chisholm's 102nd birthday, and announced the Shirley Chisholm Early Childhood Educator Pay Equity Act with elected champions.",
+    link: "/releases/pay-our-providers-launch/",
+    linkLabel: "Read the press release",
+  },
+  {
     id: "e-2026-10-20",
-    status: "upcoming",
+    status: "past",
     title: "The Labor Path to Universal Child Care",
     date: "October 20, 2026",
     time: "8:30 AM – 4:30 PM",
     location: "UFT, 52 Broadway, 19th Floor, New York City",
     description:
-      "POP is a sponsor of this day-long convening of New York's labor movement on universal child care, with the NYC Central Labor Council, the Consortium for Worker Education, the New York Union Child Care Coalition, the UFT and the Worker Institute at ILR-Cornell.",
+      "POP sponsored this day-long convening of New York's labor movement on universal child care, with the NYC Central Labor Council, the Consortium for Worker Education, the New York Union Child Care Coalition, the UFT and the Worker Institute at ILR-Cornell.",
     media: [
       {
         type: "photo",
@@ -532,17 +556,6 @@ export const eventItems: EventItem[] = [
     link: "/docs/labor-path-to-universal-child-care-program.pdf",
     linkLabel: "See the program",
     openLinkInNewTab: true,
-  },
-  {
-    id: "e-2026-12-02",
-    status: "past",
-    title: "Happy Birthday, Shirley Chisholm!",
-    date: "December 2, 2026",
-    location: "Albany, Buffalo & New York City",
-    description:
-      "Providers, parents and kids launched the campaign to Pay Our Providers on Shirley Chisholm's 102nd birthday, and announced the Shirley Chisholm Early Childhood Educator Pay Equity Act with elected champions.",
-    link: "/releases/pay-our-providers-launch/",
-    linkLabel: "Read the press release",
   },
   {
     id: "e-2026-10-05",
@@ -1139,15 +1152,15 @@ function MediaGallery({ media, eventId }: { media: EventMedia[]; eventId: string
 }
 
 export function EventsSection({ items }: { items: EventItem[] }) {
-  const upcoming = items.filter((e) => {
-    if (e.status !== "upcoming") return false;
-    if (!e.hideAfterDate) return true;
-    const eventDate = new Date(e.date);
-    if (Number.isNaN(eventDate.getTime())) return true;
-    eventDate.setHours(23, 59, 59, 999);
-    return eventDate.getTime() >= Date.now();
-  });
-  const past = items.filter((e) => e.status === "past");
+  const dayOf = (e: EventItem) => new Date(e.date).setHours(23, 59, 59, 999);
+  const isOver = (e: EventItem) => dayOf(e) < Date.now(); // false when the date can't be read
+  const upcoming = items
+    .filter((e) => e.status === "upcoming" && !isOver(e))
+    .sort((x, y) => dayOf(x) - dayOf(y));
+  // An upcoming event whose date has passed shows as a past event (past events have no register button).
+  // With hideAfterDate it leaves the page instead.
+  const justPassed = items.filter((e) => e.status === "upcoming" && isOver(e) && !e.hideAfterDate);
+  const past = [...justPassed, ...items.filter((e) => e.status === "past")];
 
   return (
     <div className="space-y-12">
