@@ -80,8 +80,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 @media (max-width: 639px) {
   .site-nav .sn-in { padding: 14px 16px 14px 24px; }
   .site-nav .sn-logo img { height: 60px; }
+}
+/* The full row needs about 860px; below that (phones held sideways, small tablets) use the menu button. */
+@media (max-width: 859px) {
   .site-nav .sn-links { display: none; }
   .site-nav .sn-menu { display: block; }
+  .site-nav .sn-drop { max-height: calc(100vh - 124px); max-height: calc(100dvh - 124px); overflow-y: auto; }
 }
 </style>
 <header class="site-nav">

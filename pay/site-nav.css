@@ -53,6 +53,19 @@
   .site-nav .sn-links { display: none; }
   .site-nav .sn-menu { display: block; }
 }
+/* The full row needs about 860px. Below that, pages with a menu button use it (phones held sideways, small
+   tablets); pages without one keep the row, made smaller so it fits. */
+@media (max-width: 859px) {
+  .site-nav:has(.sn-menu) .sn-links { display: none; }
+  .site-nav .sn-menu { display: block; }
+  .site-nav .sn-drop { max-height: calc(100vh - 124px); max-height: calc(100dvh - 124px); overflow-y: auto; }
+}
+@media (min-width: 640px) and (max-width: 859px) {
+  .site-nav:not(:has(.sn-menu)) .sn-in { padding-left: 24px; padding-right: 24px; }
+  .site-nav:not(:has(.sn-menu)) .sn-logo img { height: 64px; }
+  .site-nav:not(:has(.sn-menu)) .sn-links a:not(.sn-join):not(.sn-support) { font-size: 12px; }
+  .site-nav:not(:has(.sn-menu)) :is(.sn-join, .sn-support) { padding: 0 12px; }
+}
 
 /* Campaign sub-nav: the Pay Our Providers pages, under the site header */
 .camp-nav { border-bottom: 1px solid var(--line, #E6D8D4); background: var(--paper, #FDF8F7); }

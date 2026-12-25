@@ -58,6 +58,7 @@ export function Navigation() {
 
   const transparent = isJoinPage || ((isHomePage) && !scrolled && !mobileMenuOpen);
 
+  // The full row of links needs about 860px; below that the menu button takes over.
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
@@ -77,7 +78,7 @@ export function Navigation() {
             />
           </Link>
 
-          <div className="hidden sm:flex items-center gap-1.5 lg:gap-3">
+          <div className="hidden min-[860px]:flex items-center gap-1.5 lg:gap-3">
             <div ref={campaignRef} className="relative flex items-center">
               <a
                 href="/campaign/"
@@ -158,7 +159,7 @@ export function Navigation() {
 
           <button
             type="button"
-            className={`sm:hidden relative z-10 flex items-center justify-center w-[60px] h-[60px] p-0 rounded-lg border-0 bg-transparent ${transparent ? "text-white hover:bg-white/10" : "text-foreground hover:bg-foreground/5"}`}
+            className={`min-[860px]:hidden relative z-10 flex items-center justify-center w-[60px] h-[60px] p-0 rounded-lg border-0 bg-transparent ${transparent ? "text-white hover:bg-white/10" : "text-foreground hover:bg-foreground/5"}`}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             data-testid="button-mobile-menu"
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
@@ -168,7 +169,7 @@ export function Navigation() {
         </div>
 
         {mobileMenuOpen && (
-          <div className={`sm:hidden py-4 border-t space-y-1 ${transparent ? "border-white/10" : "border-border"}`}>
+          <div className={`min-[860px]:hidden max-h-[calc(100dvh-7.5rem)] overflow-y-auto py-4 border-t space-y-1 ${transparent ? "border-white/10" : "border-border"}`}>
             <div className="flex items-center">
               <Button
                 asChild
