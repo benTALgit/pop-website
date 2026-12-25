@@ -74,8 +74,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
   .site-nav .sn-in { padding: 14px 16px 14px 24px; }
   .site-nav .sn-logo img { height: 60px; }
 }
-/* The full row needs about 860px; below that (phones held sideways, small tablets) use the menu button. */
-@media (max-width: 859px) {
+/* The full row needs about 960px; below that (phones held sideways, small tablets) use the menu button. */
+@media (max-width: 959px) {
   .site-nav .sn-links { display: none; }
   .site-nav .sn-menu { display: block; }
   .site-nav .sn-drop { max-height: calc(100vh - 124px); max-height: calc(100dvh - 124px); overflow-y: auto; }
@@ -85,13 +85,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
   <nav class="sn-in" aria-label="POP">
     <a class="sn-logo" href="https://popchildcare.org/"><img src="assets/pop-logo.svg" alt="Providers Organized for Power home" width="164" height="76"></a>
     <div class="sn-links">
-      <a href="https://popchildcare.org/campaign/" data-i="nCamp">Campaign</a><a href="https://popchildcare.org/events" data-i="nEv">Events</a><a href="https://popchildcare.org/press" data-i="nPress">Press</a>
+      <a href="https://popchildcare.org/campaign/" data-i="nCamp">Campaign</a><a href="https://popchildcare.org/events" data-i="nEv">Events</a><a href="https://popchildcare.org/resources/" data-i="nRes">Resources</a><a href="https://popchildcare.org/press" data-i="nPress">Press</a>
       <a class="sn-btn sn-join" href="https://popchildcare.org/campaign/#join" data-i="nJoin">Join</a>
       <a class="sn-btn sn-support" href="https://popchildcare.org/support/" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 3 6l2 5 2-1v11h10V10l2 1 2-5-5-3c-.5 1.7-2 3-4 3S8.5 4.7 8 3Z" fill="currentColor"/></svg><span data-i="nSup">Support</span></a>
     </div>
     <details class="sn-menu">
       <summary aria-label="Menu"><svg class="bars" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="x" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
-      <div class="sn-drop"><a href="https://popchildcare.org/campaign/" data-i="nCamp">Campaign</a><a href="https://popchildcare.org/events" data-i="nEv">Events</a><a href="https://popchildcare.org/press" data-i="nPress">Press</a><a class="sn-btn sn-join" href="https://popchildcare.org/campaign/#join" data-i="nJoinM">Join the Movement</a><a class="sn-btn sn-support" href="https://popchildcare.org/support/" aria-current="page" data-i="nSupM">Support: Get the Shirt</a></div>
+      <div class="sn-drop"><a href="https://popchildcare.org/campaign/" data-i="nCamp">Campaign</a><a href="https://popchildcare.org/events" data-i="nEv">Events</a><a href="https://popchildcare.org/resources/" data-i="nRes">Resources</a><a href="https://popchildcare.org/press" data-i="nPress">Press</a><a class="sn-btn sn-join" href="https://popchildcare.org/campaign/#join" data-i="nJoinM">Join the Movement</a><a class="sn-btn sn-support" href="https://popchildcare.org/support/" aria-current="page" data-i="nSupM">Support: Get the Shirt</a></div>
     </details>
   </nav>
 </header>
@@ -230,7 +230,7 @@ footer p { margin: 0 0 6px; }
 <script>
 {
   const ES = {
-    nCamp: 'Campaña', nEv: 'Eventos', nPress: 'Prensa', nJoin: 'Únete', nSup: 'Apoya',
+    nCamp: 'Campaña', nEv: 'Eventos', nRes: 'Recursos', nPress: 'Prensa', nJoin: 'Únete', nSup: 'Apoya',
     nJoinM: 'Únete al movimiento', nSupM: 'Apoya: consigue la camiseta',
     cap: 'En el lanzamiento de Pay Our Providers, Hamilton-Madison House, 2 de diciembre de 2026',
     tag: 'CONSIGUE LA CAMISETA',

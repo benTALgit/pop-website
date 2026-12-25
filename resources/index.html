@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- popny.org is the short address: send visitors to the same page on popchildcare.org, the main site. -->
+<script>if (/(^|\.)popny\.org$/.test(location.hostname)) location.replace('https://popchildcare.org' + location.pathname + location.search + location.hash);</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resources: Child Care Organizing and Finding Care | POP</title>
+<meta name="description" content="Reports, toolkits, case studies and ways to take action for universal child care and fair pay, plus help finding child care anywhere in New York State.">
+<meta property="og:title" content="Resources from Providers Organized for Power">
+<meta property="og:description" content="Reports, toolkits and ways to take action for universal child care, plus help finding child care anywhere in New York State.">
+<meta property="og:image" content="https://popchildcare.org/og-image.png">
+<meta property="og:url" content="https://popchildcare.org/resources/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Libre+Franklin:wght@400;600;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../pay/site-nav.css">
+<!-- The list comes from the "Resources" table in the POP Airtable base, through /api/resources
+     (tools/replit/server/resources.ts). Add, edit or take things down there, not here.
+     resources.json is a backup copy, used only when that read fails.
+     The referral agencies by county (AG, below) are kept in this file. -->
+<style>
+:root{color-scheme:light dark;--paper:light-dark(#FDF8F7,#1B1616);--ink:light-dark(#1F1A1A,#F6EEEC);--soft:light-dark(#4A4040,#CDBFBB);--line:light-dark(#D9CCC8,#4A3F3D);--coral:light-dark(#D9472B,#F0694D);--deep:light-dark(#B8361C,#C9452A);--teal:light-dark(#1F7A74,#5FC2BA);--card:light-dark(#fff,#251F1F);--chip:light-dark(#F6ECE9,#2E2625)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 'Libre Franklin',system-ui,sans-serif;overflow-x:clip}
+h1,h2.big{font-family:Unbounded,system-ui,sans-serif;font-weight:800;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+a{color:light-dark(#B8361C,#FF8A70);font-weight:600}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{padding-block:clamp(32px,6vw,60px) 28px}.top h1{color:var(--coral);font-size:clamp(32px,6vw,52px)}.top p{margin:14px 0 0;max-width:38em;font-size:clamp(17px,2vw,20px);color:var(--soft)}
+.who{display:flex;margin-top:24px;max-width:560px}.who button{flex:1;min-height:52px;padding:6px 12px;border:2px solid var(--ink);background:none;font-weight:800;font-size:17px}.who button+button{border-inline-start:0}.who [aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.now{background:#B8361C;color:#fff;padding:28px 0 32px}.now h2{font:800 clamp(22px,3.4vw,28px)/1.1 Unbounded,sans-serif;margin:0 0 18px}
+.dates{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:12px}
+.dates a{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;background:#fff;color:#1F1A1A;text-decoration:none;padding:14px;font-weight:400}
+.dates a:hover h3{text-decoration:underline}.dates .day{text-align:center;color:#B8361C;font:800 28px/1 Unbounded,sans-serif}.dates .day small{display:block;font:800 13px/1 'Libre Franklin';margin-bottom:5px}
+.dates h3{margin:0 0 4px;font-size:16px;line-height:1.3;font-weight:800}.dates p{margin:0;font-size:14px;line-height:1.4;color:#4A4040}
+
+.lib{padding-block:36px 64px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:44px;align-items:start}
+.filters fieldset{border:0;margin:0 0 20px;padding:0}.filters legend{font-weight:800;padding:0 0 6px}
+.filters label.f{display:flex;gap:9px;align-items:center;padding:5px 0;font-size:15px}.filters label.f span{margin-inline-start:auto;color:var(--soft);font-size:14px}
+.filters input[type=checkbox]{width:19px;height:19px;accent-color:#B8361C;flex:none;margin:0}
+#q{width:100%;min-height:46px;padding:0 14px;border:1px solid var(--ink);background:var(--card);font-size:16px;border-radius:0;margin-bottom:20px}
+.bar{display:flex;gap:8px 16px;align-items:center;flex-wrap:wrap;border-bottom:3px solid var(--ink);padding-bottom:10px}.bar b{font-size:18px}.link{border:0;background:none;padding:8px 0;color:light-dark(#B8361C,#FF8A70);font-weight:600;text-decoration:underline}
+.res{padding:20px 0;border-bottom:1px solid var(--line)}.res h3{margin:3px 0 0;font-size:20px;line-height:1.28;font-weight:800}.res h3 a{color:var(--ink);text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:var(--line);font-weight:800}.res h3 a:hover{color:light-dark(#B8361C,#FF8A70);text-decoration-color:currentColor}
+.res .kind{font-weight:800;font-size:14px;color:light-dark(#B8361C,#FF8A70)}.near{display:inline-block;background:#FFE2A8;color:#2B1C1F;font-weight:600;font-size:14px;line-height:1.4;padding:2px 9px;margin-inline-start:9px}.dates .near{margin:8px 0 0}
+.res .by{font-size:15px;color:var(--soft)}.res p{margin:7px 0 0;max-width:42em}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}.tags button{border:0;background:var(--chip);font-size:13.5px;padding:5px 11px;border-radius:99px;min-height:30px}.tags button:hover{background:var(--ink);color:var(--paper)}
+.fbtn{display:none}
+@media(max-width:800px){.lib{grid-template-columns:minmax(0,1fr);gap:18px;padding-block-start:24px}.fbtn{display:block;width:100%;min-height:46px;border:2px solid var(--ink);background:none;font-weight:800}.filters .box{display:none;padding-top:16px}.filters.open .box{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}#q{margin-bottom:12px}}
+@media(max-width:480px){.filters.open .box{grid-template-columns:1fr}}
+
+.pickc{background:#1F7A74;color:#fff;padding:30px 0 34px}.pickc .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px 40px;align-items:start}
+.pickc h2{font:800 clamp(22px,3.4vw,28px)/1.15 Unbounded,sans-serif;margin:0 0 8px}.pickc p{margin:0}.pickc select{width:100%;max-width:380px;min-height:50px;margin-top:16px;padding:0 12px;font-size:17px;background:#fff;color:#1F1A1A;border:0;border-radius:0}
+.ans{background:#fff;color:#1F1A1A;padding:18px 20px;min-height:150px}.ans h3{margin:2px 0 6px;font-size:20px;line-height:1.25;font-weight:800}.ans .tel{font:800 26px/1.2 Unbounded,sans-serif;color:#1F6B66;text-decoration:none;display:inline-block;padding:6px 0}.ans a{color:#1F6B66}.ans small{font-size:15px;color:#4A4040}
+.fams{padding-block:36px 64px}.fams h2{font:800 22px/1.2 Unbounded,sans-serif;margin:0 0 4px}.fams section+section{margin-top:44px}
+.fams .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 44px;border-top:3px solid var(--ink);margin-top:12px}.fams .res .kind{color:var(--teal)}.when2{display:inline-block;background:#FFE2A8;color:#2B1C1F;font-weight:600;font-size:15px;padding:3px 10px;margin-top:9px}
+@media(max-width:760px){.pickc .wrap,.fams .grid{grid-template-columns:minmax(0,1fr)}}
+.lang{display:inline-flex;margin:0 0 18px;border:1px solid var(--ink)}.lang button{min-height:40px;padding:0 14px;border:0;background:none;font-weight:800;font-size:14px}.lang [aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.vh{position:absolute;clip-path:inset(50%)}#msg{padding:24px 0}footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--soft)}footer p{margin:0}
+</style>
+</head>
+<body>
+<header class="site-nav">
+  <nav class="sn-in" aria-label="POP">
+    <a class="sn-logo" href="https://popchildcare.org/"><img src="../pay/assets/pop-logo.svg" alt="Providers Organized for Power home" width="164" height="76"></a>
+    <div class="sn-links">
+      <a href="https://popchildcare.org/campaign/" data-i="nCamp">Campaign</a><a href="https://popchildcare.org/events" data-i="nEv">Events</a><a href="https://popchildcare.org/resources/" aria-current="page" data-i="nRes">Resources</a><a href="https://popchildcare.org/press" data-i="nPress">Press</a>
+      <a class="sn-join" href="https://popchildcare.org/campaign/#join" data-i="nJoin">Join</a>
+      <a class="sn-support" href="https://popchildcare.org/support/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 3 6l2 5 2-1v11h10V10l2 1 2-5-5-3c-.5 1.7-2 3-4 3S8.5 4.7 8 3Z" fill="currentColor"/></svg><span data-i="nSup">Support</span></a>
+    </div>
+    <details class="sn-menu">
+      <summary aria-label="Menu"><svg class="bars" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="x" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
+      <div class="sn-drop"><a href="https://popchildcare.org/campaign/" data-i="nCamp">Campaign</a><a href="https://popchildcare.org/events" data-i="nEv">Events</a><a href="https://popchildcare.org/resources/" aria-current="page" data-i="nRes">Resources</a><a href="https://popchildcare.org/press" data-i="nPress">Press</a><a class="sn-join" href="https://popchildcare.org/campaign/#join" data-i="nJoinM">Join the Movement</a><a class="sn-support" href="https://popchildcare.org/support/" data-i="nSupM">Support: Get the Shirt</a></div>
+    </details>
+  </nav>
+</header>
+<script src="../pay/camp-menu.js"></script>
+<main>
+<div class="wrap top">
+<div class="lang" role="group" aria-label="Language / Idioma"><button type="button" data-lang="en" aria-pressed="true" lang="en">English</button><button type="button" data-lang="es" aria-pressed="false" lang="es">Español</button></div>
+<h1 data-i="h1">Resources</h1><p data-i="lede">Reports, toolkits, case studies and ways to take action, for anyone organizing for universal child care and a real raise for the people who provide it. And help for families who need child care now.</p>
+<div class="who" role="group" aria-label="Choose a section" id="who"><button type="button" id="wa" aria-pressed="true" data-i="wa">Organize and advocate</button><button type="button" id="wf" aria-pressed="false" data-i="wf">Find child care</button></div></div>
+<div id="adv">
+<section class="now" id="now" hidden><div class="wrap"><h2 data-i="soon">Coming up</h2><div class="dates" id="dates"></div></div></section>
+<div class="wrap lib"><aside class="filters" id="filters"><input id="q" type="search" placeholder="Search resources" aria-label="Search resources"><button type="button" class="fbtn" id="fbtn" aria-expanded="false" aria-controls="box" data-i="fbtn">Filter by type, topic or place</button><div class="box" id="box"></div></aside>
+<div><div class="bar"><b id="count" aria-live="polite"></b><button type="button" class="link" id="clear" hidden data-i="clear">Clear filters</button></div><div id="list"><p id="msg" data-i="loading">Loading resources</p></div></div></div>
+</div>
+<div id="fam" hidden>
+<div class="pickc"><div class="wrap"><div><h2 data-i="fh">Start with your county</h2><p data-i="fp">Every county in New York has an agency that helps families find child care. Give them a call and they’ll help you look.</p><label for="cty" class="vh" data-i="fl">Your county or borough</label><select id="cty"><option value="">Choose your county or borough</option></select></div><div class="ans" id="ans" aria-live="polite"></div></div></div>
+<div class="wrap fams"><section id="sn"><h2 data-i="gn">New York City</h2><div class="grid" id="gn"></div></section><section id="ss"><h2 data-i="gs">Anywhere in New York State</h2><div class="grid" id="gs"></div></section></div>
+</div>
+</main>
+<footer><div class="wrap"><p>Providers Organized for Power · <a href="mailto:info@popchildcare.org">info@popchildcare.org</a></p></div></footer>
+
+<script>
+{
+// Referral agencies by county: n name, u website, p phone, c counties. Recheck every January and July.
+const AG=[
+{"n":"Adirondack Community Action Programs","u":"https://www.acapinc.org/","p":"518-873-3207","c":["Essex"]},
+{"n":"ACCORD Corporation","u":"https://www.accordcorp.org/","p":"585-268-7605","c":["Allegany","Cattaraugus","Wyoming"]},
+{"n":"Brightside Up","u":"https://www.brightsideup.org/","p":"518-426-7181","c":["Albany","Fulton","Montgomery","Rensselaer","Saratoga","Schenectady"]},
+{"n":"Catholic Charities of Delaware, Otsego and Schoharie Counties","u":"https://www.charitiesccdos.org/","p":"607-432-0061","c":["Otsego"]},
+{"n":"Chautauqua Child Care Council","u":"https://www.chautauquaopportunities.com/chautauqua-child-care-council/","p":"716-753-4192","c":["Chautauqua"]},
+{"n":"Chemung County Child Care Council","u":"https://www.chemchildcare.com/","p":"607-734-3941","c":["Chemung"]},
+{"n":"Child & Family Resources","u":"https://www.cfresources.org/","p":"800-881-5786","c":["Ontario","Seneca","Yates"]},
+{"n":"Child Care Coordinating Council of the North Country","u":"https://www.ccccnc.org/","p":"518-561-4999","c":["Clinton","Franklin"]},
+{"n":"Child Care Council of Dutchess & Putnam","u":"https://www.childcaredutchess.org/","p":"845-473-4141","c":["Dutchess","Putnam"]},
+{"n":"Child Care Council of Nassau","u":"https://childcarenassau.org/","p":"516-358-9250","c":["Nassau"]},
+{"n":"Child Care Council, Cornell Cooperative Extension of Oneida County","u":"https://cceoneida.com/child-care-council","p":"315-223-7850","c":["Herkimer","Madison","Oneida"]},
+{"n":"Child Care Council of Orange County","u":"https://www.childcarecounciloc.org/","p":"845-294-4012","c":["Orange"]},
+{"n":"Child Care Council of Suffolk","u":"https://www.childcaresuffolk.org/","p":"631-462-0303","c":["Suffolk"]},
+{"n":"Child Care Council of Westchester","u":"https://childcarewestchester.org/","p":"914-761-3456","c":["Westchester"]},
+{"n":"Child Care Council","u":"https://childcarecouncil.com/for-families/finding-child-care/","p":"585-654-4720","c":["Livingston","Monroe","Wayne"]},
+{"n":"Child Care Resource Network","u":"https://wnychildren.org/","p":"716-877-6666","c":["Erie"]},
+{"n":"Child Care Resources of Rockland","u":"https://childcarerockland.org/","p":"845-425-0009","c":["Rockland"]},
+{"n":"Child Care Solutions","u":"https://childcaresolutionscny.org/","p":"315-446-1220","c":["Cayuga","Onondaga"]},
+{"n":"Child Development Council","u":"https://www.childdevelopmentcouncil.org/","p":"607-273-0259","c":["Tompkins"]},
+{"n":"Child Development Council","u":"https://www.childdevelopmentcouncil.org/","p":"607-753-0106","c":["Cortland"]},
+{"n":"Community Action of Orleans & Genesee","u":"https://www.caoginc.org/","p":"585-589-5605","c":["Genesee","Orleans"]},
+{"n":"Community Action Planning Council of Jefferson County","u":"https://www.capcjc.org/programs/child-care-resource-center/ccrc/parents-and-families/","p":"315-782-4900","c":["Jefferson","Lewis"]},
+{"n":"Delaware Opportunities","u":"https://delawareopportunities.org/content/child-care-resource-referral","p":"607-746-1620","c":["Delaware"]},
+{"n":"Family Enrichment Network","u":"https://familyenrichment.org/","p":"607-723-8313","c":["Broome","Chenango","Tioga"]},
+{"n":"Family of Woodstock","u":"https://www.familyofwoodstockinc.org/ccc/","p":"845-331-7080","c":["Ulster"]},
+{"n":"Family of Woodstock","u":"https://www.familyofwoodstockinc.org/ccc/","p":"518-822-1944","c":["Columbia","Greene"]},
+{"n":"Integrated Community Planning of Oswego County","u":"https://www.icpoc.org/","p":"315-343-2344","c":["Oswego"]},
+{"n":"Niagara Community Action Program","u":"https://niagaracommunityactionprogram.org/","p":"716-285-9681","c":["Niagara"]},
+{"n":"Pro Action Child Care Council","u":"https://proactioninc.org/programs/rcf/about-us/","p":"607-776-2125","c":["Schuyler","Steuben"]},
+{"n":"Schoharie County Community Action Program","u":"https://sccapinc.org/","p":"518-234-2568","c":["Schoharie"]},
+{"n":"Southern Adirondack Child Care Network","u":"https://www.saccn.org/","p":"518-798-7972","c":["Hamilton","Warren","Washington"]},
+{"n":"St. Lawrence Child Care Council","u":"https://www.stlawrencechildcare.org/","p":"315-393-6474","c":["St. Lawrence"]},
+{"n":"Sullivan County Child Care Council","u":"https://scchildcare.com/","p":"845-292-7166","c":["Sullivan"]},
+{"n":"NYC Child Care Resource & Referral Consortium","u":"https://nyccrr.org/for-parents/","p":"888-469-5999","c":["Bronx","Brooklyn (Kings)","Manhattan (New York)","Queens","Staten Island (Richmond)"]}
+];
+const ES={nCamp:'Campaña',nEv:'Eventos',nRes:'Recursos',nPress:'Prensa',nJoin:'Únete',nJoinM:'Únete al movimiento',nSup:'Apoya',nSupM:'Apoya: consigue la camiseta',
+title:'Recursos: organización y búsqueda de cuidado infantil | POP',h1:'Recursos',
+lede:'Informes, guías, estudios de caso y formas de actuar, para quienes se organizan por el cuidado infantil universal y un aumento de verdad para quienes lo brindan. Y ayuda para las familias que necesitan cuidado infantil ahora.',
+wa:'Organizarse y abogar',wf:'Buscar cuidado infantil',who:'Elige una sección',soon:'Próximas fechas',q:'Buscar recursos',fbtn:'Filtrar por tipo, tema o lugar',clear:'Borrar filtros',loading:'Cargando recursos',
+fh:'Empieza por tu condado',fp:'Cada condado de Nueva York tiene una agencia que ayuda a las familias a encontrar cuidado infantil. Llama y te ayudarán a buscar.',fl:'Tu condado',choose:'Elige tu condado',gn:'Ciudad de Nueva York',gs:'En todo el estado de Nueva York',
+one:' recurso',many:' recursos',none:'Nada coincide con esos filtros. Prueba a quitar alguno.',err:'No pudimos cargar la lista. Vuelve a intentarlo en unos minutos.',due:'Vence el ',near:'Se acerca la fecha límite',pop:'De POP · ',inEn:'en inglés',tagEs:'Español',
+county:'Condado de ',site:'Visita su sitio web',also:'También atiende a ',and:' y ',five:'Atiende a los cinco condados de la ciudad. Más abajo hay otras herramientas de la Ciudad.',a0:'Aquí aparecerá tu agencia local',a1:'Con su teléfono y sitio web. La ayuda es para todas las familias, sin importar sus ingresos.',
+M:['ene.','feb.','marzo','abril','mayo','junio','julio','ago.','sept.','oct.','nov.','dic.'],
+Type:'Tipo',Topic:'Tema',Place:'Lugar',Language:'Idioma',
+'Take action':'Actúa',Event:'Evento',Funding:'Fondos',Primer:'Introducción',Toolkit:'Guía práctica',Report:'Informe','Case study':'Estudio de caso','Data and polling':'Datos y encuestas','Search tool':'Buscador','Phone help':'Ayuda por teléfono','Help paying':'Ayuda para pagar',Apply:'Solicita',
+'Pay and workforce':'Salarios y personal','Family child care':'Cuidado infantil familiar','Universal child care':'Cuidado infantil universal',Organizing:'Organización',Messaging:'Mensajes','Funding and budget':'Fondos y presupuesto',Federal:'Federal','Immigrant families':'Familias inmigrantes','Racial and gender justice':'Justicia racial y de género',
+'New York City':'Ciudad de Nueva York','New York State':'Estado de Nueva York',National:'Nacional','Other states':'Otros estados','Español':'Español'};
+const EN={title:document.title,who:'Choose a section',q:'Search resources',choose:'Choose your county or borough',one:' resource',many:' resources',none:'Nothing matches those filters. Try clearing one.',err:'We couldn’t load the list. Please try again in a few minutes.',due:'Due ',near:'Deadline approaching',pop:'From POP · ',
+county:'',site:'Visit their website',also:'Also serves ',and:' and ',five:'Serves all five boroughs. More City tools are below.',a0:'Your local agency will show up here',a1:'With a phone number and website. The help is for every family, whatever you earn.',
+M:['Jan.','Feb.','March','April','May','June','July','Aug.','Sept.','Oct.','Nov.','Dec.']};
+const els=[...document.querySelectorAll('[data-i]')];els.forEach(e=>{EN[e.dataset.i]??=e.innerHTML});
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TODAY=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(new Date());
+let L=EN,es=false,all=null,failed=false;
+const T=s=>es&&ES[s]||s,nice=s=>{const[,b,c]=s.split('-').map(Number);return es?c+' '+L.M[b-1]:L.M[b-1]+' '+c};
+const tx=(x,k)=>es&&x[k+'s']||x[k]; // Spanish when there is one, English when not
+const live=x=>(!x.on||x.on<=TODAY)&&(!x.off||x.off>=TODAY);
+// A deadline (not an event) with under 3 weeks left
+const near=x=>{if(!x.d||x.t==='Event')return'';const n=(Date.parse(x.d)-Date.parse(TODAY))/864e5;return n>=0&&n<21?`<span class="near">${L.near}</span>`:''};
+const GR=[['Type','t',['Take action','Event','Funding','Primer','Toolkit','Report','Case study','Data and polling']],['Topic','k',['Pay and workforce','Family child care','Universal child care','Organizing','Messaging','Funding and budget','Federal','Immigrant families','Racial and gender justice']],['Place','p',['New York City','New York State','National','Other states']],['Language','l',['Español']]];
+const sel={t:new Set,k:new Set,p:new Set,l:new Set};
+const vals=(x,g)=>g==='k'?x.k:g==='l'?(x.es?['Español']:[]):[x[g]];
+const plain=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const text=x=>plain([x.ti,x.tis,x.o,x.b,x.bs,...x.k,...x.k.map(k=>ES[k]||''),x.t,ES[x.t]||'',x.p].join(' '));
+const hit=(x,skip)=>GR.every(([,g])=>g===skip||!sel[g].size||vals(x,g).some(v=>sel[g].has(v)))&&text(x).includes(plain($('q').value.trim()));
+const box=()=>{$('box').innerHTML=GR.map(([n,g,vs])=>`<fieldset><legend>${T(n)}</legend>${vs.map(v=>`<label class="f"><input type="checkbox" data-g="${g}" value="${v}">${T(v)}<span></span></label>`).join('')}</fieldset>`).join('')};
+$('box').onchange=e=>{const{g}=e.target.dataset;e.target.checked?sel[g].add(e.target.value):sel[g].delete(e.target.value);draw()};
+$('q').oninput=()=>draw();
+$('fbtn').onclick=()=>{const o=$('filters').classList.toggle('open');$('fbtn').setAttribute('aria-expanded',o)};
+$('clear').onclick=()=>{Object.values(sel).forEach(s=>s.clear());$('q').value='';draw()};
+$('list').onclick=e=>{const b=e.target.closest('button[data-g]');if(!b)return;sel[b.dataset.g].add(b.value);draw();$('count').scrollIntoView({block:'center'})};
+const A=(x,c='')=>`<a href="${esc(x.u)}"${c} target="_blank" rel="noopener">`;
+function draw(){
+ famDraw();
+ if(!all){$('list').innerHTML=`<p id="msg">${failed?L.err:L.loading}</p>`;return}
+ const on=all.filter(x=>!x.fam&&live(x)),dated=on.filter(x=>x.d>=TODAY).sort((a,b)=>a.d<b.d?-1:1);
+ const show=on.filter(x=>hit(x)).sort((a,b)=>!!b.pop-!!a.pop||!!b.d-!!a.d||(a.d&&b.d?(a.d<b.d?-1:1):0));
+ $('now').hidden=!dated.length;
+ $('dates').innerHTML=dated.map(x=>{const[,m,d]=x.d.split('-').map(Number);return`${A(x)}<div class="day"><small>${L.M[m-1]}</small>${d}</div><div><h3>${esc(tx(x,'ti'))}</h3><p>${esc(tx(x,'dl'))}. ${esc(x.o)}${x.t==='Event'&&x.dt?'. '+esc(tx(x,'dt')):''}</p>${near(x)}</div></a>`}).join('');
+ document.querySelectorAll('#box input').forEach(i=>{const g=i.dataset.g,n=on.filter(x=>hit(x,g)&&vals(x,g).includes(i.value)).length;i.checked=sel[g].has(i.value);i.parentNode.lastElementChild.textContent=n;i.parentNode.hidden=!n&&!i.checked});
+ document.querySelectorAll('#box fieldset').forEach(f=>f.hidden=![...f.querySelectorAll('label')].some(l=>!l.hidden));
+ $('clear').hidden=!($('q').value.trim()||Object.values(sel).some(s=>s.size));
+ $('count').textContent=show.length+(show.length===1?L.one:L.many);
+ $('list').innerHTML=show.map(x=>`<article class="res"><div class="kind">${x.pop?L.pop:''}${T(x.t)}${x.d?' · '+(x.t==='Event'?'':L.due)+nice(x.d):''}${near(x)}</div><h3>${A(x)}${esc(tx(x,'ti'))}</a></h3><div class="by">${[x.o,tx(x,'dt'),es&&!x.es?L.inEn:''].filter(Boolean).map(esc).join(' · ')}</div><p>${esc(tx(x,'b'))}</p><div class="tags">${x.k.map(k=>`<button type="button" data-g="k" value="${esc(k)}">${T(k)}</button>`).join('')}${x.p?`<button type="button" data-g="p" value="${esc(x.p)}">${T(x.p)}</button>`:''}${x.es?'<button type="button" data-g="l" value="Español" lang="es">Español</button>':''}</div></article>`).join('')||`<p id="msg">${L.none}</p>`;
+}
+// Find child care
+const NYC=AG[AG.length-1].c;let cty='';
+AG.flatMap(a=>a.c).sort((a,b)=>a.localeCompare(b)).forEach(c=>$('cty').add(new Option(c,c)));
+$('cty').onchange=e=>{cty=e.target.value;famDraw()};
+const tel=p=>'tel:+1'+p.replace(/\D/g,'');
+const card=x=>`<article class="res"><div class="kind">${T(x.t)}${near(x)}</div><h3>${A(x)}${esc(tx(x,'ti'))}</a></h3><div class="by">${esc(x.o)}</div>${x.dt?`<div class="when2">${esc(tx(x,'dt'))}</div>`:''}<p>${esc(tx(x,'b'))}${x.ph?` <a href="${tel(x.ph)}">${esc(x.ph)}</a>`:''}</p></article>`;
+function famDraw(){
+ const on=(all||[]).filter(x=>x.fam&&live(x)),n=NYC.includes(cty),a=AG.find(a=>a.c.includes(cty)),wait=all?'':`<p>${failed?L.err:L.loading}</p>`;
+ const order=['Phone help','Search tool','Apply','Help paying'],put=(id,f)=>{$(id).innerHTML=on.filter(f).sort((a,b)=>order.indexOf(a.t)-order.indexOf(b.t)).map(card).join('')||wait};
+ const city=x=>x.p==='New York City';put('gn',city);put('gs',x=>!city(x));
+ $('sn').hidden=!!cty&&!n;
+ const others=a&&!n?a.c.filter(c=>c!==cty):[],list=others.length>1?others.slice(0,-1).join(', ')+L.and+others.at(-1):others[0];
+ $('ans').innerHTML=a?`<small>${n?cty:es?L.county+cty:cty+' County'}</small><h3>${esc(a.n)}</h3><a class="tel" href="${tel(a.p)}">${a.p}</a><div><a href="${esc(a.u)}" target="_blank" rel="noopener">${L.site}</a></div>${list?`<small>${L.also}${list}.</small>`:n?`<small>${L.five}</small>`:''}`:`<h3>${L.a0}</h3><p>${L.a1}</p>`;
+}
+const view=()=>{const f=location.hash==='#families';$('adv').hidden=f;$('fam').hidden=!f;$('wa').setAttribute('aria-pressed',!f);$('wf').setAttribute('aria-pressed',f)};
+const go=h=>{history.replaceState(null,'',h||location.pathname+location.search);view()};
+$('wa').onclick=()=>go('');$('wf').onclick=()=>go('#families');addEventListener('hashchange',view);
+// Language: same saved choice as the Support page
+const setLang=(l,save)=>{es=l==='es';L=es?{...EN,...ES}:EN;
+ els.forEach(e=>{e.innerHTML=L[e.dataset.i]});document.documentElement.lang=l;document.title=L.title;
+ $('who').setAttribute('aria-label',L.who);$('q').placeholder=L.q;$('q').setAttribute('aria-label',L.q);$('cty').options[0].text=L.choose;
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));
+ if(save)try{localStorage.setItem('pop-lang',l)}catch(e){}
+ box();draw()};
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang,true));
+let start='';try{start=localStorage.getItem('pop-lang')||''}catch(e){}
+const ql=new URLSearchParams(location.search).get('lang');
+if(ql==='es'||ql==='en')start=ql;else if(!start)start=/^es\b/i.test(navigator.language||'')?'es':'en';
+view();setLang(start==='es'?'es':'en');
+const get=async u=>{const r=await fetch(u);if(!r.ok)throw 0;const j=await r.json();if(!Array.isArray(j.items)||!j.items.length)throw 0;return j.items};
+get('/api/resources').catch(()=>get('resources.json')).then(i=>{all=i},()=>{failed=true}).then(draw);
+}
+</script>
+</body>
+</html>
