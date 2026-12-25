@@ -78,7 +78,7 @@ export function Navigation() {
             />
           </Link>
 
-          <div className="hidden min-[960px]:flex items-center gap-1.5 lg:gap-3">
+          <div className="hidden min-[960px]:flex items-center gap-1.5 xl:gap-3">
             <div ref={campaignRef} className="relative flex items-center">
               <a
                 href="/campaign/"
@@ -91,7 +91,7 @@ export function Navigation() {
                 ref={campaignButtonRef}
                 type="button"
                 onClick={() => setCampaignOpen(!campaignOpen)}
-                className={`flex items-center justify-center w-6 lg:w-7 h-9 p-0 border-0 bg-transparent transition-colors ${transparent ? "text-white/70 hover:text-white" : "text-foreground/70 hover:text-foreground"}`}
+                className={`flex items-center justify-center w-6 xl:w-7 h-9 p-0 border-0 bg-transparent transition-colors ${transparent ? "text-white/70 hover:text-white" : "text-foreground/70 hover:text-foreground"}`}
                 aria-label="Campaign menu"
                 aria-expanded={campaignOpen}
                 aria-controls="campaign-menu"
