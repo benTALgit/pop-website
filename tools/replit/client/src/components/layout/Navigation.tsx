@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { ChevronDown, Menu, X, Shirt } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useState, useEffect, useRef } from "react";
 import logoWhite from "@assets/POP_PLACEHOLDER_LOGO_WHITE.svg";
@@ -154,14 +154,6 @@ export function Navigation() {
                 JOIN
               </a>
             </Button>
-            <a
-              href="/support/"
-              className={`inline-flex items-center gap-2 h-9 px-5 rounded-md font-display text-sm transition-colors ${transparent ? "bg-white text-[#2B1C1F] hover:bg-white/85" : "bg-[#2B1C1F] text-white hover:bg-black"}`}
-              data-testid="button-nav-support"
-            >
-              <Shirt className="w-4 h-4" aria-hidden="true" />
-              SUPPORT
-            </a>
           </div>
 
           <button
@@ -270,21 +262,6 @@ export function Navigation() {
                 data-testid="link-mobile-nav-signup"
               >
                 Join the Movement
-              </a>
-            </Button>
-            <Button
-              asChild
-              variant="ghost"
-              className={`w-full justify-start font-display ${
-                transparent ? "text-white/80 hover:text-white hover:bg-white/10" : "text-foreground/80 hover:text-foreground hover:bg-foreground/5"
-              }`}
-            >
-              <a
-                href="/support/"
-                onClick={() => setMobileMenuOpen(false)}
-                data-testid="link-mobile-nav-support"
-              >
-                Support: Get the Shirt
               </a>
             </Button>
           </div>

@@ -94,11 +94,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
     <div class="sn-links">
       <a href="https://popchildcare.org/campaign/" data-i="nCamp">Campaign</a><a href="https://popchildcare.org/events" data-i="nEv">Events</a><a href="https://popchildcare.org/resources/" data-i="nRes">Resources</a><a href="https://popchildcare.org/press" data-i="nPress">Press</a>
       <a class="sn-btn sn-join" href="https://popchildcare.org/campaign/#join" data-i="nJoin">Join</a>
-      <a class="sn-btn sn-support" href="https://popchildcare.org/support/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 3 6l2 5 2-1v11h10V10l2 1 2-5-5-3c-.5 1.7-2 3-4 3S8.5 4.7 8 3Z" fill="currentColor"/></svg><span data-i="nSup">Support</span></a>
+      
     </div>
     <details class="sn-menu">
       <summary aria-label="Menu"><svg class="bars" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="x" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
-      <div class="sn-drop"><a href="https://popchildcare.org/campaign/" data-i="nCamp">Campaign</a><a href="https://popchildcare.org/events" data-i="nEv">Events</a><a href="https://popchildcare.org/resources/" data-i="nRes">Resources</a><a href="https://popchildcare.org/press" data-i="nPress">Press</a><a class="sn-btn sn-join" href="https://popchildcare.org/campaign/#join" data-i="nJoinM">Join the Movement</a><a class="sn-btn sn-support" href="https://popchildcare.org/support/" data-i="nSupM">Support: Get the Shirt</a></div>
+      <div class="sn-drop"><a href="https://popchildcare.org/campaign/" data-i="nCamp">Campaign</a><a href="https://popchildcare.org/events" data-i="nEv">Events</a><a href="https://popchildcare.org/resources/" data-i="nRes">Resources</a><a href="https://popchildcare.org/press" data-i="nPress">Press</a><a class="sn-btn sn-join" href="https://popchildcare.org/campaign/#join" data-i="nJoinM">Join the Movement</a></div>
     </details>
   </nav>
 </header>
@@ -159,12 +159,6 @@ h1 .hl { color: var(--ink); display: block; font-size: .5em; line-height: 1.15; 
 .vid button span { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 76px; height: 54px; border-radius: 14px; background: var(--coral-deep); }
 .vid button span::after { content: ''; position: absolute; left: 31px; top: 16px; border-style: solid; border-width: 11px 0 11px 19px; border-color: transparent transparent transparent #fff; }
 
-/* Shirt callout */
-.shirt { margin: clamp(40px, 6vw, 64px) 0 0; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; align-items: center; background: var(--chip); padding: 20px; border-left: 6px solid var(--coral-deep); }
-.shirt img { display: block; width: 100%; height: auto; aspect-ratio: 513 / 490; object-fit: cover; background: #EDEDED; }
-.shirt h2 { margin: 0; font-weight: 800; font-size: clamp(22px, 3.4vw, 28px); line-height: 1.1; }
-.shirt p { margin: 8px 0 16px; max-width: 34em; }
-@media (max-width: 560px) { .shirt { grid-template-columns: minmax(0, 1fr); } .shirt img { max-width: 240px; } }
 footer { padding: 28px 0 40px; color: var(--ink-soft); font-size: 14px; }
 footer p { margin: 0 0 6px; }
 </style>
@@ -240,14 +234,6 @@ footer p { margin: 0 0 6px; }
     </div>
   </section>
 
-  <section class="shirt" aria-labelledby="s">
-    <img src="/support/assets/shirt-front.jpg" alt="White Pay Our Providers T-shirt: Let's finish what Shirley started, with a photo of Shirley Chisholm" width="513" height="490" loading="lazy">
-    <div>
-      <h2 class="display" id="s">Want to wear your support too?</h2>
-      <p>You can grab one of the Shirley Chisholm shirts we made for the campaign launch.</p>
-      <a class="btn" href="/support/">Get the shirt</a>
-    </div>
-  </section>
 </main>
 
 <footer>
