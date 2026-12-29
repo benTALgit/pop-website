@@ -148,7 +148,7 @@ function HeroSection() {
         aria-hidden="true"
         className="absolute inset-0 w-full h-full object-cover opacity-60"
       />
-      <div className="relative z-10 w-full px-6 sm:px-12 lg:px-20 mb-[12vh] mt-[20vh] sm:mt-0">
+      <div className="relative z-10 w-full px-6 sm:px-12 lg:px-20 mb-[12vh] mt-[max(20vh,7.5rem)] sm:mt-[8.5rem]">
         <div className="font-display text-left" data-testid="text-hero-title">
           <div className="text-[2.5rem] sm:text-6xl md:text-7xl lg:text-8xl tracking-tight leading-[1.15]">
             <h1 className="text-white">

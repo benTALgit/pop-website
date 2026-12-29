@@ -27,7 +27,9 @@ async function airtable(endpoint: string, init: { method: string; body?: string 
   const headers: Record<string, string> = { "Content-Type": "application/json" };
   try {
     const r = await new ReplitConnectors().proxy("airtable", endpoint, { ...init, headers });
-    if (![401, 403, 404].includes(r.status)) return r as unknown as globalThis.Response;
+    // HTTP 400 "Connection is disconnected" means the Airtable login has dropped; nothing was saved.
+    const dropped = r.status === 400 && /connection is disconnected|reconnect this connection/i.test(await r.clone().text());
+    if (!dropped && ![401, 403, 404].includes(r.status)) return r as unknown as globalThis.Response;
   } catch {
     /* fall through to API key */
   }
