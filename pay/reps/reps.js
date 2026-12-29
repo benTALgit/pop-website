@@ -17,12 +17,11 @@
   var SIGN_ON = 'https://popchildcare.org/campaign/#sign-on';
   // Every email letter BCCs this POP inbox, so we have a copy of each one that actually goes out (and from whom).
   var BCC = 'info@popchildcare.org';
-  var DEC2_OVER = new Date('2026-12-03T05:00:00Z'); // after Dec 2 (ET) the letters stop mentioning the launch
 
   var T = {
     en: {
       eyebrow: 'Look up your elected officials', title: 'Are your reps supporting POP?',
-      intro: 'Enter your home address to see who represents you, and whether they’ve signed on as a Pay Our Providers champion. Then thank them, or ask them to sign on.',
+      intro: 'Enter your home address to see who represents you, and whether they’ve signed on as a Pay Our Providers champion. Then thank them or ask them to sign on, and urge them to move Governor Hochul to fund fair pay.',
       addrLabel: 'Your home address', addrPh: 'Street address, city, zip', find: 'Find my reps', finding: 'Looking up your districts…',
       notFound: 'We couldn’t find that address. Try your street number, street, city and zip code, like “123 Main St, Brooklyn, NY 11201”.',
       notNY: 'That address is outside New York State. This lookup covers New York elected officials.',
@@ -47,14 +46,14 @@
       bccNote: 'A blind copy goes to POP so we can count your message.',
       noEmail: 'This office doesn’t list a public email, so send your message through their contact form, or call.',
       senNote: 'The State Senate form asks you to make a free nysenate.gov account first.',
-      script: 'On the phone: “Hi, I’m a constituent. I’m calling to ask {who} to sign on as a champion of Pay Our Providers, the child care providers’ campaign for fair pay.”',
-      scriptThanks: 'On the phone: “Hi, I’m a constituent. I’m calling to thank {who} for standing with child care providers as a Pay Our Providers champion.”',
+      script: 'On the phone: “Hi, I’m a constituent. I’m calling to ask {who} to sign on as a champion of Pay Our Providers, the child care providers’ campaign for fair pay, and to urge Governor Hochul to fund it in the state budget.”',
+      scriptThanks: 'On the phone: “Hi, I’m a constituent. I’m calling to thank {who} for standing with child care providers as a Pay Our Providers champion, and to ask them to urge Governor Hochul to fund fair pay in the state budget.”',
       done: 'Thank you! Did your email open? If not, use “Copy message” and paste it into a new email to the addresses above.',
       doneForm: 'Your message is copied. Paste it into their contact form in the new tab.',
     },
     es: {
       eyebrow: 'Busque a sus representantes', title: '¿Sus representantes apoyan a POP?',
-      intro: 'Escriba la dirección de su casa para ver quiénes le representan y si ya se sumaron como campeones de Pay Our Providers. Luego, déles las gracias o pídales que se sumen.',
+      intro: 'Escriba la dirección de su casa para ver quiénes le representan y si ya se sumaron como campeones de Pay Our Providers. Luego, déles las gracias o pídales que se sumen, y que insten a la gobernadora Hochul a financiar un pago justo.',
       addrLabel: 'La dirección de su casa', addrPh: 'Calle y número, ciudad, código postal', find: 'Buscar', finding: 'Buscando sus distritos…',
       notFound: 'No encontramos esa dirección. Escriba el número, la calle, la ciudad y el código postal, por ejemplo “123 Main St, Brooklyn, NY 11201”.',
       notNY: 'Esa dirección está fuera del Estado de Nueva York. Esta búsqueda incluye a funcionarios electos de Nueva York.',
@@ -78,8 +77,8 @@
       bccNote: 'Se envía una copia oculta a POP para contar su mensaje.',
       noEmail: 'Esta oficina no publica un correo, así que envíe su mensaje por su formulario de contacto, o llame.',
       senNote: 'El formulario del Senado Estatal pide crear primero una cuenta gratis en nysenate.gov.',
-      script: 'Por teléfono: “Hola, vivo en su distrito. Llamo para pedirle a {who} que se sume como campeón de Pay Our Providers, la campaña de las proveedoras de cuidado infantil por un pago justo.”',
-      scriptThanks: 'Por teléfono: “Hola, vivo en su distrito. Llamo para agradecerle a {who} por apoyar a las proveedoras de cuidado infantil como campeón de Pay Our Providers.”',
+      script: 'Por teléfono: “Hola, vivo en su distrito. Llamo para pedirle a {who} que se sume como campeón de Pay Our Providers, la campaña de las personas proveedoras de cuidado infantil por un pago justo, y que inste a la gobernadora Hochul a financiarlo en el presupuesto estatal.”',
+      scriptThanks: 'Por teléfono: “Hola, vivo en su distrito. Llamo para agradecerle a {who} por apoyar a las personas proveedoras de cuidado infantil como campeón de Pay Our Providers, y para pedirle que inste a la gobernadora Hochul a financiar un pago justo en el presupuesto estatal.”',
       done: '¡Gracias! ¿Se abrió su correo? Si no, use “Copiar el mensaje” y péguelo en un correo nuevo a las direcciones de arriba.',
       doneForm: 'Su mensaje está copiado. Péguelo en el formulario de contacto que se abrió.',
     },
@@ -221,12 +220,17 @@
   }
 
   /* ---------- letters ---------- */
-  // The key ask in every thank-you to a champion. Email links (mailto / Gmail) only carry plain text, so it can't be
-  // true bold there: it goes in its own paragraph, marked with *asterisks* (the plain-text way to show bold).
-  var GOV = {
-    en: '*I’m asking you to call on Governor Hochul to commit to using new tax revenue to pay our providers.*',
-    es: '*Le pido que le pida a la gobernadora Hochul que se comprometa a usar los nuevos ingresos fiscales para pagar a nuestras proveedoras.*',
-  };
+  var ACT = 'Shirley Chisholm Early Childhood Educator Pay Equity Act'; // kept in English in the Spanish letters, like our other Spanish pages
+  // The Governor ask goes in every letter, to champions and non-champions alike. Email links (mailto / Gmail) only carry
+  // plain text, so it can't be true bold there: it goes in its own paragraph, marked with *asterisks* (plain-text bold).
+  // Once the executive budget is out (due Feb 1, 2027) the ask moves to the final state budget.
+  var BUDGET_OUT = new Date('2027-02-02T05:00:00Z');
+  function govAsk(L) {
+    var out = new Date() > BUDGET_OUT;
+    return L === 'es'
+      ? '*Le pido que inste a la gobernadora Hochul, en público y directamente, a impulsar la ' + ACT + ' y a destinar nuevos ingresos fiscales para financiarla en ' + (out ? 'el presupuesto estatal final' : 'su presupuesto ejecutivo') + '.*'
+      : '*I’m asking you to urge Governor Hochul, publicly and directly, to champion the ' + ACT + ' and commit new tax revenue to fund it in ' + (out ? 'the final state budget' : 'her executive budget') + '.*';
+  }
   function letter(r, L, name) {
     var live = {
       en: r.kind === 'ussenate' ? 'I live in New York' : (r.kind === 'bp' ? 'I live in ' + r.boro : (r.city ? 'I live in New York City' : 'I live in your district')),
@@ -234,35 +238,32 @@
     }[L];
     var o = r.o, ttl = TITLE[L][r.kind], sig = (name || (L === 'es' ? '[Su nombre]' : '[Your name]')) + '\n' + (place ? place.matched : '');
     var asks = L === 'es'
-      ? ['Respaldar las demandas de POP: justicia salarial para las proveedoras y financiamiento completo del cuidado infantil',
-         'Impulsar en esta sesión la legislación de justicia salarial y el financiamiento completo',
-         'Acompañarnos en el lanzamiento de la campaña el 2 de diciembre']
+      ? ['Respaldar las demandas de POP: justicia salarial para las personas proveedoras y financiamiento completo del cuidado infantil',
+         'Apoyar en esta sesión la ' + ACT + ' y el financiamiento completo']
       : ['Endorse POP’s demands: pay justice for providers and full funding for child care',
-         'Champion pay justice legislation and full funding this session',
-         'Join us to launch the campaign on December 2'];
-    if (new Date() > DEC2_OVER) asks.pop();
+         'Support the ' + ACT + ' and full funding this session'];
     var list = asks.map(function (a, i) { return (i + 1) + '. ' + a; }).join('\n');
     if (L === 'es') {
       var hi = 'A la atención de ' + o.name + ', ' + ttl + ':\n\n';
-      if (r.yes) return { s: 'Gracias por apoyar a las proveedoras de cuidado infantil', b: hi +
+      if (r.yes) return { s: 'Gracias por apoyar a las personas proveedoras de cuidado infantil', b: hi +
         live + ' y quiero agradecerle por sumarse como campeón de Pay Our Providers, la campaña de Providers Organized for Power (POP).\n\n' +
-        'Las proveedoras de cuidado infantil, en centros y en programas de Family Child Care, hacen un trabajo esencial para las niñas, los niños y las familias de Nueva York, y demasiadas ganan salarios de pobreza. Gracias por apoyarlas y por impulsar en esta sesión la legislación de justicia salarial y el financiamiento completo del cuidado infantil.\n\n' +
-        GOV.es + '\n\n' +
+        'Las personas proveedoras de cuidado infantil, en centros y en programas de Family Child Care, hacen un trabajo esencial para las niñas, los niños y las familias de Nueva York, y demasiadas ganan salarios de pobreza. Gracias por apoyarlas y por impulsar en esta sesión la legislación de justicia salarial y el financiamiento completo del cuidado infantil.\n\n' +
+        govAsk('es') + '\n\n' +
         'Atentamente,\n' + sig };
-      return { s: 'Apoye a las proveedoras de cuidado infantil: súmese a Pay Our Providers', b: hi +
-        live + ' y le escribo para pedirle que se sume como campeón de Pay Our Providers, la campaña de Providers Organized for Power (POP), una coalición de proveedoras de cuidado infantil de todo el estado.\n\n' +
-        'Las proveedoras de cuidado infantil, en centros y en programas de Family Child Care, hacen un trabajo esencial para nuestras familias. Aun así, una educadora de cuidado infantil en Nueva York gana una mediana de $37,675 al año. POP les pide a sus funcionarios electos:\n' + list + '\n\n' +
+      return { s: 'Apoye a las personas proveedoras de cuidado infantil: súmese a Pay Our Providers', b: hi +
+        live + ' y le escribo para pedirle que se sume como campeón de Pay Our Providers, la campaña de Providers Organized for Power (POP), una coalición de personas proveedoras de cuidado infantil de todo el estado.\n\n' +
+        'Las personas proveedoras de cuidado infantil, en centros y en programas de Family Child Care, hacen un trabajo esencial para nuestras familias. Aun así, una educadora de cuidado infantil en Nueva York gana una mediana de $37,675 al año. POP les pide a sus funcionarios electos:\n' + list + '\n\n' + govAsk('es') + '\n\n' +
         'Puede sumarse aquí: ' + SIGN_ON + '\n\nGracias,\n' + sig };
     }
     var dear = 'Dear ' + ttl + ' ' + lastName(o.name) + ',\n\n';
     if (r.yes) return { s: 'Thank you for standing with child care providers', b: dear +
       live + ', and I want to thank you for signing on as a champion of Pay Our Providers, the campaign led by Providers Organized for Power (POP).\n\n' +
       'Child care providers, in centers and in Family Child Care programs, do essential work for New York’s children and families, and too many of them are paid poverty wages. Thank you for standing with them, and for championing pay justice legislation and full funding for child care this session.\n\n' +
-      GOV.en + '\n\n' +
+      govAsk('en') + '\n\n' +
       'Sincerely,\n' + sig };
     return { s: 'Please stand with child care providers: sign on to Pay Our Providers', b: dear +
       live + ', and I’m writing to ask you to sign on as a champion of Pay Our Providers, the campaign led by Providers Organized for Power (POP), a coalition of child care providers across New York.\n\n' +
-      'Child care providers, in centers and in Family Child Care programs, do essential work for our families. Yet the median child care educator in New York earns $37,675 a year. POP is asking elected officials to:\n' + list + '\n\n' +
+      'Child care providers, in centers and in Family Child Care programs, do essential work for our families. Yet the median child care educator in New York earns $37,675 a year. POP is asking elected officials to:\n' + list + '\n\n' + govAsk('en') + '\n\n' +
       'You can sign on here: ' + SIGN_ON + '\n\nThank you,\n' + sig };
   }
 
